@@ -64,6 +64,7 @@ class CarouselFilterRequest(BaseModel):
 class ProgressUpdateRequest(BaseModel):
     mastered_letters: list[str] = Field(default_factory=list)
     mastered_words: list[str] = Field(default_factory=list)
+    completed_stories: list[str] | None = None
     quiz_correct: int = 0
     quiz_total: int = 0
 

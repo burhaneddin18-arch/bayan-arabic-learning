@@ -66,6 +66,7 @@ async def serve_index() -> FileResponse:
 @app.get("/api/health")
 async def health() -> dict[str, Any]:
     tpl = store.get_template()
+    l2 = store.get_level2_stories()
     letters = tpl.get("letters", [])
     return {
         "status": "ok",
@@ -76,6 +77,7 @@ async def health() -> dict[str, Any]:
         "letters_count": len(letters),
         "words_count": sum(len(l.get("words", [])) for l in letters),
         "word_pairs_count": len(tpl.get("word_pairs", [])),
+        "level2_stories_count": len(l2.get("stories", [])),
         "progress": store.get_progress(),
         "backups_count": len(list_backups()),
         "capabilities": detect_tts_capabilities(),
@@ -85,6 +87,11 @@ async def health() -> dict[str, Any]:
 @app.get("/api/template")
 async def get_template() -> dict[str, Any]:
     return store.get_template()
+
+
+@app.get("/api/level2/stories")
+async def get_level2_stories() -> dict[str, Any]:
+    return store.get_level2_stories()
 
 
 @app.get("/api/progress")

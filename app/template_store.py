@@ -19,6 +19,7 @@ from app.models import (
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "app" / "data"
 DEFAULT_TEMPLATE_PATH = DATA_DIR / "arabic_level1_template.json"
+LEVEL2_STORIES_PATH = DATA_DIR / "arabic_level2_stories.json"
 PROGRESS_PATH = DATA_DIR / "progress.json"
 CUSTOM_TEMPLATES_DIR = DATA_DIR / "custom_templates"
 
@@ -40,6 +41,7 @@ class TemplateStore:
         self.path = path
         CUSTOM_TEMPLATES_DIR.mkdir(parents=True, exist_ok=True)
         self._data: dict[str, Any] = self._load_from_disk()
+        self._level2: dict[str, Any] = self._load_level2_from_disk()
         self._progress: dict[str, Any] = self._load_progress()
 
     def _load_from_disk(self) -> dict[str, Any]:
@@ -47,30 +49,49 @@ class TemplateStore:
             raise FileNotFoundError(f"Template file not found: {self.path}")
         return json.loads(self.path.read_text(encoding="utf-8"))
 
+    def _load_level2_from_disk(self) -> dict[str, Any]:
+        if LEVEL2_STORIES_PATH.exists():
+            try:
+                return json.loads(LEVEL2_STORIES_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        return {"id": "arabic-level-2-stories-v4", "version": "4.0.0", "themes": [], "stories": []}
+
     def reload(self) -> None:
         self._data = self._load_from_disk()
+        self._level2 = self._load_level2_from_disk()
         self._progress = self._load_progress()
 
     def _load_progress(self) -> dict[str, Any]:
         if PROGRESS_PATH.exists():
             try:
-                return json.loads(PROGRESS_PATH.read_text(encoding="utf-8"))
+                data = json.loads(PROGRESS_PATH.read_text(encoding="utf-8"))
+                data.setdefault("completed_stories", [])
+                return data
             except Exception:
                 pass
         return {
             "mastered_letters": [],
             "mastered_words": [],
+            "completed_stories": [],
             "quiz_correct": 0,
             "quiz_total": 0,
         }
 
     def get_progress(self) -> dict[str, Any]:
+        self._progress.setdefault("completed_stories", [])
         return self._progress
 
     def save_progress(self, req: ProgressUpdateRequest) -> dict[str, Any]:
+        stories = (
+            sorted(set(req.completed_stories))
+            if req.completed_stories is not None
+            else sorted(set(self._progress.get("completed_stories", [])))
+        )
         self._progress = {
             "mastered_letters": sorted(set(req.mastered_letters)),
             "mastered_words": sorted(set(req.mastered_words)),
+            "completed_stories": stories,
             "quiz_correct": max(0, req.quiz_correct),
             "quiz_total": max(0, req.quiz_total),
         }
@@ -88,6 +109,9 @@ class TemplateStore:
 
     def get_template(self) -> dict[str, Any]:
         return self._data
+
+    def get_level2_stories(self) -> dict[str, Any]:
+        return self._level2
 
     def list_templates(self) -> list[dict[str, str]]:
         templates = [

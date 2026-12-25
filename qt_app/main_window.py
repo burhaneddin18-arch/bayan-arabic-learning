@@ -23,13 +23,14 @@ from qt_app.i18n import tr
 from qt_app.theme import QSS_THEME
 from qt_app.views.articulation_view import ArticulationView
 from qt_app.views.carousel_view import CarouselView
+from qt_app.views.level2_view import Level2View
 from qt_app.views.pairs_view import PairsView
 from qt_app.views.quiz_view import QuizView
 from qt_app.views.studio_view import StudioView
 
 
 class BayanMainWindow(QMainWindow):
-    """Primary desktop window hosting all 5 Arabic learning modules completely offline by default."""
+    """Primary desktop window hosting all 6 Arabic learning modules (Stufe 1 & 2) completely offline by default."""
 
     def __init__(self, initial_lang: str = "de", enable_network: bool = False) -> None:
         super().__init__()
@@ -40,7 +41,7 @@ class BayanMainWindow(QMainWindow):
         self.audio = OfflineAudioEngine(self)
         self.audio.network_enabled = enable_network
 
-        self.setMinimumSize(1160, 740)
+        self.setMinimumSize(1180, 740)
         self.resize(1340, 840)
         self.setStyleSheet(QSS_THEME)
 
@@ -55,12 +56,12 @@ class BayanMainWindow(QMainWindow):
         top_bar = QFrame()
         top_bar.setObjectName("TopBar")
         top_lay = QHBoxLayout(top_bar)
-        top_lay.setContentsMargins(16, 10, 16, 10)
-        top_lay.setSpacing(12)
+        top_lay.setContentsMargins(14, 10, 14, 10)
+        top_lay.setSpacing(10)
 
         # Brand
         brand_row = QHBoxLayout()
-        brand_row.setSpacing(10)
+        brand_row.setSpacing(8)
         self.lbl_glyph = QLabel("بَيَان")
         self.lbl_glyph.setObjectName("BrandGlyph")
         b_meta = QVBoxLayout()
@@ -75,14 +76,14 @@ class BayanMainWindow(QMainWindow):
         brand_row.addLayout(b_meta)
         top_lay.addLayout(brand_row)
 
-        # Pill Navigation
+        # Pill Navigation (6 Modules: 5x Stufe 1 + Stufe 2 100 Geschichten)
         nav_bar = QFrame()
         nav_bar.setObjectName("NavPillBar")
         nav_lay = QHBoxLayout(nav_bar)
         nav_lay.setContentsMargins(3, 3, 3, 3)
-        nav_lay.setSpacing(4)
+        nav_lay.setSpacing(3)
         self.nav_buttons: list[QPushButton] = []
-        for idx in range(5):
+        for idx in range(6):
             btn = QPushButton()
             btn.setProperty("class", "navTab")
             btn.clicked.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -91,7 +92,7 @@ class BayanMainWindow(QMainWindow):
         top_lay.addWidget(nav_bar, 1)
 
         # Right Controls: Mastery Pill, Slow Mode, Optional Network Toggle, DE / عربي Switch
-        self.lbl_progress = QLabel("0 / 28 ✓")
+        self.lbl_progress = QLabel("0/28 · 0/100 ✓")
         self.lbl_progress.setProperty("class", "badgeTeal")
 
         self.chk_slow = QCheckBox()
@@ -121,13 +122,21 @@ class BayanMainWindow(QMainWindow):
         self.view_pairs = PairsView(self.store, self.audio)
         self.view_quiz = QuizView(self.store, self.audio)
         self.view_studio = StudioView(self.store, self.audio)
+        self.view_level2 = Level2View(self.store, self.audio)
 
-        for v in (self.view_art, self.view_carousel, self.view_pairs, self.view_quiz, self.view_studio):
+        for v in (
+            self.view_art,
+            self.view_carousel,
+            self.view_pairs,
+            self.view_quiz,
+            self.view_studio,
+            self.view_level2,
+        ):
             self.stack.addWidget(v)
         outer.addWidget(self.stack, 1)
 
         # Status Footer
-        self.statusBar().showMessage("Bereit · 100 % Offline-Modus (Netzwerk ist optional)")
+        self.statusBar().showMessage("Bereit · 100 % Offline-Modus (Stufe 1 + Stufe 2 mit 100 Geschichten)")
         self.audio.status_changed.connect(self.statusBar().showMessage)
 
         # Cross-view Signals
@@ -138,6 +147,7 @@ class BayanMainWindow(QMainWindow):
         self.view_pairs.launch_carousel.connect(self._launch_custom_carousel)
         self.view_quiz.progress_changed.connect(self._update_progress_pill)
         self.view_studio.template_updated.connect(self._on_template_updated)
+        self.view_level2.progress_changed.connect(self._update_progress_pill)
 
         self._apply_language()
         self._on_network_toggled(self.network_enabled)
@@ -165,11 +175,18 @@ class BayanMainWindow(QMainWindow):
         self.btn_lang.setText("DE" if is_ar else "عربي")
         self.btn_network.setText(tr(self.lang, "netOn" if self.network_enabled else "netOff"))
 
-        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio"]
+        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2"]
         for btn, key in zip(self.nav_buttons, nav_keys):
             btn.setText(tr(self.lang, key))
 
-        for v in (self.view_art, self.view_carousel, self.view_pairs, self.view_quiz, self.view_studio):
+        for v in (
+            self.view_art,
+            self.view_carousel,
+            self.view_pairs,
+            self.view_quiz,
+            self.view_studio,
+            self.view_level2,
+        ):
             v.set_language(self.lang)
 
     def _on_slow_toggled(self, checked: bool) -> None:
@@ -190,8 +207,10 @@ class BayanMainWindow(QMainWindow):
         )
 
     def _update_progress_pill(self) -> None:
-        m = len(self.store.get_progress().get("mastered_letters", []))
-        self.lbl_progress.setText(f"{m} / 28 ✓")
+        prog = self.store.get_progress()
+        m = len(prog.get("mastered_letters", []))
+        s = len(prog.get("completed_stories", []))
+        self.lbl_progress.setText(f"{m}/28 · {s}/100 ✓")
 
     def _open_letter_in_carousel(self, letter_id: str, word_id: str) -> None:
         self.view_carousel.load_deck(CarouselFilterRequest(letter_ids=[letter_id]), jump_word_id=word_id)
@@ -210,6 +229,7 @@ class BayanMainWindow(QMainWindow):
         self.view_carousel.load_deck(CarouselFilterRequest())
         self.view_pairs.refresh()
         self.view_quiz.refresh_labels()
+        self.view_level2.refresh()
         self._update_progress_pill()
 
     def keyPressEvent(self, event: QKeyEvent) -> None:

@@ -139,11 +139,13 @@ class TraceCanvasWidget(QWidget):
         painter.setPen(QPen(QColor("#E5DDD0"), 1.2, Qt.PenStyle.DashLine))
         painter.drawLine(QPointF(20, baseline_y), QPointF(self.width() - 20, baseline_y))
 
-        # Faded Arabic guide glyph
-        guide_font = QFont("Amiri", 74)
+        # Faded Arabic guide glyph (adapts cleanly for single letters and full words)
+        clean_len = len([c for c in self._letter if not ("\u064b" <= c <= "\u065f" or c == "\u0670")])
+        font_pt = 74 if clean_len <= 2 else (54 if clean_len <= 5 else 42)
+        guide_font = QFont("Amiri", font_pt)
         guide_font.setBold(True)
         painter.setFont(guide_font)
-        painter.setPen(QColor(180, 83, 9, 42))
+        painter.setPen(QColor(180, 83, 9, 46))
         painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, self._letter)
 
         # User ink strokes
