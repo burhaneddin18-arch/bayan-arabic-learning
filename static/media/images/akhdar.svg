@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F8F6"/>
+      <stop offset="100%" stop-color="#DDECE6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#DDECE6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="544" rx="24" fill="none" stroke="#0F766E" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="40" y="40" width="720" height="520" rx="18" fill="none" stroke="#B45309" stroke-opacity="0.14" stroke-width="1.5"/>
+  <!-- Corner botanical diamonds -->
+  <circle cx="58" cy="58" r="5" fill="#0F766E" opacity="0.45"/>
+  <circle cx="742" cy="58" r="5" fill="#0F766E" opacity="0.45"/>
+  <circle cx="58" cy="542" r="5" fill="#0F766E" opacity="0.45"/>
+  <circle cx="742" cy="542" r="5" fill="#0F766E" opacity="0.45"/>
+  <!-- Editorial illustration scene -->
+  <g>
+            <path d="M400 470 Q395 340 400 185" stroke="#B45309" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M400 385 Q305 350 285 270 Q365 280 400 355 Z" fill="#B45309" opacity="0.72"/>
+            <path d="M400 345 Q495 310 515 230 Q435 240 400 315 Z" fill="#B45309" opacity="0.58"/>
+            <path d="M400 285 Q325 245 315 175 Q380 190 400 255 Z" fill="#0F766E" opacity="0.75"/>
+            <path d="M400 250 Q470 215 480 155 Q420 175 400 225 Z" fill="#0F766E" opacity="0.58"/>
+            <circle cx="400" cy="175" r="26" fill="#0F766E" opacity="0.88"/>
+        </g>
+  <!-- Subtle watermark calligraphy badge in corner -->
+  <g opacity="0.16">
+    <text x="715" y="135" font-family="serif" font-size="92" fill="#1C1917" text-anchor="end">ض</text>
+  </g>
+</svg>

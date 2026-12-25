@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayan-arabic"
+version = "3.0.0"
+description = "Bayan (بيان) — Offline-First Python Qt6 Desktop-Programm zum Arabischlernen (Stufe 1) mit Installer & ZIP-Updater"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.6.0",
+    "pydantic>=2.8.0",
+]
+
+[project.optional-dependencies]
+network = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+    "gTTS>=2.5.1",
+]
+
+[project.scripts]
+bayan = "run:main"
+bayan-qt = "run_qt:main"
+bayan-update = "update_from_zip:main"
+
+[tool.setuptools]
+py-modules = ["run", "run_qt", "install", "update_from_zip"]
+packages = ["app", "qt_app", "qt_app.views", "scripts"]
+
+[tool.setuptools.package-data]
+app = ["data/*.json"]

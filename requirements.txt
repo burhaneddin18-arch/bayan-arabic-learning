@@ -1,0 +1,9 @@
+# Kernabhängigkeiten für die Offline-First Python Qt6 Desktop-App (kein Netzwerk nötig):
+PySide6>=6.6.0
+pydantic>=2.8.0
+
+# Optional für Web-Server / Netzwerk-Modus (nur bei Bedarf):
+# fastapi>=0.115.0
+# uvicorn>=0.30.0
+# python-multipart>=0.0.9
+# gTTS>=2.5.1

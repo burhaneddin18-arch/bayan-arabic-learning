@@ -1,0 +1,4998 @@
+{
+  "id": "arabic-level-1-bilingual-v2",
+  "title_de": "Bayan · Arabisch lernen (Stufe 1)",
+  "title_ar": "بَيَان · تَعَلُّمُ اللُّغَةِ العَرَبِيَّةِ (المُسْتَوَى الأَوَّل)",
+  "language": "Arabisch (Hocharabisch / الفصحى)",
+  "language_code": "ar-SA",
+  "version": "2.0.0",
+  "zones": [
+    {
+      "id": "throat",
+      "name_de": "Rachen & Kehle",
+      "name_ar": "الحَلْق والحَنْجَرَة",
+      "color": "#B45309"
+    },
+    {
+      "id": "lips",
+      "name_de": "Lippen",
+      "name_ar": "الشَّفَتَان",
+      "color": "#0F766E"
+    },
+    {
+      "id": "tongue_tip",
+      "name_de": "Zungenspitze & Zähne",
+      "name_ar": "طَرَف اللِّسَان",
+      "color": "#1D4ED8"
+    },
+    {
+      "id": "emphatic",
+      "name_de": "Emphatische Laute",
+      "name_ar": "حُرُوف الإِطْبَاق",
+      "color": "#9A3412"
+    },
+    {
+      "id": "palate",
+      "name_de": "Gaumen & Zungenrücken",
+      "name_ar": "الحَنَك ووَسَط اللِّسَان",
+      "color": "#3F6212"
+    }
+  ],
+  "letters": [
+    {
+      "id": "alif",
+      "order": 1,
+      "letter": "ا",
+      "name_de": "Alif",
+      "name_ar": "أَلِف",
+      "latin": "ʾ",
+      "ipa": "/ʔ/, /aː/",
+      "group_de": "Lektion 1 · Grundlagen",
+      "group_ar": "المجموعة ١ · الأساسيات",
+      "zone": "throat",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": false,
+      "articulation": {
+        "point_de": "Tiefe Kehle / offener Mundraum",
+        "point_ar": "أَقْصَى الحَلْق / الجَوْف",
+        "how_to_de": "Als Hamza (أ) kurzer Stimmabsatz wie vor 'Abend'; als Langvokal (ا) offenes langes 'aa'.",
+        "how_to_ar": "عند نطق الهمزة نفتح الصوت بوضوح، ومع الألف الممدودة يمتد الصوت بقدر حركتين.",
+        "tip_de": "Wie der Knacklaut vor 'Apfel' oder langes 'aa' in 'Saal'.",
+        "tip_ar": "فرّق في السمع بين الفتحة القصيرة (أَ) والمدّ الطويل (آ).",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Dehnung",
+        "airflow_ar": "حَرْف مَدّ"
+      },
+      "forms": {
+        "isolated": "ا",
+        "initial": "ا",
+        "medial": "ـا",
+        "final": "ـا"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "أَ",
+            "latin": "a",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "إِ",
+            "latin": "i",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "أُ",
+            "latin": "u",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "أْ",
+            "latin": "ʾ",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "آ",
+            "latin": "ā",
+            "name_de": "Maddah (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "إِي",
+            "latin": "ī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "أُو",
+            "latin": "ū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "asad",
+          "letter_id": "alif",
+          "target_letter": "ا",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "أَسَد",
+          "ar_plain": "اسد",
+          "syllables": "أَ · سَ · د",
+          "latin": "asad",
+          "de": "Löwe",
+          "hint_ar": "مَلِكُ الغَابَةِ",
+          "statement_ar": "الأَسَدُ مَلِكُ الغَابَةِ.",
+          "statement_latin": "al-asadu maliku l-ghābati.",
+          "statement_de": "Der Löwe ist der König des Waldes.",
+          "image_url": "/static/media/images/asad.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "kitab",
+          "letter_id": "alif",
+          "target_letter": "ا",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "lang",
+          "ar": "كِتَاب",
+          "ar_plain": "كتاب",
+          "syllables": "كِ · تَا · ب",
+          "latin": "kitāb",
+          "de": "Buch",
+          "hint_ar": "لِلقِرَاءَةِ وَالعِلْمِ",
+          "statement_ar": "هَذَا كِتَابٌ جَمِيلٌ.",
+          "statement_latin": "hādhā kitābun dschamīlun.",
+          "statement_de": "Das ist ein schönes Buch.",
+          "image_url": "/static/media/images/kitab.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "sama",
+          "letter_id": "alif",
+          "target_letter": "ا",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "سَمَاء",
+          "ar_plain": "سماء",
+          "syllables": "سَ · مَا · ء",
+          "latin": "samāʾ",
+          "de": "Himmel",
+          "hint_ar": "فَوْقَ الأَرْضِ",
+          "statement_ar": "السَّمَاءُ صَافِيَةٌ اليَوْمَ.",
+          "statement_latin": "as-samāʾu ṣāfiyatun al-yauma.",
+          "statement_de": "Der Himmel ist heute klar.",
+          "image_url": "/static/media/images/sama.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ba",
+      "order": 2,
+      "letter": "ب",
+      "name_de": "Ba",
+      "name_ar": "بَاء",
+      "latin": "b",
+      "ipa": "/b/",
+      "group_de": "Lektion 1 · Grundlagen",
+      "group_ar": "المجموعة ١ · الأساسيات",
+      "zone": "lips",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Beide Lippen schließen sich sanft und öffnen sich weich",
+        "point_ar": "الشَّفَتَانِ بِانْطِبَاقٍ لَيِّنٍ",
+        "how_to_de": "Schließe Ober- und Unterlippe locker und lass die Stimme mitschwingen. Ein Punkt liegt unten.",
+        "how_to_ar": "أَطبِق الشفتين برفق ثم افتحهما مع جهر واضح؛ للباء نقطة واحدة أسفلها.",
+        "tip_de": "Genau wie das weiche deutsche 'B' in 'Baum'.",
+        "tip_ar": "عند سكون الباء (بْ) تظهر قلقلة خفيفة واضحة.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Lippenverschluss",
+        "airflow_ar": "شَدِيد"
+      },
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "final": "ـب"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "بَ",
+            "latin": "ba",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "بِ",
+            "latin": "bi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "بُ",
+            "latin": "bu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "بْ",
+            "latin": "b",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "بَا",
+            "latin": "bā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "بِي",
+            "latin": "bī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "بُو",
+            "latin": "bū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "bayt",
+          "letter_id": "ba",
+          "target_letter": "ب",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "بَيْت",
+          "ar_plain": "بيت",
+          "syllables": "بَيْ · ت",
+          "latin": "bayt",
+          "de": "Haus",
+          "hint_ar": "مَسْكَنُ العَائِلَةِ",
+          "statement_ar": "بَيْتُنَا دَافِئٌ وَمُشْرِقٌ.",
+          "statement_latin": "baytunā dāfiʾun wa-muschriqun.",
+          "statement_de": "Unser Haus ist warm und sonnig.",
+          "image_url": "/static/media/images/bayt.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "jabal",
+          "letter_id": "ba",
+          "target_letter": "ب",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "جَبَل",
+          "ar_plain": "جبل",
+          "syllables": "جَ · بَ · ل",
+          "latin": "dschabal",
+          "de": "Berg",
+          "hint_ar": "مُرْتَفَعٌ طَبِيعِيٌّ",
+          "statement_ar": "الجَبَلُ عَالٍ جِدًّا.",
+          "statement_latin": "al-dschabalu ʿālin dschiddan.",
+          "statement_de": "Der Berg ist sehr hoch.",
+          "image_url": "/static/media/images/jabal.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "bab",
+          "letter_id": "ba",
+          "target_letter": "ب",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "بَاب",
+          "ar_plain": "باب",
+          "syllables": "بَا · ب",
+          "latin": "bāb",
+          "de": "Tür",
+          "hint_ar": "مَدْخَلُ البَيْتِ",
+          "statement_ar": "افْتَحِ البَابَ مِنْ فَضْلِكَ.",
+          "statement_latin": "iftaḥi l-bāba min faḍlika.",
+          "statement_de": "Öffne bitte die Tür.",
+          "image_url": "/static/media/images/bab.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ta",
+      "order": 3,
+      "letter": "ت",
+      "name_de": "Ta",
+      "name_ar": "تَاء",
+      "latin": "t",
+      "ipa": "/t/",
+      "group_de": "Lektion 1 · Grundlagen",
+      "group_ar": "المجموعة ١ · الأساسيات",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenspitze hinter den oberen Schneidezähnen",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ أُصُولِ الثَّنَايَا",
+        "how_to_de": "Tippe mit der Zungenspitze leicht an die oberen Zähne und löse sie hell. Zwei Punkte stehen oben.",
+        "how_to_ar": "اضغط بطرف اللسان على أصل الأسنان العليا وانطق صوتاً مرقّقاً؛ للتاء نقطتان فوقها.",
+        "tip_de": "Wie das helle deutsche 'T' in 'Tasse'.",
+        "tip_ar": "حافظ على ترقيق التاء كي لا تختلط بالطاء المفخّمة.",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Zahnverschluss",
+        "airflow_ar": "شَدِيد مُرَقَّق"
+      },
+      "forms": {
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "final": "ـت"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "تَ",
+            "latin": "ta",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "تِ",
+            "latin": "ti",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "تُ",
+            "latin": "tu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "تْ",
+            "latin": "t",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "تَا",
+            "latin": "tā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "تِي",
+            "latin": "tī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "تُو",
+            "latin": "tū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "tuffah",
+          "letter_id": "ta",
+          "target_letter": "ت",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "تُفَّاح",
+          "ar_plain": "تفاح",
+          "syllables": "تُفْ · فَا · ح",
+          "latin": "tuffāḥ",
+          "de": "Apfel",
+          "hint_ar": "فَاكِهَةٌ لَذِيذَةٌ",
+          "statement_ar": "أُحِبُّ التُّفَّاحَ الأَحْمَرَ.",
+          "statement_latin": "uḥibbu t-tuffāḥa l-aḥmara.",
+          "statement_de": "Ich mag rote Äpfel.",
+          "image_url": "/static/media/images/tuffah.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "maktab",
+          "letter_id": "ta",
+          "target_letter": "ت",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مَكْتَب",
+          "ar_plain": "مكتب",
+          "syllables": "مَكْ · تَ · ب",
+          "latin": "maktab",
+          "de": "Schreibtisch",
+          "hint_ar": "مَكَانُ الدِّرَاسَةِ",
+          "statement_ar": "القَلَمُ عَلَى المَكْتَبِ.",
+          "statement_latin": "al-qalamu ʿalā l-maktabi.",
+          "statement_de": "Der Stift liegt auf dem Schreibtisch.",
+          "image_url": "/static/media/images/maktab.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "bint",
+          "letter_id": "ta",
+          "target_letter": "ت",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "بِنْت",
+          "ar_plain": "بنت",
+          "syllables": "بِنْ · ت",
+          "latin": "bint",
+          "de": "Mädchen",
+          "hint_ar": "طِفْلَةٌ مُجْتَهِدَةٌ",
+          "statement_ar": "البِنْتُ تَقْرَأُ قِصَّةً.",
+          "statement_latin": "al-bintu taqraʾu qiṣṣatan.",
+          "statement_de": "Das Mädchen liest eine Geschichte.",
+          "image_url": "/static/media/images/bint.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "tha",
+      "order": 4,
+      "letter": "ث",
+      "name_de": "Tha",
+      "name_ar": "ثَاء",
+      "latin": "th",
+      "ipa": "/θ/",
+      "group_de": "Lektion 1 · Grundlagen",
+      "group_ar": "المجموعة ١ · الأساسيات",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenspitze locker zwischen den Schneidezähnen",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ أَطْرَافِ الثَّنَايَا",
+        "how_to_de": "Schiebe die Zungenspitze minimal zwischen die Zähne und blase sanft Luft hindurch. Drei Punkte oben.",
+        "how_to_ar": "أخرج طرف اللسان قليلاً بين الأسنان ودع الهواء يجري برفق؛ للثاء ثلاث نقاط.",
+        "tip_de": "Genau wie das englische stimmlose 'th' in 'think'.",
+        "tip_ar": "أخرج طرف اللسان قليلاً حتى لا يتحوّل الصوت إلى سين.",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Reibelaut",
+        "airflow_ar": "لَثَوِيّ رِخْو"
+      },
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "final": "ـث"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "ثَ",
+            "latin": "tha",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "ثِ",
+            "latin": "thi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "ثُ",
+            "latin": "thu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "ثْ",
+            "latin": "th",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "ثَا",
+            "latin": "thā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "ثِي",
+            "latin": "thī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "ثُو",
+            "latin": "thū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "thalj",
+          "letter_id": "tha",
+          "target_letter": "ث",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "ثَلْج",
+          "ar_plain": "ثلج",
+          "syllables": "ثَلْ · ج",
+          "latin": "thaldsch",
+          "de": "Schnee",
+          "hint_ar": "فِي الشِّتَاءِ",
+          "statement_ar": "الثَّلْجُ أَبْيَضُ وَبَارِدٌ.",
+          "statement_latin": "ath-thaldschu abyaḍu wa-bāridun.",
+          "statement_de": "Der Schnee ist weiß und kalt.",
+          "image_url": "/static/media/images/thalj.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "mathal",
+          "letter_id": "tha",
+          "target_letter": "ث",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مَثَل",
+          "ar_plain": "مثل",
+          "syllables": "مَ · ثَ · ل",
+          "latin": "mathal",
+          "de": "Sprichwort",
+          "hint_ar": "حِكْمَةٌ مَأْثُورَةٌ",
+          "statement_ar": "هَذَا مَثَلٌ حَكِيمٌ.",
+          "statement_latin": "hādhā mathalun ḥakīmun.",
+          "statement_de": "Das ist ein weises Sprichwort.",
+          "image_url": "/static/media/images/mathal.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "hadith",
+          "letter_id": "tha",
+          "target_letter": "ث",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "حَدِيث",
+          "ar_plain": "حديث",
+          "syllables": "حَ · دِي · ث",
+          "latin": "ḥadīth",
+          "de": "Gespräch",
+          "hint_ar": "حِوَارٌ وَكَلَامٌ",
+          "statement_ar": "كَانَ الحَدِيثُ مُفِيدًا.",
+          "statement_latin": "kāna l-ḥadīthu mufīdan.",
+          "statement_de": "Das Gespräch war hilfreich.",
+          "image_url": "/static/media/images/hadith.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "jim",
+      "order": 5,
+      "letter": "ج",
+      "name_de": "Dschim",
+      "name_ar": "جِيم",
+      "latin": "dsch",
+      "ipa": "/dʒ/",
+      "group_de": "Lektion 2 · Rachen & Gaumen",
+      "group_ar": "المجموعة ٢ · الحنك والحلق",
+      "zone": "palate",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenmitte am harten Gaumen",
+        "point_ar": "وَسَط اللِّسَانِ مَعَ الحَنَكِ الأَعْلَى",
+        "how_to_de": "Drücke den mittleren Zungenrücken an den harten Gaumen und löse ihn stimmhaft. Ein Punkt sitzt in der Mitte.",
+        "how_to_ar": "ارفع وسط اللسان نحو الحنك الأعلى وانطق صوتاً مجهوراً واضحاً.",
+        "tip_de": "Wie 'Dsch' in 'Dschungel'.",
+        "tip_ar": "انطق الجيم الفصيحة بوضوح من وسط اللسان كما في «جَمَل».",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Gaumenlaut",
+        "airflow_ar": "شَدِيد"
+      },
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "final": "ـج"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "جَ",
+            "latin": "dscha",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "جِ",
+            "latin": "dschi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "جُ",
+            "latin": "dschu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "جْ",
+            "latin": "dsch",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "جَا",
+            "latin": "dschā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "جِي",
+            "latin": "dschī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "جُو",
+            "latin": "dschū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "jamal",
+          "letter_id": "jim",
+          "target_letter": "ج",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "جَمَل",
+          "ar_plain": "جمل",
+          "syllables": "جَ · مَ · ل",
+          "latin": "dschamal",
+          "de": "Kamel",
+          "hint_ar": "سَفِينَةُ الصَّحْرَاءِ",
+          "statement_ar": "الجَمَلُ يَسِيرُ فِي الصَّحْرَاءِ.",
+          "statement_latin": "al-dschamalu yasīru fī ṣ-ṣaḥrāʾi.",
+          "statement_de": "Das Kamel wandert in der Wüste.",
+          "image_url": "/static/media/images/jamal.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "shajara",
+          "letter_id": "jim",
+          "target_letter": "ج",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "شَجَرَة",
+          "ar_plain": "شجرة",
+          "syllables": "شَ · جَ · رَ · ة",
+          "latin": "schadschara",
+          "de": "Baum",
+          "hint_ar": "تُعْطِينَا الظِّلَّ",
+          "statement_ar": "الشَّجَرَةُ خَضْرَاءُ وَظَلِيلَةٌ.",
+          "statement_latin": "asch-schadscharatu khaḍrāʾu wa-ẓalīlatun.",
+          "statement_de": "Der Baum ist grün und schattig.",
+          "image_url": "/static/media/images/shajara.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "burj",
+          "letter_id": "jim",
+          "target_letter": "ج",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "بُرْج",
+          "ar_plain": "برج",
+          "syllables": "بُرْ · ج",
+          "latin": "burdsch",
+          "de": "Turm",
+          "hint_ar": "بِنَاءٌ مُرْتَفِعٌ",
+          "statement_ar": "البُرْجُ يُطِلُّ عَلَى البَحْرِ.",
+          "statement_latin": "al-burdschu yuṭillu ʿalā l-baḥri.",
+          "statement_de": "Der Turm blickt auf das Meer.",
+          "image_url": "/static/media/images/burj.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ha_emph",
+      "order": 6,
+      "letter": "ح",
+      "name_de": "Ha (tief)",
+      "name_ar": "حَاء",
+      "latin": "ḥ",
+      "ipa": "/ħ/",
+      "group_de": "Lektion 2 · Rachen & Gaumen",
+      "group_ar": "المجموعة ٢ · الحنك والحلق",
+      "zone": "throat",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Mittlerer Rachen – warmer, klarer Hauch ohne Kratzen",
+        "point_ar": "وَسَط الحَلْقِ",
+        "how_to_de": "Verenge den mittleren Rachen sanft und hauche kräftig wie beim Anhauchen einer Brille – ohne Kratzen.",
+        "how_to_ar": "ضَيِّق وسط الحلق بلطف وأخرج نَفَساً دافئاً صافياً بلا خشخشة.",
+        "tip_de": "Wie warmes Anhauchen einer kalten Glasscheibe.",
+        "tip_ar": "فرّق بين الحاء الصافية (حَ) والخاء الاحتكاكية (خَ).",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Rachen-Hauch",
+        "airflow_ar": "حَلْقِيّ رِخْو"
+      },
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "final": "ـح"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "حَ",
+            "latin": "ḥa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "حِ",
+            "latin": "ḥi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "حُ",
+            "latin": "ḥu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "حْ",
+            "latin": "ḥ",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "حَا",
+            "latin": "ḥā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "حِي",
+            "latin": "ḥī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "حُو",
+            "latin": "ḥū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "hadiqa",
+          "letter_id": "ha_emph",
+          "target_letter": "ح",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "حَدِيقَة",
+          "ar_plain": "حديقة",
+          "syllables": "حَ · دِي · قَ · ة",
+          "latin": "ḥadīqa",
+          "de": "Garten",
+          "hint_ar": "مَكَانُ الأَزْهَارِ",
+          "statement_ar": "نَجْلِسُ فِي الحَدِيقَةِ.",
+          "statement_latin": "nadschlisu fī l-ḥadīqati.",
+          "statement_de": "Wir sitzen im Garten.",
+          "image_url": "/static/media/images/hadiqa.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "bahr",
+          "letter_id": "ha_emph",
+          "target_letter": "ح",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "بَحْر",
+          "ar_plain": "بحر",
+          "syllables": "بَحْ · ر",
+          "latin": "baḥr",
+          "de": "Meer",
+          "hint_ar": "مِيَاهٌ وَاسِعَةٌ",
+          "statement_ar": "البَحْرُ هَادِئٌ وَأَزْرَقُ.",
+          "statement_latin": "al-baḥru hādiʾun wa-azraqu.",
+          "statement_de": "Das Meer ist ruhig und blau.",
+          "image_url": "/static/media/images/bahr.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "miftah",
+          "letter_id": "ha_emph",
+          "target_letter": "ح",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "مِفْتَاح",
+          "ar_plain": "مفتاح",
+          "syllables": "مِفْ · تَا · ح",
+          "latin": "miftāḥ",
+          "de": "Schlüssel",
+          "hint_ar": "نَفْتَحُ بِهِ البَابَ",
+          "statement_ar": "هَذَا مِفْتَاحُ البَيْتِ.",
+          "statement_latin": "hādhā miftāḥu l-bayti.",
+          "statement_de": "Das ist der Hausschlüssel.",
+          "image_url": "/static/media/images/miftah.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "kha",
+      "order": 7,
+      "letter": "خ",
+      "name_de": "Cha",
+      "name_ar": "خَاء",
+      "latin": "kh",
+      "ipa": "/x/",
+      "group_de": "Lektion 2 · Rachen & Gaumen",
+      "group_ar": "المجموعة ٢ · الحنك والحلق",
+      "zone": "throat",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Oberer Rachen / weicher Gaumen – kräftiger Reibelaut",
+        "point_ar": "أَدْنَى الحَلْقِ",
+        "how_to_de": "Hebe den hinteren Zungenrücken Richtung Zäpfchen und lass Luft mit deutlicher Reibung vorbeiströmen.",
+        "how_to_ar": "قرّب أقصى اللسان من أعلى الحلق ودع الهواء يمرّ باحتكاكٍ واضح.",
+        "tip_de": "Genau wie das 'ch' in 'Bach' oder 'Nacht'.",
+        "tip_ar": "حافظ على سلاسة الصوت من دون مبالغة في الخشخشة.",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Reibelaut",
+        "airflow_ar": "حَلْقِيّ مُسْتَعْلٍ"
+      },
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "final": "ـخ"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "خَ",
+            "latin": "kha",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "خِ",
+            "latin": "khi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "خُ",
+            "latin": "khu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "خْ",
+            "latin": "kh",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "خَا",
+            "latin": "khā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "خِي",
+            "latin": "khī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "خُو",
+            "latin": "khū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "khubz",
+          "letter_id": "kha",
+          "target_letter": "خ",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "خُبْز",
+          "ar_plain": "خبز",
+          "syllables": "خُبْ · ز",
+          "latin": "khubz",
+          "de": "Brot",
+          "hint_ar": "طَعَامٌ يَوْمِيٌّ",
+          "statement_ar": "الخُبْزُ طَازَجٌ وَسَاخِنٌ.",
+          "statement_latin": "al-khubzu ṭāzadschun wa-sākhinun.",
+          "statement_de": "Das Brot ist frisch und warm.",
+          "image_url": "/static/media/images/khubz.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "nakhla",
+          "letter_id": "kha",
+          "target_letter": "خ",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "نَخْلَة",
+          "ar_plain": "نخلة",
+          "syllables": "نَخْ · لَ · ة",
+          "latin": "nakhla",
+          "de": "Palme",
+          "hint_ar": "تُثْمِرُ التَّمْرَ",
+          "statement_ar": "النَّخْلَةُ تُثْمِرُ تَمْرًا.",
+          "statement_latin": "an-nakhlatau tuthmiru tamran.",
+          "statement_de": "Die Palme trägt Datteln.",
+          "image_url": "/static/media/images/nakhla.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "matbakh",
+          "letter_id": "kha",
+          "target_letter": "خ",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "مَطْبَخ",
+          "ar_plain": "مطبخ",
+          "syllables": "مَطْ · بَ · خ",
+          "latin": "maṭbakh",
+          "de": "Küche",
+          "hint_ar": "مَكَانُ الطَّبْخِ",
+          "statement_ar": "نُعِدُّ الشَّايَ فِي المَطْبَخِ.",
+          "statement_latin": "nuʿiddu sch-schāya fī l-maṭbakhi.",
+          "statement_de": "Wir bereiten Tee in der Küche zu.",
+          "image_url": "/static/media/images/matbakh.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "dal",
+      "order": 8,
+      "letter": "د",
+      "name_de": "Dal",
+      "name_ar": "دَال",
+      "latin": "d",
+      "ipa": "/d/",
+      "group_de": "Lektion 3 · Zungenspitze",
+      "group_ar": "المجموعة ٣ · طرف اللسان",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": false,
+      "articulation": {
+        "point_de": "Zungenspitze hinter den oberen Schneidezähnen",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ أُصُولِ الثَّنَايَا",
+        "how_to_de": "Setze die Zungenspitze an die oberen Zähne und gib Stimme dazu. Verbindet nicht nach links.",
+        "how_to_ar": "ضع طرف اللسان على أصل الأسنان العليا بصوت مجهور ومرقّق؛ لا تتّصل بما بعدها.",
+        "tip_de": "Wie das deutsche 'D' in 'Dach'.",
+        "tip_ar": "تَذكّر أن الدال تتّصل بما قبلها فقط.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Zahnverschluss",
+        "airflow_ar": "شَدِيد مُرَقَّق"
+      },
+      "forms": {
+        "isolated": "د",
+        "initial": "د",
+        "medial": "ـد",
+        "final": "ـد"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "دَ",
+            "latin": "da",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "دِ",
+            "latin": "di",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "دُ",
+            "latin": "du",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "دْ",
+            "latin": "d",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "دَا",
+            "latin": "dā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "دِي",
+            "latin": "dī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "دُو",
+            "latin": "dū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "dars",
+          "letter_id": "dal",
+          "target_letter": "د",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "دَرْس",
+          "ar_plain": "درس",
+          "syllables": "دَرْ · س",
+          "latin": "dars",
+          "de": "Lektion",
+          "hint_ar": "تَعَلُّمٌ وَمَعْرِفَةٌ",
+          "statement_ar": "الدَّرْسُ الأَوَّلُ سَهْلٌ.",
+          "statement_latin": "ad-darsu l-awwalu sahlun.",
+          "statement_de": "Die erste Lektion ist leicht.",
+          "image_url": "/static/media/images/dars.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "madrasa",
+          "letter_id": "dal",
+          "target_letter": "د",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مَدْرَسَة",
+          "ar_plain": "مدرسة",
+          "syllables": "مَدْ · رَ · سَ · ة",
+          "latin": "madrasa",
+          "de": "Schule",
+          "hint_ar": "بَيْتُ العِلْمِ",
+          "statement_ar": "أَذْهَبُ إِلَى المَدْرَسَةِ صَبَاحًا.",
+          "statement_latin": "adhhabu ilā l-madrasati ṣabāḥan.",
+          "statement_de": "Ich gehe morgens in die Schule.",
+          "image_url": "/static/media/images/madrasa.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "yad",
+          "letter_id": "dal",
+          "target_letter": "د",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "يَد",
+          "ar_plain": "يد",
+          "syllables": "يَ · د",
+          "latin": "yad",
+          "de": "Hand",
+          "hint_ar": "نَكْتُبُ بِهَا",
+          "statement_ar": "نَكْتُبُ بِاليَدِ اليُمْنَى.",
+          "statement_latin": "naktubu bi-l-yadi l-yumnā.",
+          "statement_de": "Wir schreiben mit der rechten Hand.",
+          "image_url": "/static/media/images/yad.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "dhal",
+      "order": 9,
+      "letter": "ذ",
+      "name_de": "Dhal",
+      "name_ar": "ذَال",
+      "latin": "dh",
+      "ipa": "/ð/",
+      "group_de": "Lektion 3 · Zungenspitze",
+      "group_ar": "المجموعة ٣ · طرف اللسان",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": false,
+      "articulation": {
+        "point_de": "Zungenspitze weich zwischen den Zähnen – stimmhaft",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ أَطْرَافِ الثَّنَايَا",
+        "how_to_de": "Zungenspitze wie bei Tha (ث) zwischen den Zähnen, aber diesmal schwingt die Stimme mit.",
+        "how_to_ar": "أخرج طرف اللسان قليلاً بين الأسنان مع جهرٍ واضح؛ للذال نقطة فوقها.",
+        "tip_de": "Wie das stimmhafte englische 'th' in 'this' oder 'brother'.",
+        "tip_ar": "الذال هي المقابل المجهور للثاء (ث).",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Reibelaut",
+        "airflow_ar": "لَثَوِيّ رِخْو"
+      },
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذ",
+        "medial": "ـذ",
+        "final": "ـذ"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "ذَ",
+            "latin": "dha",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "ذِ",
+            "latin": "dhi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "ذُ",
+            "latin": "dhu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "ذْ",
+            "latin": "dh",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "ذَا",
+            "latin": "dhā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "ذِي",
+            "latin": "dhī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "ذُو",
+            "latin": "dhū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "dhahab",
+          "letter_id": "dhal",
+          "target_letter": "ذ",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "ذَهَب",
+          "ar_plain": "ذهب",
+          "syllables": "ذَ · هَ · ب",
+          "latin": "dhahab",
+          "de": "Gold",
+          "hint_ar": "مَعْدِنٌ ثَمِينٌ",
+          "statement_ar": "الخَاتَمُ مِنَ الذَّهَبِ.",
+          "statement_latin": "al-khātamu mina dh-dhahabi.",
+          "statement_de": "Der Ring ist aus Gold.",
+          "image_url": "/static/media/images/dhahab.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "hadha",
+          "letter_id": "dhal",
+          "target_letter": "ذ",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "lang",
+          "ar": "هَذَا",
+          "ar_plain": "هذا",
+          "syllables": "هَـا · ذَا",
+          "latin": "hādhā",
+          "de": "Dieser / Das",
+          "hint_ar": "اسْمُ إِشَارَةٍ",
+          "statement_ar": "هَذَا صَدِيقِي الجَدِيدُ.",
+          "statement_latin": "hādhā ṣadīqī l-dschadīdu.",
+          "statement_de": "Das ist mein neuer Freund.",
+          "image_url": "/static/media/images/hadha.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "ustadh",
+          "letter_id": "dhal",
+          "target_letter": "ذ",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "أُسْتَاذ",
+          "ar_plain": "أستاذ",
+          "syllables": "أُسْ · تَا · ذ",
+          "latin": "ustādh",
+          "de": "Lehrer",
+          "hint_ar": "مُعَلِّمُ الصَّفِّ",
+          "statement_ar": "الأُسْتَاذُ يَشْرَحُ الحُرُوفَ.",
+          "statement_latin": "al-ustādhu yaschraḥu l-ḥurūfa.",
+          "statement_de": "Der Lehrer erklärt die Buchstaben.",
+          "image_url": "/static/media/images/ustadh.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ra",
+      "order": 10,
+      "letter": "ر",
+      "name_de": "Ra",
+      "name_ar": "رَاء",
+      "latin": "r",
+      "ipa": "/r/",
+      "group_de": "Lektion 3 · Zungenspitze",
+      "group_ar": "المجموعة ٣ · طرف اللسان",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": false,
+      "articulation": {
+        "point_de": "Zungenspitze tippt federnd gegen den Zahndamm",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ اللِّثَةِ",
+        "how_to_de": "Ein kurzes, gerolltes Zungenspitzen-R (nicht im Rachen). Mit Fatha/Damma voller, mit Kasra heller.",
+        "how_to_ar": "تلمس ذروة اللسان اللثة العليا لمسةً خفيفة؛ تفخّم مع الفتح والضم وترقّق مع الكسر.",
+        "tip_de": "Wie das gerollte Zungenspitzen-R im Österreichischen, Bayerischen oder Italienischen.",
+        "tip_ar": "قارن بين الراء المفخّمة والراء المرقّقة مع الكسرة.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Vibrant",
+        "airflow_ar": "بَيْنِيّ"
+      },
+      "forms": {
+        "isolated": "ر",
+        "initial": "ر",
+        "medial": "ـر",
+        "final": "ـر"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "رَ",
+            "latin": "ra",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "رِ",
+            "latin": "ri",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "رُ",
+            "latin": "ru",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "رْ",
+            "latin": "r",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "رَا",
+            "latin": "rā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "رِي",
+            "latin": "rī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "رُو",
+            "latin": "rū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "rumman",
+          "letter_id": "ra",
+          "target_letter": "ر",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "رُمَّان",
+          "ar_plain": "رمان",
+          "syllables": "رُمْ · مَا · ن",
+          "latin": "rummān",
+          "de": "Granatapfel",
+          "hint_ar": "فَاكِهَةٌ حَمْرَاءُ",
+          "statement_ar": "الرُّمَّانُ فَاكِهَةٌ لَذِيذَةٌ.",
+          "statement_latin": "ar-rummānu fākihatun ladhīdhatun.",
+          "statement_de": "Der Granatapfel ist köstlich.",
+          "image_url": "/static/media/images/rumman.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "warda",
+          "letter_id": "ra",
+          "target_letter": "ر",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "وَرْدَة",
+          "ar_plain": "وردة",
+          "syllables": "وَرْ · دَ · ة",
+          "latin": "warda",
+          "de": "Rose",
+          "hint_ar": "زَهْرَةٌ عَطِرَةٌ",
+          "statement_ar": "الوَرْدَةُ عِطْرُهَا جَمِيلٌ.",
+          "statement_latin": "al-wardatu ʿiṭruhā dschamīlun.",
+          "statement_de": "Die Rose duftet wunderbar.",
+          "image_url": "/static/media/images/warda.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "qamar",
+          "letter_id": "ra",
+          "target_letter": "ر",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "قَمَر",
+          "ar_plain": "قمر",
+          "syllables": "قَ · مَ · ر",
+          "latin": "qamar",
+          "de": "Mond",
+          "hint_ar": "نُورُ اللَّيْلِ",
+          "statement_ar": "القَمَرُ يُضِيءُ اللَّيْلَ.",
+          "statement_latin": "al-qamaru yuḍīʾu l-layla.",
+          "statement_de": "Der Mond erhellt die Nacht.",
+          "image_url": "/static/media/images/qamar.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "zay",
+      "order": 11,
+      "letter": "ز",
+      "name_de": "Zay",
+      "name_ar": "زَاي",
+      "latin": "z",
+      "ipa": "/z/",
+      "group_de": "Lektion 3 · Zungenspitze",
+      "group_ar": "المجموعة ٣ · طرف اللسان",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": false,
+      "articulation": {
+        "point_de": "Zungenspitze nahe den unteren Zähnen – summendes S",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ الثَّنَايَا السُّفْلَى",
+        "how_to_de": "Lass die Luft summend wie eine Biene durch die Zähne strömen – niemals wie deutsches 'ts'!",
+        "how_to_ar": "أَطلق صوت صفيرٍ مجهورٍ رنّان مع بقاء اللسان داخل الأسنان.",
+        "tip_de": "Wie das weiche, summende deutsche 'S' in 'Sonne' oder 'Rose'.",
+        "tip_ar": "يبقى اللسان داخل الأسنان عند نطق الزاي.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Zischlaut",
+        "airflow_ar": "صَفِير رِخْو"
+      },
+      "forms": {
+        "isolated": "ز",
+        "initial": "ز",
+        "medial": "ـز",
+        "final": "ـز"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "زَ",
+            "latin": "za",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "زِ",
+            "latin": "zi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "زُ",
+            "latin": "zu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "زْ",
+            "latin": "z",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "زَا",
+            "latin": "zā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "زِي",
+            "latin": "zī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "زُو",
+            "latin": "zū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "zaytun",
+          "letter_id": "zay",
+          "target_letter": "ز",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "زَيْتُون",
+          "ar_plain": "زيتون",
+          "syllables": "زَيْ · تُو · ن",
+          "latin": "zaytūn",
+          "de": "Oliven",
+          "hint_ar": "شَجَرَةٌ مُبَارَكَةٌ",
+          "statement_ar": "شَجَرَةُ الزَّيْتُونِ مُبَارَكَةٌ.",
+          "statement_latin": "schadscharatu z-zaytūni mubārakatun.",
+          "statement_de": "Der Olivenbaum ist gesegnet.",
+          "image_url": "/static/media/images/zaytun.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "manzil",
+          "letter_id": "zay",
+          "target_letter": "ز",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مَنْزِل",
+          "ar_plain": "منزل",
+          "syllables": "مَنْ · زِ · ل",
+          "latin": "manzil",
+          "de": "Wohnhaus",
+          "hint_ar": "بَيْتٌ هَادِئٌ",
+          "statement_ar": "المَنْزِلُ قَرِيبٌ مِنَ النَّهْرِ.",
+          "statement_latin": "al-manzilu qarībun mina n-nahri.",
+          "statement_de": "Das Haus liegt nahe am Fluss.",
+          "image_url": "/static/media/images/manzil.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "aruzz",
+          "letter_id": "zay",
+          "target_letter": "ز",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "أَرُزّ",
+          "ar_plain": "أرز",
+          "syllables": "أَ · رُزْ · ز",
+          "latin": "aruzz",
+          "de": "Reis",
+          "hint_ar": "طَبَقٌ شَهِيٌّ",
+          "statement_ar": "نَطْبُخُ الأَرُزَّ لِلغَدَاءِ.",
+          "statement_latin": "naṭbukhu l-aruzza li-l-ghadāʾi.",
+          "statement_de": "Wir kochen Reis zum Mittagessen.",
+          "image_url": "/static/media/images/aruzz.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "sin",
+      "order": 12,
+      "letter": "س",
+      "name_de": "Sin",
+      "name_ar": "سِين",
+      "latin": "s",
+      "ipa": "/s/",
+      "group_de": "Lektion 3 · Zungenspitze",
+      "group_ar": "المجموعة ٣ · طرف اللسان",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenspitze locker hinter den Zähnen – helles S",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ الثَّنَايَا السُّفْلَى",
+        "how_to_de": "Ein klares, helles, stimmloses 'ss'. Die Zunge bleibt flach und entspannt (im Kontrast zu ص).",
+        "how_to_ar": "دع الهواء يجري بسلاسة وصفيرٍ مرقّق بين الأسنان مع انبساط اللسان.",
+        "tip_de": "Wie das scharfe 'ss' in 'Wasser'.",
+        "tip_ar": "ابتسم قليلاً عند نطق السين لتمييزها عن الصاد المفخّمة.",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Zischlaut",
+        "airflow_ar": "صَفِير رِخْو"
+      },
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "final": "ـس"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "سَ",
+            "latin": "sa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "سِ",
+            "latin": "si",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "سُ",
+            "latin": "su",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "سْ",
+            "latin": "s",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "سَا",
+            "latin": "sā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "سِي",
+            "latin": "sī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "سُو",
+            "latin": "sū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "samaka",
+          "letter_id": "sin",
+          "target_letter": "س",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "سَمَكَة",
+          "ar_plain": "سمكة",
+          "syllables": "سَ · مَ · كَ · ة",
+          "latin": "samaka",
+          "de": "Fisch",
+          "hint_ar": "تَعِيشُ فِي المَاءِ",
+          "statement_ar": "السَّمَكَةُ تَسْبَحُ فِي المَاءِ.",
+          "statement_latin": "as-samakatu tasbaḥu fī l-māʾi.",
+          "statement_de": "Der Fisch schwimmt im Wasser.",
+          "image_url": "/static/media/images/samaka.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "masjid",
+          "letter_id": "sin",
+          "target_letter": "س",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مَسْجِد",
+          "ar_plain": "مسجد",
+          "syllables": "مَسْ · جِ · د",
+          "latin": "masdschid",
+          "de": "Moschee",
+          "hint_ar": "مَكَانُ السَّكِينَةِ",
+          "statement_ar": "المَسْجِدُ هَادِئٌ وَوَاسِعٌ.",
+          "statement_latin": "al-masdschidu hādiʾun wa-wāsiʿun.",
+          "statement_de": "Die Moschee ist ruhig und weit.",
+          "image_url": "/static/media/images/masjid.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "shams",
+          "letter_id": "sin",
+          "target_letter": "س",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "شَمْس",
+          "ar_plain": "شمس",
+          "syllables": "شَمْ · س",
+          "latin": "schams",
+          "de": "Sonne",
+          "hint_ar": "نُورُ النَّهَارِ",
+          "statement_ar": "الشَّمْسُ تُشْرِقُ كُلَّ صَبَاحٍ.",
+          "statement_latin": "asch-schamsu tuschriqu kulla ṣabāḥin.",
+          "statement_de": "Die Sonne geht jeden Morgen auf.",
+          "image_url": "/static/media/images/shams.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "shin",
+      "order": 13,
+      "letter": "ش",
+      "name_de": "Schin",
+      "name_ar": "شِين",
+      "latin": "sch",
+      "ipa": "/ʃ/",
+      "group_de": "Lektion 3 · Zungenspitze",
+      "group_ar": "المجموعة ٣ · طرف اللسان",
+      "zone": "palate",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenmitte wölbt sich leicht zum vorderen Gaumen",
+        "point_ar": "وَسَط اللِّسَانِ مَعَ الحَنَكِ",
+        "how_to_de": "Runde die Lippen sanft nach vorn und lass einen breiten 'Sch'-Luftstrom ausströmen. Drei Punkte oben.",
+        "how_to_ar": "ارفع وسط اللسان قليلاً ودع الهواء ينتشر داخل الفم بصفة التّفشّي.",
+        "tip_de": "Genau wie das deutsche 'Sch' in 'Schule'.",
+        "tip_ar": "اشعر بانتشار الهواء العذب داخل الفم عند نطق الشين.",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Zischlaut",
+        "airflow_ar": "تَفَشٍّ رِخْو"
+      },
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "final": "ـش"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "شَ",
+            "latin": "scha",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "شِ",
+            "latin": "schi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "شُ",
+            "latin": "schu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "شْ",
+            "latin": "sch",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "شَا",
+            "latin": "schā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "شِي",
+            "latin": "schī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "شُو",
+            "latin": "schū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "shams_2",
+          "letter_id": "shin",
+          "target_letter": "ش",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "شَمْس",
+          "ar_plain": "شمس",
+          "syllables": "شَمْ · س",
+          "latin": "schams",
+          "de": "Sonne",
+          "hint_ar": "مَصْدَرُ الدِّفْءِ",
+          "statement_ar": "الشَّمْسُ تَمْنَحُنَا الدِّفْءَ.",
+          "statement_latin": "asch-schamsu tamnaḥunā d-difʾa.",
+          "statement_de": "Die Sonne schenkt uns Wärme.",
+          "image_url": "/static/media/images/shams.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "mishmish",
+          "letter_id": "shin",
+          "target_letter": "ش",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مِشْمِش",
+          "ar_plain": "مشمش",
+          "syllables": "مِشْ · مِ · ش",
+          "latin": "mischmisch",
+          "de": "Aprikose",
+          "hint_ar": "فَاكِهَةُ الصَّيْفِ",
+          "statement_ar": "المِشْمِشُ حُلْوٌ فِي الصَّيْفِ.",
+          "statement_latin": "al-mischmischu ḥulwun fī ṣ-ṣayfi.",
+          "statement_de": "Aprikosen sind im Sommer süß.",
+          "image_url": "/static/media/images/mishmish.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "farash",
+          "letter_id": "shin",
+          "target_letter": "ش",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "فَرَاش",
+          "ar_plain": "فراش",
+          "syllables": "فَ · رَا · ش",
+          "latin": "farāsch",
+          "de": "Schmetterlinge",
+          "hint_ar": "أَجْنِحَةٌ مُلَوَّنَةٌ",
+          "statement_ar": "الفَرَاشُ يَطِيرُ فَوْقَ الزُّهُورِ.",
+          "statement_latin": "al-farāschu yaṭīru fauqa z-zuhūri.",
+          "statement_de": "Schmetterlinge fliegen über Blumen.",
+          "image_url": "/static/media/images/farash.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "sad",
+      "order": 14,
+      "letter": "ص",
+      "name_de": "Sad (emph.)",
+      "name_ar": "صَاد",
+      "latin": "ṣ",
+      "ipa": "/sˤ/",
+      "group_de": "Lektion 4 · Emphatische Laute",
+      "group_ar": "المجموعة ٤ · حروف الإطباق",
+      "zone": "emphatic",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenspitze wie S + hinterer Zungenrücken hoch",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ الإِطْبَاقِ",
+        "how_to_de": "Sprich ein scharfes 'ss', während sich der hintere Zungenrücken zum weichen Gaumen hebt – dunkler, voller Klang.",
+        "how_to_ar": "انطق الصفير مع رفع أقصى اللسان نحو الحنك الأعلى فيصدر صوتٌ مفخّمٌ ممتلئ.",
+        "tip_de": "Ein tiefes, dunkles 'S' mit großem Klangraum im Mund.",
+        "tip_ar": "قارن بين «سَارَ» و«صَارَ» لتلمس أثر الإطباق فوراً.",
+        "voicing_de": "emphatisch",
+        "voicing_ar": "مُفَخَّم مَهْمُوس",
+        "airflow_de": "Emph. Zischlaut",
+        "airflow_ar": "رِخْو مُطْبَق"
+      },
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "final": "ـص"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "صَ",
+            "latin": "ṣa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "صِ",
+            "latin": "ṣi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "صُ",
+            "latin": "ṣu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "صْ",
+            "latin": "ṣ",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "صَا",
+            "latin": "ṣā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "صِي",
+            "latin": "ṣī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "صُو",
+            "latin": "ṣū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "sabah",
+          "letter_id": "sad",
+          "target_letter": "ص",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "صَبَاح",
+          "ar_plain": "صباح",
+          "syllables": "صَ · بَا · ح",
+          "latin": "ṣabāḥ",
+          "de": "Morgen",
+          "hint_ar": "بِدَايَةُ اليَوْمِ",
+          "statement_ar": "صَبَاحُ الخَيْرِ يَا صَدِيقِي!",
+          "statement_latin": "ṣabāḥu l-khairi yā ṣadīqī!",
+          "statement_de": "Guten Morgen, mein Freund!",
+          "image_url": "/static/media/images/sabah.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "asfur",
+          "letter_id": "sad",
+          "target_letter": "ص",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "lang",
+          "ar": "عُصْفُور",
+          "ar_plain": "عصفور",
+          "syllables": "عُصْ · فُو · ر",
+          "latin": "ʿuṣfūr",
+          "de": "Vogel",
+          "hint_ar": "طَائِرٌ مُغَرِّدٌ",
+          "statement_ar": "العُصْفُورُ يُغَرِّدُ عَلَى الغُصْنِ.",
+          "statement_latin": "al-ʿuṣfūru yugharridu ʿalā l-ghuṣni.",
+          "statement_de": "Der Vogel zwitschert auf dem Ast.",
+          "image_url": "/static/media/images/asfur.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "qafas",
+          "letter_id": "sad",
+          "target_letter": "ص",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "قَفَص",
+          "ar_plain": "قفص",
+          "syllables": "قَ · فَ · ص",
+          "latin": "qafaṣ",
+          "de": "Käfig",
+          "hint_ar": "مَسْكَنُ الطَّيْرِ",
+          "statement_ar": "فَتَحْنَا القَفَصَ لِيَطِيرَ الطَّيْرُ.",
+          "statement_latin": "fataḥnā l-qafaṣa li-yaṭīra ṭ-ṭairu.",
+          "statement_de": "Wir öffneten den Käfig für den Vogel.",
+          "image_url": "/static/media/images/qafas.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "dad",
+      "order": 15,
+      "letter": "ض",
+      "name_de": "Dad (emph.)",
+      "name_ar": "ضَاد",
+      "latin": "ḍ",
+      "ipa": "/dˤ/",
+      "group_de": "Lektion 4 · Emphatische Laute",
+      "group_ar": "المجموعة ٤ · حروف الإطباق",
+      "zone": "emphatic",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Seitlicher Zungenrand an die oberen Backenzähne",
+        "point_ar": "حَافَة اللِّسَانِ مَعَ الأَضْرَاسِ العُلْيَا",
+        "how_to_de": "Drücke die Zunge breit gegen die oberen Backenzähne für ein tiefes, volles 'D'. Das Arabische heißt 'Sprache des Dad'.",
+        "how_to_ar": "ألصق حافة اللسان بالأضراس العلوية مع تفخيم وجهر واستطالة خفيفة.",
+        "tip_de": "Ein kraftvolles, dunkles 'D' tief im Mundraum.",
+        "tip_ar": "تدرّب على التمييز بين الدال المرقّقة والضاد المفخّمة.",
+        "voicing_de": "emphatisch",
+        "voicing_ar": "مُفَخَّم مَجْهُور",
+        "airflow_de": "Emph. Verschluss",
+        "airflow_ar": "اسْتِطَالَة"
+      },
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "final": "ـض"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "ضَ",
+            "latin": "ḍa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "ضِ",
+            "latin": "ḍi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "ضُ",
+            "latin": "ḍu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "ضْ",
+            "latin": "ḍ",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "ضَا",
+            "latin": "ḍā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "ضِي",
+            "latin": "ḍī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "ضُو",
+            "latin": "ḍū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "difda",
+          "letter_id": "dad",
+          "target_letter": "ض",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "ضِفْدَع",
+          "ar_plain": "ضفدع",
+          "syllables": "ضِفْ · دَ · ع",
+          "latin": "ḍifdaʿ",
+          "de": "Frosch",
+          "hint_ar": "يَعِيشُ قُرْبَ المَاءِ",
+          "statement_ar": "الضِّفْدَعُ يَقْفِزُ قُرْبَ البِرْكَةِ.",
+          "statement_latin": "aḍ-ḍifdaʿu yaqfizu qurba l-birkati.",
+          "statement_de": "Der Frosch hüpft am Teich.",
+          "image_url": "/static/media/images/difda.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "akhdar",
+          "letter_id": "dad",
+          "target_letter": "ض",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "أَخْضَر",
+          "ar_plain": "أخضر",
+          "syllables": "أَخْ · ضَ · ر",
+          "latin": "akhḍar",
+          "de": "Grün",
+          "hint_ar": "لَوْنُ الطَّبِيعَةِ",
+          "statement_ar": "العُشْبُ أَخْضَرُ بَعْدَ المَطَرِ.",
+          "statement_latin": "al-ʿuschbu akhḍaru baʿda l-maṭari.",
+          "statement_de": "Das Gras ist grün nach dem Regen.",
+          "image_url": "/static/media/images/akhdar.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "ard",
+          "letter_id": "dad",
+          "target_letter": "ض",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "أَرْض",
+          "ar_plain": "أرض",
+          "syllables": "أَرْ · ض",
+          "latin": "arḍ",
+          "de": "Erde",
+          "hint_ar": "كَوْكَبُنَا الجَمِيلُ",
+          "statement_ar": "الأَرْضُ تَدُورُ حَوْلَ الشَّمْسِ.",
+          "statement_latin": "al-arḍu tadūru ḥaula sch-schamsi.",
+          "statement_de": "Die Erde dreht sich um die Sonne.",
+          "image_url": "/static/media/images/ard.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ta_emph",
+      "order": 16,
+      "letter": "ط",
+      "name_de": "Ta (emph.)",
+      "name_ar": "طَاء",
+      "latin": "ṭ",
+      "ipa": "/tˤ/",
+      "group_de": "Lektion 4 · Emphatische Laute",
+      "group_ar": "المجموعة ٤ · حروف الإطباق",
+      "zone": "emphatic",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenspitze am Zahndamm + Zungenrücken hoch",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ الإِطْبَاقِ",
+        "how_to_de": "Ein kräftiges, unbehauchtes 'T' mit tiefem Resonanzraum – der folgende Vokal klingt voll und dunkel.",
+        "how_to_ar": "أَطبِق طرف اللسان بقوّة عند أصل الأسنان العليا وارفع أقصى اللسان من دون همس.",
+        "tip_de": "Dunkles, kräftiges 'T' ohne Hauch (Kontrast zu ت).",
+        "tip_ar": "استمع إلى الفرق الواضح بين «تِين» و«طِين».",
+        "voicing_de": "emphatisch",
+        "voicing_ar": "مُفَخَّم مَجْهُور",
+        "airflow_de": "Emph. Verschluss",
+        "airflow_ar": "شَدِيد مُطْبَق"
+      },
+      "forms": {
+        "isolated": "ط",
+        "initial": "طـ",
+        "medial": "ـطـ",
+        "final": "ـط"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "طَ",
+            "latin": "ṭa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "طِ",
+            "latin": "ṭi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "طُ",
+            "latin": "ṭu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "طْ",
+            "latin": "ṭ",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "طَا",
+            "latin": "ṭā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "طِي",
+            "latin": "ṭī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "طُو",
+            "latin": "ṭū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "tair",
+          "letter_id": "ta_emph",
+          "target_letter": "ط",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "طَائِر",
+          "ar_plain": "طائر",
+          "syllables": "طَا · ئِ · ر",
+          "latin": "ṭāʾir",
+          "de": "Vogel",
+          "hint_ar": "يُحَلِّقُ فِي الجَوِّ",
+          "statement_ar": "الطَّائِرُ يُحَلِّقُ فِي السَّمَاءِ.",
+          "statement_latin": "aṭ-ṭāʾiru yuḥalliqu fī s-samāʾi.",
+          "statement_de": "Der Vogel kreist am Himmel.",
+          "image_url": "/static/media/images/tair.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "matar",
+          "letter_id": "ta_emph",
+          "target_letter": "ط",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مَطَر",
+          "ar_plain": "مطر",
+          "syllables": "مَ · طَ · ر",
+          "latin": "maṭar",
+          "de": "Regen",
+          "hint_ar": "غَيْثُ السَّمَاءِ",
+          "statement_ar": "المَطَرُ يَرْوِي الأَشْجَارَ.",
+          "statement_latin": "al-maṭaru yarwī l-aschdschāra.",
+          "statement_de": "Der Regen bewässert die Bäume.",
+          "image_url": "/static/media/images/matar.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "qitt",
+          "letter_id": "ta_emph",
+          "target_letter": "ط",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "قِطّ",
+          "ar_plain": "قط",
+          "syllables": "قِطْ · ط",
+          "latin": "qiṭṭ",
+          "de": "Katze",
+          "hint_ar": "حَيَوَانٌ أَلِيفٌ",
+          "statement_ar": "القِطُّ يَنَامُ فِي الشَّمْسِ.",
+          "statement_latin": "al-qiṭṭu yanāmu fī sch-schamsi.",
+          "statement_de": "Die Katze schläft in der Sonne.",
+          "image_url": "/static/media/images/qitt.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "za_emph",
+      "order": 17,
+      "letter": "ظ",
+      "name_de": "Za (emph.)",
+      "name_ar": "ظَاء",
+      "latin": "ẓ",
+      "ipa": "/ðˤ/",
+      "group_de": "Lektion 4 · Emphatische Laute",
+      "group_ar": "المجموعة ٤ · حروف الإطباق",
+      "zone": "emphatic",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenspitze zwischen den Zähnen + Emphase",
+        "point_ar": "أَطْرَاف الثَّنَايَا مَعَ الإِطْبَاقِ",
+        "how_to_de": "Beginne wie beim stimmhaften englischen 'th' (ذ) und hebe gleichzeitig den hinteren Zungenrücken.",
+        "how_to_ar": "أَخرِج طرف اللسان قليلاً بين الأسنان مع رفع أقصى اللسان لتفخيم الصوت.",
+        "tip_de": "Tiefes, emphatisches stimmhaftes 'th'.",
+        "tip_ar": "الظاء هي النسخة المفخّمة من الذال (ذَ ← ظَ).",
+        "voicing_de": "emphatisch",
+        "voicing_ar": "مُفَخَّم مَجْهُور",
+        "airflow_de": "Emph. Reibelaut",
+        "airflow_ar": "رِخْو مُطْبَق"
+      },
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "final": "ـظ"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "ظَ",
+            "latin": "ẓa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "ظِ",
+            "latin": "ẓi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "ظُ",
+            "latin": "ẓu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "ظْ",
+            "latin": "ẓ",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "ظَا",
+            "latin": "ẓā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "ظِي",
+            "latin": "ẓī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "ظُو",
+            "latin": "ẓū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "zill",
+          "letter_id": "za_emph",
+          "target_letter": "ظ",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "ظِلّ",
+          "ar_plain": "ظل",
+          "syllables": "ظِلْ · ل",
+          "latin": "ẓill",
+          "de": "Schatten",
+          "hint_ar": "يَحْمِينَا مِنَ الحَرِّ",
+          "statement_ar": "نَسْتَرِيحُ تَحْتَ الظِّلِّ.",
+          "statement_latin": "nastarīḥu taḥta ẓ-ẓilli.",
+          "statement_de": "Wir ruhen im Schatten aus.",
+          "image_url": "/static/media/images/zill.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "nazara",
+          "letter_id": "za_emph",
+          "target_letter": "ظ",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "نَظَرَ",
+          "ar_plain": "نظر",
+          "syllables": "نَ · ظَ · رَ",
+          "latin": "naẓara",
+          "de": "schauen",
+          "hint_ar": "شَاهَدَ وَتَأَمَّلَ",
+          "statement_ar": "نَظَرَ الوَلَدُ إِلَى النُّجُومِ.",
+          "statement_latin": "naẓara l-waladu ilā n-nudschūmi.",
+          "statement_de": "Der Junge schaute zu den Sternen.",
+          "image_url": "/static/media/images/nazara.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "hifz",
+          "letter_id": "za_emph",
+          "target_letter": "ظ",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "حِفْظ",
+          "ar_plain": "حفظ",
+          "syllables": "حِفْ · ظ",
+          "latin": "ḥifẓ",
+          "de": "Merken",
+          "hint_ar": "تَثْبِيتُ التَّعَلُّمِ",
+          "statement_ar": "التَّكْرَارُ يُسَاعِدُ عَلَى الحِفْظِ.",
+          "statement_latin": "at-takrāru yusāʿidu ʿalā l-ḥifẓi.",
+          "statement_de": "Wiederholung hilft beim Merken.",
+          "image_url": "/static/media/images/hifz.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ayn",
+      "order": 18,
+      "letter": "ع",
+      "name_de": "Ayn",
+      "name_ar": "عَيْن",
+      "latin": "ʿ",
+      "ipa": "/ʕ/",
+      "group_de": "Lektion 2 · Rachen & Gaumen",
+      "group_ar": "المجموعة ٢ · الحنك والحلق",
+      "zone": "throat",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Mittlerer Rachen – stimmhafter Resonanzlaut",
+        "point_ar": "وَسَط الحَلْقِ",
+        "how_to_de": "Das stimmhafte Gegenstück zu ح: Ziehe den mittleren Rachen leicht zusammen und lass die Stimme warm vibrieren.",
+        "how_to_ar": "ضَيِّق وسط الحلق بلطف وأَطلق صوتاً دافئاً عميقاً متوسّط الجريان.",
+        "tip_de": "Klingt wie ein warmes, resonantes 'a' aus dem tiefen Rachen.",
+        "tip_ar": "تمرّن على نطق «عَ · عِ · عُ» و«عَا · عِي · عُو» بهدوء.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Rachen-Enge",
+        "airflow_ar": "بَيْنِيّ حَلْقِيّ"
+      },
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "final": "ـع"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "عَ",
+            "latin": "ʿa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "عِ",
+            "latin": "ʿi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "عُ",
+            "latin": "ʿu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "عْ",
+            "latin": "ʿ",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "عَا",
+            "latin": "ʿā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "عِي",
+            "latin": "ʿī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "عُو",
+            "latin": "ʿū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "inab",
+          "letter_id": "ayn",
+          "target_letter": "ع",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "عِنَب",
+          "ar_plain": "عنب",
+          "syllables": "عِ · نَ · ب",
+          "latin": "ʿinab",
+          "de": "Trauben",
+          "hint_ar": "عَنَاقِيدُ حُلْوَةٌ",
+          "statement_ar": "العِنَبُ طَازَجٌ وَحُلْوٌ.",
+          "statement_latin": "al-ʿinabu ṭāzadschun wa-ḥulwun.",
+          "statement_de": "Die Trauben sind frisch und süß.",
+          "image_url": "/static/media/images/inab.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "saa",
+          "letter_id": "ayn",
+          "target_letter": "ع",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "lang",
+          "ar": "سَاعَة",
+          "ar_plain": "ساعة",
+          "syllables": "سَا · عَ · ة",
+          "latin": "sāʿa",
+          "de": "Uhr / Stunde",
+          "hint_ar": "لِقِيَاسِ الوَقْتِ",
+          "statement_ar": "السَّاعَةُ تُشِيرُ إِلَى الثَّامِنَةِ.",
+          "statement_latin": "as-sāʿatu tuschīru ilā th-thāminati.",
+          "statement_de": "Die Uhr zeigt acht Uhr an.",
+          "image_url": "/static/media/images/saa.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "rabi",
+          "letter_id": "ayn",
+          "target_letter": "ع",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "رَبِيع",
+          "ar_plain": "ربيع",
+          "syllables": "رَ · بِي · ع",
+          "latin": "rabīʿ",
+          "de": "Frühling",
+          "hint_ar": "فَصْلُ الأَزْهَارِ",
+          "statement_ar": "تَتَفَتَّحُ الأَزْهَارُ فِي الرَّبِيعِ.",
+          "statement_latin": "tatafattaḥu l-azhāru fī r-rabīʿi.",
+          "statement_de": "Im Frühling blühen die Blumen.",
+          "image_url": "/static/media/images/rabi.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ghayn",
+      "order": 19,
+      "letter": "غ",
+      "name_de": "Ghayn",
+      "name_ar": "غَيْن",
+      "latin": "gh",
+      "ipa": "/ɣ/",
+      "group_de": "Lektion 2 · Rachen & Gaumen",
+      "group_ar": "المجموعة ٢ · الحنك والحلق",
+      "zone": "throat",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Oberer Rachen – weiches, stimmhaftes Rachen-R",
+        "point_ar": "أَدْنَى الحَلْقِ",
+        "how_to_de": "Wie ein sehr weiches norddeutsches oder französisches Rachen-R am weichen Gaumen. Ein Punkt steht oben.",
+        "how_to_ar": "تخرج من مخرج الخاء ولكن بصوتٍ مجهورٍ رقيقِ الاهتزاز عند أعلى الحلق.",
+        "tip_de": "Sehr ähnlich dem weichen deutschen Rachen-'R' in 'Regen'.",
+        "tip_ar": "أرخِ الحلق قليلاً ليخرج صوت الغين سلساً.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور مُفَخَّم",
+        "airflow_de": "Gaumen-Reibelaut",
+        "airflow_ar": "رِخْو حَلْقِيّ"
+      },
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "final": "ـغ"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "غَ",
+            "latin": "gha",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "غِ",
+            "latin": "ghi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "غُ",
+            "latin": "ghu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "غْ",
+            "latin": "gh",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "غَا",
+            "latin": "ghā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "غِي",
+            "latin": "ghī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "غُو",
+            "latin": "ghū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "ghaym",
+          "letter_id": "ghayn",
+          "target_letter": "غ",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "غَيْم",
+          "ar_plain": "غيم",
+          "syllables": "غَيْ · م",
+          "latin": "ghaym",
+          "de": "Wolke",
+          "hint_ar": "سَحَابٌ أَبْيَضُ",
+          "statement_ar": "الغَيْمُ الأَبْيَضُ يَسِيرُ بِبُطْءٍ.",
+          "statement_latin": "al-ghaymu l-abyaḍu yasīru bi-buṭʾin.",
+          "statement_de": "Die weiße Wolke zieht langsam.",
+          "image_url": "/static/media/images/ghaym.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "lugha",
+          "letter_id": "ghayn",
+          "target_letter": "غ",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "لُغَة",
+          "ar_plain": "لغة",
+          "syllables": "لُ · غَ · ة",
+          "latin": "lugha",
+          "de": "Sprache",
+          "hint_ar": "وَسِيلَةُ التَّوَاصُلِ",
+          "statement_ar": "اللُّغَةُ العَرَبِيَّةُ غَنِيَّةٌ وَجَمِيلَةٌ.",
+          "statement_latin": "al-lughatu l-ʿarabiyyatu ghaniyyatun wa-dschamīlatun.",
+          "statement_de": "Die arabische Sprache ist reich und schön.",
+          "image_url": "/static/media/images/lugha.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "farigh",
+          "letter_id": "ghayn",
+          "target_letter": "غ",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "فَارِغ",
+          "ar_plain": "فارغ",
+          "syllables": "فَا · رِ · غ",
+          "latin": "fārigh",
+          "de": "leer",
+          "hint_ar": "لَيْسَ فِيهِ شَيْءٌ",
+          "statement_ar": "الكُوبُ فَارِغٌ الآنَ.",
+          "statement_latin": "al-kūbu fārighun al-āna.",
+          "statement_de": "Die Tasse ist jetzt leer.",
+          "image_url": "/static/media/images/farigh.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "fa",
+      "order": 20,
+      "letter": "ف",
+      "name_de": "Fa",
+      "name_ar": "فَاء",
+      "latin": "f",
+      "ipa": "/f/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "lips",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Obere Schneidezähne auf der Unterlippe",
+        "point_ar": "بَطْنُ الشَّفَةِ السُّفْلَى مَعَ الثَّنَايَا",
+        "how_to_de": "Setze die oberen Zähne locker auf die Unterlippe und lass die Luft sanft ausströmen. Ein Punkt oben.",
+        "how_to_ar": "لامس بأطراف الأسنان العلوية باطن الشفة السفلى ودع الهواء ينساب بسلاسة.",
+        "tip_de": "Genau wie das deutsche 'F' in 'Fenster'.",
+        "tip_ar": "ميّز شكل الفاء (نقطة واحدة) عن القاف (نقطتان).",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Lippen-Zahn-Laut",
+        "airflow_ar": "شَفَوِيّ رِخْو"
+      },
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "final": "ـف"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "فَ",
+            "latin": "fa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "فِ",
+            "latin": "fi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "فُ",
+            "latin": "fu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "فْ",
+            "latin": "f",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "فَا",
+            "latin": "fā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "فِي",
+            "latin": "fī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "فُو",
+            "latin": "fū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "fil",
+          "letter_id": "fa",
+          "target_letter": "ف",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "فِيل",
+          "ar_plain": "فيل",
+          "syllables": "فِي · ل",
+          "latin": "fīl",
+          "de": "Elefant",
+          "hint_ar": "حَيَوَانٌ كَبِيرٌ",
+          "statement_ar": "الفِيلُ حَيَوَانٌ قَوِيٌّ وَلَطِيفٌ.",
+          "statement_latin": "al-fīlu ḥayawānun qawiyyun wa-laṭīfun.",
+          "statement_de": "Der Elefant ist stark und sanft.",
+          "image_url": "/static/media/images/fil.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "miftah_2",
+          "letter_id": "fa",
+          "target_letter": "ف",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "lang",
+          "ar": "مِفْتَاح",
+          "ar_plain": "مفتاح",
+          "syllables": "مِفْ · تَا · ح",
+          "latin": "miftāḥ",
+          "de": "Schlüssel",
+          "hint_ar": "مِفْتَاحٌ نُحَاسِيٌّ",
+          "statement_ar": "المِفْتَاحُ الذَّهَبِيُّ عَلَى الطَّاوِلَةِ.",
+          "statement_latin": "al-miftāḥu dh-dhahabiyyu ʿalā ṭ-ṭāwilati.",
+          "statement_de": "Der goldene Schlüssel liegt auf dem Tisch.",
+          "image_url": "/static/media/images/miftah.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "sayf",
+          "letter_id": "fa",
+          "target_letter": "ف",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "صَيْف",
+          "ar_plain": "صيف",
+          "syllables": "صَيْ · ف",
+          "latin": "ṣayf",
+          "de": "Sommer",
+          "hint_ar": "فَصْلُ الشَّمْسِ",
+          "statement_ar": "فِي الصَّيْفِ نَسْبَحُ فِي البَحْرِ.",
+          "statement_latin": "fī ṣ-ṣayfi nasbaḥu fī l-baḥri.",
+          "statement_de": "Im Sommer schwimmen wir im Meer.",
+          "image_url": "/static/media/images/sayf.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "qaf",
+      "order": 21,
+      "letter": "ق",
+      "name_de": "Qaf",
+      "name_ar": "قَاف",
+      "latin": "q",
+      "ipa": "/q/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "palate",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Hinterster Zungenrücken am Gaumenzäpfchen",
+        "point_ar": "أَقْصَى اللِّسَانِ مَعَ اللَّهَاةِ",
+        "how_to_de": "Ein tiefes, dunkles 'K' ganz hinten am Zäpfchen – viel tiefer als deutsches 'K'. Zwei Punkte oben.",
+        "how_to_ar": "ارفع أقصى اللسان إلى عمق الحنك اللين عند اللهاة وأطلق صوتاً قوياً مفخّماً.",
+        "tip_de": "Wie ein sehr tiefes, dunkles 'K' ganz hinten im Rachen.",
+        "tip_ar": "درّب أذنك على الفرق بين «قَلْب» و«كَلْب».",
+        "voicing_de": "tief · kräftig",
+        "voicing_ar": "مَجْهُور مُفَخَّم",
+        "airflow_de": "Uvular-Verschluss",
+        "airflow_ar": "شَدِيد"
+      },
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "final": "ـق"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "قَ",
+            "latin": "qa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "قِ",
+            "latin": "qi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "قُ",
+            "latin": "qu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "قْ",
+            "latin": "q",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "قَا",
+            "latin": "qā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "قِي",
+            "latin": "qī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "قُو",
+            "latin": "qū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "qalam",
+          "letter_id": "qaf",
+          "target_letter": "ق",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "قَلَم",
+          "ar_plain": "قلم",
+          "syllables": "قَ · لَ · م",
+          "latin": "qalam",
+          "de": "Stift / Rohrfeder",
+          "hint_ar": "أَدَاةُ الكِتَابَةِ",
+          "statement_ar": "أَكْتُبُ الحَرْفَ بِالقَلَمِ.",
+          "statement_latin": "aktubu l-ḥarfa bi-l-qalami.",
+          "statement_de": "Ich schreibe den Buchstaben mit dem Stift.",
+          "image_url": "/static/media/images/qalam.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "baqara",
+          "letter_id": "qaf",
+          "target_letter": "ق",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "بَقَرَة",
+          "ar_plain": "بقرة",
+          "syllables": "بَ · قَ · رَ · ة",
+          "latin": "baqara",
+          "de": "Kuh",
+          "hint_ar": "تُعْطِينَا الحَلِيبَ",
+          "statement_ar": "البَقَرَةُ تَرْعَى فِي المَرْجِ.",
+          "statement_latin": "al-baqaratu tarʿā fī l-mardschi.",
+          "statement_de": "Die Kuh grast auf der Wiese.",
+          "image_url": "/static/media/images/baqara.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "tariq",
+          "letter_id": "qaf",
+          "target_letter": "ق",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "طَرِيق",
+          "ar_plain": "طريق",
+          "syllables": "طَ · رِي · ق",
+          "latin": "ṭarīq",
+          "de": "Weg",
+          "hint_ar": "مَسَارُ السَّفَرِ",
+          "statement_ar": "الطَّرِيقُ إِلَى القَرْيَةِ جَمِيلٌ.",
+          "statement_latin": "aṭ-ṭarīqu ilā l-qaryati dschamīlun.",
+          "statement_de": "Der Weg ins Dorf ist schön.",
+          "image_url": "/static/media/images/tariq.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "kaf",
+      "order": 22,
+      "letter": "ك",
+      "name_de": "Kaf",
+      "name_ar": "كَاف",
+      "latin": "k",
+      "ipa": "/k/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "palate",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Hinterer Zungenrücken am weichen Gaumen (vor Qaf)",
+        "point_ar": "أَقْصَى اللِّسَانِ مَعَ الحَنَكِ",
+        "how_to_de": "Leichtes, helles 'K' weiter vorne im Mund als Qaf (ق). Am Anfang und in der Mitte ändert es seine geschwungene Form.",
+        "how_to_ar": "تخرج الكاف أقرب إلى مقدّمة الفم من القاف بصوت خفيف مرقّق.",
+        "tip_de": "Genau wie das deutsche 'K' in 'Kind'.",
+        "tip_ar": "لاحظ تحوّل رسم الكاف بين «كِتَاب» و«سَمَك».",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Gaumenverschluss",
+        "airflow_ar": "شَدِيد مُرَقَّق"
+      },
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "final": "ـك"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "كَ",
+            "latin": "ka",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "كِ",
+            "latin": "ki",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "كُ",
+            "latin": "ku",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "كْ",
+            "latin": "k",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "كَا",
+            "latin": "kā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "كِي",
+            "latin": "kī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "كُو",
+            "latin": "kū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "kitab_2",
+          "letter_id": "kaf",
+          "target_letter": "ك",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "كِتَاب",
+          "ar_plain": "كتاب",
+          "syllables": "كِ · تَا · ب",
+          "latin": "kitāb",
+          "de": "Buch",
+          "hint_ar": "خَيْرُ جَلِيسٍ",
+          "statement_ar": "أَقْرَأُ كِتَابًا كُلَّ مَسَاءٍ.",
+          "statement_latin": "aqraʾu kitāban kulla masāʾin.",
+          "statement_de": "Ich lese jeden Abend ein Buch.",
+          "image_url": "/static/media/images/kitab.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "maktaba",
+          "letter_id": "kaf",
+          "target_letter": "ك",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "مَكْتَبَة",
+          "ar_plain": "مكتبة",
+          "syllables": "مَكْ · تَ · بَ · ة",
+          "latin": "maktaba",
+          "de": "Bibliothek",
+          "hint_ar": "عَالَمُ الكُتُبِ",
+          "statement_ar": "المَكْتَبَةُ مَلِيئَةٌ بِالكُتُبِ.",
+          "statement_latin": "al-maktabatu malīʾatun bi-l-kutubi.",
+          "statement_de": "Die Bibliothek ist voller Bücher.",
+          "image_url": "/static/media/images/maktaba.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "samak",
+          "letter_id": "kaf",
+          "target_letter": "ك",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "سَمَك",
+          "ar_plain": "سمك",
+          "syllables": "سَ · مَ · ك",
+          "latin": "samak",
+          "de": "Fisch(e)",
+          "hint_ar": "أَسْمَاكٌ مُلَوَّنَةٌ",
+          "statement_ar": "فِي البَحْرِ سَمَكٌ مُلَوَّنٌ.",
+          "statement_latin": "fī l-baḥri samakun mulawwanun.",
+          "statement_de": "Im Meer gibt es bunte Fische.",
+          "image_url": "/static/media/images/samaka.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "lam",
+      "order": 23,
+      "letter": "ل",
+      "name_de": "Lam",
+      "name_ar": "لَام",
+      "latin": "l",
+      "ipa": "/l/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Vorderer Zungenrand am oberen Zahndamm",
+        "point_ar": "أَدْنَى حَافَةِ اللِّسَانِ مَعَ اللِّثَةِ",
+        "how_to_de": "Lege die Zungenspitze leicht an den Zahndamm und lass die Luft an den Zungenseiten vorbeiströmen.",
+        "how_to_ar": "ضع مقدّمة اللسان برفق على اللثة العليا ودع الصوت ينساب بلين.",
+        "tip_de": "Wie das helle deutsche 'L' in 'Licht'.",
+        "tip_ar": "صوتٌ سلس ورشيق يتّصل بما قبله وما بعده.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Seitenlaut",
+        "airflow_ar": "بَيْنِيّ"
+      },
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "final": "ـل"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "لَ",
+            "latin": "la",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "لِ",
+            "latin": "li",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "لُ",
+            "latin": "lu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "لْ",
+            "latin": "l",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "لَا",
+            "latin": "lā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "لِي",
+            "latin": "lī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "لُو",
+            "latin": "lū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "laymun",
+          "letter_id": "lam",
+          "target_letter": "ل",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "لَيْمُون",
+          "ar_plain": "ليمون",
+          "syllables": "لَيْ · مُو · ن",
+          "latin": "laymūn",
+          "de": "Zitrone",
+          "hint_ar": "ثَمَرَةٌ مُنْعِشَةٌ",
+          "statement_ar": "عَصِيرُ اللَّيْمُونِ مُنْعِشٌ.",
+          "statement_latin": "ʿaṣīru l-laymūni munʿischun.",
+          "statement_de": "Zitronensaft ist erfrischend.",
+          "image_url": "/static/media/images/laymun.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "qalam_2",
+          "letter_id": "lam",
+          "target_letter": "ل",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "قَلَم",
+          "ar_plain": "قلم",
+          "syllables": "قَ · لَ · م",
+          "latin": "qalam",
+          "de": "Stift",
+          "hint_ar": "قَلَمُ الخَطِّ",
+          "statement_ar": "القَلَمُ يَخُطُّ كَلِمَاتٍ جَمِيلَةً.",
+          "statement_latin": "al-qalamu yakhuṭṭu kalimātin dschamīlatan.",
+          "statement_de": "Die Feder schreibt schöne Wörter.",
+          "image_url": "/static/media/images/qalam.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "layl",
+          "letter_id": "lam",
+          "target_letter": "ل",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "لَيْل",
+          "ar_plain": "ليل",
+          "syllables": "لَيْ · ل",
+          "latin": "layl",
+          "de": "Nacht",
+          "hint_ar": "وَقْتُ النُّجُومِ",
+          "statement_ar": "النُّجُومُ تَلْمَعُ فِي اللَّيْلِ.",
+          "statement_latin": "an-nudschūmu talmaʿu fī l-layli.",
+          "statement_de": "Die Sterne funkeln in der Nacht.",
+          "image_url": "/static/media/images/layl.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "mim",
+      "order": 24,
+      "letter": "م",
+      "name_de": "Mim",
+      "name_ar": "مِيم",
+      "latin": "m",
+      "ipa": "/m/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "lips",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Geschlossene Lippen + sanfter Nasenklang",
+        "point_ar": "الشَّفَتَانِ مَعَ الغُنَّةِ",
+        "how_to_de": "Schließe beide Lippen entspannt und lass den summenden Ton weich durch die Nase schwingen.",
+        "how_to_ar": "أطبِق الشفتين برفق ودع رنين الغنّة الهادئ يمرّ عبر الخيشوم.",
+        "tip_de": "Genau wie das deutsche 'M' in 'Mond'.",
+        "tip_ar": "أغلق الشفتين بلطف لتخرج الميم طبيعية وجميلة.",
+        "voicing_de": "stimmhaft · nasal",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Lippen-Nasal",
+        "airflow_ar": "غُنَّة"
+      },
+      "forms": {
+        "isolated": "م",
+        "initial": "مـ",
+        "medial": "ـمـ",
+        "final": "ـم"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "مَ",
+            "latin": "ma",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "مِ",
+            "latin": "mi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "مُ",
+            "latin": "mu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "مْ",
+            "latin": "m",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "مَا",
+            "latin": "mā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "مِي",
+            "latin": "mī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "مُو",
+            "latin": "mū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "ma",
+          "letter_id": "mim",
+          "target_letter": "م",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "مَاء",
+          "ar_plain": "ماء",
+          "syllables": "مَا · ء",
+          "latin": "māʾ",
+          "de": "Wasser",
+          "hint_ar": "سِرُّ الحَيَاةِ",
+          "statement_ar": "المَاءُ سِرُّ الحَيَاةِ.",
+          "statement_latin": "al-māʾu sirru l-ḥayāti.",
+          "statement_de": "Wasser ist das Geheimnis des Lebens.",
+          "image_url": "/static/media/images/ma.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "shams_3",
+          "letter_id": "mim",
+          "target_letter": "م",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "شَمْس",
+          "ar_plain": "شمس",
+          "syllables": "شَمْ · س",
+          "latin": "schams",
+          "de": "Sonne",
+          "hint_ar": "إِشْرَاقَةُ الصَّبَاحِ",
+          "statement_ar": "تُضِيءُ الشَّمْسُ الحُقُولَ.",
+          "statement_latin": "tuḍīʾu sch-schamsu l-ḥuqūla.",
+          "statement_de": "Die Sonne erleuchtet die Felder.",
+          "image_url": "/static/media/images/shams.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "nujum",
+          "letter_id": "mim",
+          "target_letter": "م",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "نُجُوم",
+          "ar_plain": "نجوم",
+          "syllables": "نُ · جُو · م",
+          "latin": "nudschūm",
+          "de": "Sterne",
+          "hint_ar": "زِينَةُ السَّمَاءِ",
+          "statement_ar": "تَتَلَأْلَأُ النُّجُومُ فَوْقَ الصَّحْرَاءِ.",
+          "statement_latin": "tatalaʾlaʾu n-nudschūmu fauqa ṣ-ṣaḥrāʾi.",
+          "statement_de": "Die Sterne glitzern über der Wüste.",
+          "image_url": "/static/media/images/nujum.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "nun",
+      "order": 25,
+      "letter": "ن",
+      "name_de": "Nun",
+      "name_ar": "نُون",
+      "latin": "n",
+      "ipa": "/n/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "tongue_tip",
+      "sun_moon_de": "Sonnenbuchstabe",
+      "sun_moon_ar": "حَرْف شَمْسِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenspitze am Zahndamm + feiner Nasenklang",
+        "point_ar": "طَرَف اللِّسَانِ مَعَ اللِّثَةِ وَالغُنَّةِ",
+        "how_to_de": "Tippe die Zungenspitze an den oberen Zahndamm und lass die Stimme durch die Nase klingen. Ein Punkt oben.",
+        "how_to_ar": "ارفع طرف اللسان نحو اللثة العليا ودع صوت الغنّة يخرج عذباً عبر الأنف.",
+        "tip_de": "Genau wie das deutsche 'N' in 'Nacht'.",
+        "tip_ar": "اشعر باهتزاز خفيف في الخيشوم عند نطق النون.",
+        "voicing_de": "stimmhaft · nasal",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Zahn-Nasal",
+        "airflow_ar": "غُنَّة"
+      },
+      "forms": {
+        "isolated": "ن",
+        "initial": "نـ",
+        "medial": "ـنـ",
+        "final": "ـن"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "نَ",
+            "latin": "na",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "نِ",
+            "latin": "ni",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "نُ",
+            "latin": "nu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "نْ",
+            "latin": "n",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "نَا",
+            "latin": "nā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "نِي",
+            "latin": "nī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "نُو",
+            "latin": "nū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "nahr",
+          "letter_id": "nun",
+          "target_letter": "ن",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "نَهْر",
+          "ar_plain": "نهر",
+          "syllables": "نَهْ · ر",
+          "latin": "nahr",
+          "de": "Fluss",
+          "hint_ar": "مَجْرَى مَاءٍ عَذْبٍ",
+          "statement_ar": "النَّهْرُ يَجْرِي بَيْنَ الجِبَالِ.",
+          "statement_latin": "an-nahru yadschrī bayna l-dschibāli.",
+          "statement_de": "Der Fluss fließt zwischen den Bergen.",
+          "image_url": "/static/media/images/nahr.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "arnab",
+          "letter_id": "nun",
+          "target_letter": "ن",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "أَرْنَب",
+          "ar_plain": "أرنب",
+          "syllables": "أَرْ · نَ · ب",
+          "latin": "arnab",
+          "de": "Hase",
+          "hint_ar": "حَيَوَانٌ سَرِيعٌ",
+          "statement_ar": "الأَرْنَبُ يَقْفِزُ فِي الحَقْلِ.",
+          "statement_latin": "al-arnabu yaqfizu fī l-ḥaqli.",
+          "statement_de": "Der Hase hüpft über das Feld.",
+          "image_url": "/static/media/images/arnab.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "tin",
+          "letter_id": "nun",
+          "target_letter": "ن",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "تِين",
+          "ar_plain": "تين",
+          "syllables": "تِي · ن",
+          "latin": "tīn",
+          "de": "Feige",
+          "hint_ar": "ثَمَرَةٌ مُغَذِّيَةٌ",
+          "statement_ar": "التِّينُ مِنَ الفَوَاكِهِ اللَّذِيذَةِ.",
+          "statement_latin": "at-tīnu mina l-fawākihi l-ladhīdhati.",
+          "statement_de": "Feigen gehören zu den köstlichen Früchten.",
+          "image_url": "/static/media/images/tin.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ha",
+      "order": 26,
+      "letter": "ه",
+      "name_de": "Ha (weich)",
+      "name_ar": "هَاء",
+      "latin": "h",
+      "ipa": "/h/",
+      "group_de": "Lektion 2 · Rachen & Gaumen",
+      "group_ar": "المجموعة ٢ · الحنك والحلق",
+      "zone": "throat",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Tiefe Kehle / Stimmritze – sanftes Hauchen",
+        "point_ar": "أَقْصَى الحَلْقِ",
+        "how_to_de": "Ganz entspannt ausatmen – auch am Wortende bleibt das arabische ه deutlich hörbar!",
+        "how_to_ar": "أخرج نَفَساً خفيفاً مريحاً من عمق الحلق؛ وتبقى الهاء منطوقة في آخر الكلمة أيضاً.",
+        "tip_de": "Wie das deutsche 'H' in 'Haus', nur immer hörbar.",
+        "tip_ar": "تَذكّر إظهار صوت الهاء في نهاية كلمات مثل «وَجْه».",
+        "voicing_de": "stimmlos",
+        "voicing_ar": "مَهْمُوس",
+        "airflow_de": "Hauchlaut",
+        "airflow_ar": "حَلْقِيّ رِخْو"
+      },
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "final": "ـه"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "هَ",
+            "latin": "ha",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "هِ",
+            "latin": "hi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "هُ",
+            "latin": "hu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "هْ",
+            "latin": "h",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "هَا",
+            "latin": "hā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "هِي",
+            "latin": "hī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "هُو",
+            "latin": "hū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "hilal",
+          "letter_id": "ha",
+          "target_letter": "ه",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "هِلَال",
+          "ar_plain": "هلال",
+          "syllables": "هِ · لَا · ل",
+          "latin": "hilāl",
+          "de": "Mondsichel",
+          "hint_ar": "أَوَّلُ الشَّهْرِ",
+          "statement_ar": "الهِلَالُ يَظْهَرُ فِي أَوَّلِ الشَّهْرِ.",
+          "statement_latin": "al-hilālu yaẓharu fī awwali sch-schahri.",
+          "statement_de": "Die Mondsichel erscheint am Monatsanfang.",
+          "image_url": "/static/media/images/hilal.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "zahra",
+          "letter_id": "ha",
+          "target_letter": "ه",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "زَهْرَة",
+          "ar_plain": "زهرة",
+          "syllables": "زَهْ · رَ · ة",
+          "latin": "zahra",
+          "de": "Blume",
+          "hint_ar": "نَبْتَةٌ مُزْهِرَةٌ",
+          "statement_ar": "الزَّهْرَةُ تَتَفَتَّحُ فِي الصَّبَاحِ.",
+          "statement_latin": "az-zahratu tatafattaḥu fī ṣ-ṣabāḥi.",
+          "statement_de": "Die Blume öffnet sich am Morgen.",
+          "image_url": "/static/media/images/zahra.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "wajh",
+          "letter_id": "ha",
+          "target_letter": "ه",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "وَجْه",
+          "ar_plain": "وجه",
+          "syllables": "وَجْ · ه",
+          "latin": "wadschh",
+          "de": "Gesicht",
+          "hint_ar": "مَلَامِحُ الإِنْسَانِ",
+          "statement_ar": "الابْتِسَامَةُ تُنِيرُ الوَجْهَ.",
+          "statement_latin": "al-ibtisāmatu tunīru l-wadschha.",
+          "statement_de": "Ein Lächeln erhellt das Gesicht.",
+          "image_url": "/static/media/images/wajh.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "waw",
+      "order": 27,
+      "letter": "و",
+      "name_de": "Waw",
+      "name_ar": "وَاو",
+      "latin": "w",
+      "ipa": "/w/, /uː/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "lips",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": false,
+      "articulation": {
+        "point_de": "Beide Lippen runden sich nach vorn",
+        "point_ar": "اسْتِدَارَةُ الشَّفَتَيْنِ",
+        "how_to_de": "Runde die Lippen wie beim englischen 'W'. Als Langvokal bildet و ein langes 'ū'. Verbindet nicht nach links.",
+        "how_to_ar": "ضُمَّ الشفتين على هيئة دائرة صغيرة؛ تعمل حرفاً متحركاً وحرف مدّ طويل.",
+        "tip_de": "Wie englisches 'W' in 'water' oder langes 'uh' in 'Uhr'.",
+        "tip_ar": "تأكّد من استدارة الشفتين جيداً لتخرج الواو صافية.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Gleitlaut / Dehnung",
+        "airflow_ar": "حَرْف مَدّ"
+      },
+      "forms": {
+        "isolated": "و",
+        "initial": "و",
+        "medial": "ـو",
+        "final": "ـو"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "وَ",
+            "latin": "wa",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "وِ",
+            "latin": "wi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "وُ",
+            "latin": "wu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "وْ",
+            "latin": "w",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "وَا",
+            "latin": "wā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "وِي",
+            "latin": "wī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "وُو",
+            "latin": "wū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "warda_2",
+          "letter_id": "waw",
+          "target_letter": "و",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "kurz",
+          "ar": "وَرْدَة",
+          "ar_plain": "وردة",
+          "syllables": "وَرْ · دَ · ة",
+          "latin": "warda",
+          "de": "Rose",
+          "hint_ar": "وَرْدَةٌ شَامِيَّةٌ",
+          "statement_ar": "أَهْدَيْتُكَ وَرْدَةً جَمِيلَةً.",
+          "statement_latin": "ahdaytuka wardatan dschamīlatan.",
+          "statement_de": "Ich schenke dir eine schöne Rose.",
+          "image_url": "/static/media/images/warda.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "nur",
+          "letter_id": "waw",
+          "target_letter": "و",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "lang",
+          "ar": "نُور",
+          "ar_plain": "نور",
+          "syllables": "نُو · ر",
+          "latin": "nūr",
+          "de": "Licht",
+          "hint_ar": "ضِيَاءٌ وَإِشْرَاقٌ",
+          "statement_ar": "نُورُ القَمَرِ يَمْلَأُ البُسْتَانَ.",
+          "statement_latin": "nūru l-qamari yamlaʾu l-bustāna.",
+          "statement_de": "Das Mondlicht erfüllt den Garten.",
+          "image_url": "/static/media/images/nur.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "dalw",
+          "letter_id": "waw",
+          "target_letter": "و",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "kurz",
+          "ar": "دَلْو",
+          "ar_plain": "دلو",
+          "syllables": "دَلْ · و",
+          "latin": "dalw",
+          "de": "Eimer",
+          "hint_ar": "إِنَاءٌ لِلمَاءِ",
+          "statement_ar": "الدَّلْوُ مَمْلُوءٌ بِالمَاءِ العَذْبِ.",
+          "statement_latin": "ad-dalwu mamlūʾun bi-l-māʾi l-ʿadhbi.",
+          "statement_de": "Der Eimer ist mit frischem Wasser gefüllt.",
+          "image_url": "/static/media/images/dalw.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    },
+    {
+      "id": "ya",
+      "order": 28,
+      "letter": "ي",
+      "name_de": "Ya",
+      "name_ar": "يَاء",
+      "latin": "y",
+      "ipa": "/j/, /iː/",
+      "group_de": "Lektion 5 · Lippen & Gaumen",
+      "group_ar": "المجموعة ٥ · الشفتان والحنك",
+      "zone": "palate",
+      "sun_moon_de": "Mondbuchstabe",
+      "sun_moon_ar": "حَرْف قَمَرِيّ",
+      "connects_left": true,
+      "articulation": {
+        "point_de": "Zungenmitte hebt sich nahe an den harten Gaumen",
+        "point_ar": "وَسَط اللِّسَانِ مَعَ الحَنَكِ",
+        "how_to_de": "Als Konsonant weiches 'J' wie in 'ja', als Langvokal dehnt ي zu einem langen 'ī'. Zwei Punkte unten.",
+        "how_to_ar": "ارفع وسط اللسان نحو الحنك الأعلى؛ تعمل حرفاً متحركاً وحرف مدّ طويل.",
+        "tip_de": "Wie deutsches 'J' in 'Jahr' oder langes 'ie' in 'Lied'.",
+        "tip_ar": "درّب أذنك على مدّ الياء الطويل مقارنة بالكسرة القصيرة.",
+        "voicing_de": "stimmhaft",
+        "voicing_ar": "مَجْهُور",
+        "airflow_de": "Gleitlaut / Dehnung",
+        "airflow_ar": "حَرْف مَدّ"
+      },
+      "forms": {
+        "isolated": "ي",
+        "initial": "يـ",
+        "medial": "ـيـ",
+        "final": "ـي"
+      },
+      "vowels": {
+        "short": [
+          {
+            "id": "fatha",
+            "ar": "يَ",
+            "latin": "ya",
+            "name_de": "Fatha (kurz)",
+            "name_ar": "فَتْحَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "kasra",
+            "ar": "يِ",
+            "latin": "yi",
+            "name_de": "Kasra (kurz)",
+            "name_ar": "كَسْرَة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "damma",
+            "ar": "يُ",
+            "latin": "yu",
+            "name_de": "Damma (kurz)",
+            "name_ar": "ضَمَّة (قصير)",
+            "duration": "kurz"
+          },
+          {
+            "id": "sukun",
+            "ar": "يْ",
+            "latin": "y",
+            "name_de": "Sukun (stumm)",
+            "name_ar": "سُكُون (ساكن)",
+            "duration": "stumm"
+          }
+        ],
+        "long": [
+          {
+            "id": "alif",
+            "ar": "يَا",
+            "latin": "yā",
+            "name_de": "Alif-Dehnung (lang ā)",
+            "name_ar": "مَدّ بِالأَلِف",
+            "duration": "lang"
+          },
+          {
+            "id": "ya",
+            "ar": "يِي",
+            "latin": "yī",
+            "name_de": "Ya-Dehnung (lang ī)",
+            "name_ar": "مَدّ بِاليَاء",
+            "duration": "lang"
+          },
+          {
+            "id": "waw",
+            "ar": "يُو",
+            "latin": "yū",
+            "name_de": "Waw-Dehnung (lang ū)",
+            "name_ar": "مَدّ بِالوَاو",
+            "duration": "lang"
+          }
+        ]
+      },
+      "words": [
+        {
+          "id": "yasmin",
+          "letter_id": "ya",
+          "target_letter": "ي",
+          "position": "initial",
+          "position_label_de": "Am Anfang",
+          "position_label_ar": "فِي البِدَايَة",
+          "vowel_type": "lang",
+          "ar": "يَاسَمِين",
+          "ar_plain": "ياسمين",
+          "syllables": "يَا · سَ · مِي · ن",
+          "latin": "yāsamīn",
+          "de": "Jasmin",
+          "hint_ar": "زَهْرٌ أَبْيَضُ عَطِرٌ",
+          "statement_ar": "رَائِحَةُ اليَاسَمِينِ تَمْلَأُ الدَّارَ.",
+          "statement_latin": "rāʾiḥatu l-yāsamīni tamlaʾu d-dāra.",
+          "statement_de": "Der Duft des Jasmins erfüllt das Haus.",
+          "image_url": "/static/media/images/yasmin.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "bayt_2",
+          "letter_id": "ya",
+          "target_letter": "ي",
+          "position": "medial",
+          "position_label_de": "In der Mitte",
+          "position_label_ar": "فِي الوَسَط",
+          "vowel_type": "kurz",
+          "ar": "بَيْت",
+          "ar_plain": "بيت",
+          "syllables": "بَيْ · ت",
+          "latin": "bayt",
+          "de": "Haus",
+          "hint_ar": "بَيْتُ العَائِلَةِ",
+          "statement_ar": "بَيْتُ العَائِلَةِ مَلِيءٌ بِالفَرَحِ.",
+          "statement_latin": "baytu l-ʿāʾilati malīʾun bi-l-faraḥi.",
+          "statement_de": "Das Familienhaus ist voller Freude.",
+          "image_url": "/static/media/images/bayt.jpg",
+          "image_kind": "watercolor",
+          "audio_url": "",
+          "statement_audio_url": ""
+        },
+        {
+          "id": "kursi",
+          "letter_id": "ya",
+          "target_letter": "ي",
+          "position": "final",
+          "position_label_de": "Am Ende",
+          "position_label_ar": "فِي النِّهَايَة",
+          "vowel_type": "lang",
+          "ar": "كُرْسِيّ",
+          "ar_plain": "كرسي",
+          "syllables": "كُرْ · سِيّ",
+          "latin": "kursī",
+          "de": "Stuhl",
+          "hint_ar": "مَقْعَدٌ مُرِيحٌ",
+          "statement_ar": "أَجْلِسُ عَلَى الكُرْسِيِّ لِأَدْرُسَ.",
+          "statement_latin": "adschlisu ʿalā l-kursiyyi li-adrusa.",
+          "statement_de": "Ich setze mich auf den Stuhl zum Lernen.",
+          "image_url": "/static/media/images/kursi.svg",
+          "image_kind": "editorial_svg",
+          "audio_url": "",
+          "statement_audio_url": ""
+        }
+      ]
+    }
+  ],
+  "word_pairs": [
+    {
+      "id": "pair_kataba_katib",
+      "category": "vokal",
+      "category_label_de": "Kurzvokal ↔ Langvokal",
+      "category_label_ar": "حَرَكَة قَصِيرَة ↔ مَدّ طَوِيل",
+      "letters": [
+        "ك",
+        "ت",
+        "ب"
+      ],
+      "focus_de": "Kurzes Fatha (a) vs. langes Alif (ā)",
+      "focus_ar": "الفتحة القصيرة (كَـ) مقابل المدّ بالألف (كَا)",
+      "tip_de": "Dehne das 'ā' in كَاتِب doppelt so lange wie das kurze 'a' in كَتَبَ.",
+      "tip_ar": "أَطِل صوت «كَا» في «كَاتِب» بقدر حركتين مقارنة بـ «كَتَبَ».",
+      "a": {
+        "ar": "كَتَبَ",
+        "latin": "kataba",
+        "de": "er schrieb",
+        "hint_ar": "فِعْل مَاضٍ (قصير)",
+        "vowel": "kurz",
+        "statement_ar": "كَتَبَ الطَّالِبُ الدَّرْسَ.",
+        "statement_de": "Der Schüler schrieb die Lektion."
+      },
+      "b": {
+        "ar": "كَاتِب",
+        "latin": "kātib",
+        "de": "Autor / Schreiber",
+        "hint_ar": "اسْم فَاعِل (مدّ طويل)",
+        "vowel": "lang",
+        "statement_ar": "هَذَا كَاتِبٌ مَشْهُورٌ.",
+        "statement_de": "Das ist ein bekannter Autor."
+      }
+    },
+    {
+      "id": "pair_darasa_daris",
+      "category": "vokal",
+      "category_label_de": "Kurzvokal ↔ Langvokal",
+      "category_label_ar": "حَرَكَة قَصِيرَة ↔ مَدّ طَوِيل",
+      "letters": [
+        "د",
+        "ر",
+        "س"
+      ],
+      "focus_de": "Kurzes 'da' vs. gedehntes 'dā'",
+      "focus_ar": "المقطع القصير (دَ) مقابل الممدود (دَا)",
+      "tip_de": "Ein gedehntes Alif macht aus 'er lernte' den 'Lernenden'.",
+      "tip_ar": "إطالة الألف تغيّر المعنى من الفعل «دَرَسَ» إلى الشخص «دَارِس».",
+      "a": {
+        "ar": "دَرَسَ",
+        "latin": "darasa",
+        "de": "er lernte",
+        "hint_ar": "فِعْل (حركات قصيرة)",
+        "vowel": "kurz",
+        "statement_ar": "دَرَسَ أَحْمَدُ العَرَبِيَّةَ.",
+        "statement_de": "Ahmad lernte Arabisch."
+      },
+      "b": {
+        "ar": "دَارِس",
+        "latin": "dāris",
+        "de": "Lernender",
+        "hint_ar": "مُتَعَلِّم (مدّ بالألف)",
+        "vowel": "lang",
+        "statement_ar": "الدَّارِسُ يُتْقِنُ النُّطْقَ.",
+        "statement_de": "Der Lernende beherrscht die Aussprache."
+      }
+    },
+    {
+      "id": "pair_jamal_jamal",
+      "category": "vokal",
+      "category_label_de": "Kurzvokal ↔ Langvokal",
+      "category_label_ar": "حَرَكَة قَصِيرَة ↔ مَدّ طَوِيل",
+      "letters": [
+        "ج",
+        "م",
+        "ل"
+      ],
+      "focus_de": "Kurzes 'ma' vs. langes 'mā'",
+      "focus_ar": "الميم المفتوحة (مَ) مقابل الممدودة (مَا)",
+      "tip_de": "Höre den Rhythmus: 'dscha-mal' (kurz) vs. 'dscha-māl' (gedehnt).",
+      "tip_ar": "استمع لإيقاع «جَمَل» القصيرة و«جَمَال» الممدودة.",
+      "a": {
+        "ar": "جَمَل",
+        "latin": "dschamal",
+        "de": "Kamel",
+        "hint_ar": "حَيَوَانُ الصَّحْرَاءِ",
+        "vowel": "kurz",
+        "statement_ar": "الجَمَلُ صَبُورٌ فِي السَّفَرِ.",
+        "statement_de": "Das Kamel ist geduldig auf Reisen."
+      },
+      "b": {
+        "ar": "جَمَال",
+        "latin": "dschamāl",
+        "de": "Schönheit",
+        "hint_ar": "الحُسْنُ وَالبَهَاءُ",
+        "vowel": "lang",
+        "statement_ar": "مَا أَجْمَلَ جَمَالَ الطَّبِيعَةِ!",
+        "statement_de": "Wie wunderbar ist die Schönheit der Natur!"
+      }
+    },
+    {
+      "id": "pair_barad_barid",
+      "category": "vokal",
+      "category_label_de": "Kurzvokal ↔ Langvokal",
+      "category_label_ar": "حَرَكَة قَصِيرَة ↔ مَدّ طَوِيل",
+      "letters": [
+        "ب",
+        "ر",
+        "د"
+      ],
+      "focus_de": "Kurzes 'ba' vs. langes 'bā'",
+      "focus_ar": "الباء القصيرة (بَ) مقابل الممدودة (بَا)",
+      "tip_de": "Dehne das 'bā' ruhig zwei Taktschläge.",
+      "tip_ar": "درّب نطقك على مدّ «بَا» بهدوء ووضوح.",
+      "a": {
+        "ar": "بَرَد",
+        "latin": "barad",
+        "de": "Hagel",
+        "hint_ar": "حَبَّاتُ ثَلْجٍ صَغِيرَةٌ",
+        "vowel": "kurz",
+        "statement_ar": "نَزَلَ البَرَدُ فِي الشِّتَاءِ.",
+        "statement_de": "Im Winter fiel Hagel."
+      },
+      "b": {
+        "ar": "بَارِد",
+        "latin": "bārid",
+        "de": "kalt",
+        "hint_ar": "صِفَةٌ لِلمَاءِ أَوِ الجَوِّ",
+        "vowel": "lang",
+        "statement_ar": "المَاءُ بَارِدٌ وَمُنْعِشٌ.",
+        "statement_de": "Das Wasser ist kalt und erfrischend."
+      }
+    },
+    {
+      "id": "pair_malik_malik",
+      "category": "vokal",
+      "category_label_de": "Kurzvokal ↔ Langvokal",
+      "category_label_ar": "حَرَكَة قَصِيرَة ↔ مَدّ طَوِيل",
+      "letters": [
+        "م",
+        "ل",
+        "ك"
+      ],
+      "focus_de": "Kurzes 'ma' vs. langes 'mā'",
+      "focus_ar": "الميم القصيرة (مَ) مقابل الممدودة (مَا)",
+      "tip_de": "'ma-lik' hat kurze Silben, 'mā-lik' dehnt die erste Silbe.",
+      "tip_ar": "فرّق في السمع بين «مَلِك» و«مَالِك» من خلال زمن المدّ.",
+      "a": {
+        "ar": "مَلِك",
+        "latin": "malik",
+        "de": "König",
+        "hint_ar": "حَاكِمٌ وَسُلْطَانٌ",
+        "vowel": "kurz",
+        "statement_ar": "الأَسَدُ مَلِكُ الغَابَةِ.",
+        "statement_de": "Der Löwe ist der König des Waldes."
+      },
+      "b": {
+        "ar": "مَالِك",
+        "latin": "mālik",
+        "de": "Besitzer",
+        "hint_ar": "صَاحِبُ الشَّيْءِ",
+        "vowel": "lang",
+        "statement_ar": "هُوَ مَالِكُ هَذِهِ المَكْتَبَةِ.",
+        "statement_de": "Er ist der Besitzer dieser Bibliothek."
+      }
+    },
+    {
+      "id": "pair_alima_alim",
+      "category": "vokal",
+      "category_label_de": "Kurzvokal ↔ Langvokal",
+      "category_label_ar": "حَرَكَة قَصِيرَة ↔ مَدّ طَوِيل",
+      "letters": [
+        "ع",
+        "ل",
+        "م"
+      ],
+      "focus_de": "Kurzes 'ʿa' vs. langes 'ʿā'",
+      "focus_ar": "العين القصيرة (عَ) مقابل الممدودة (عَا)",
+      "tip_de": "Trainiert den Rachenlaut Ayn (ع) kurz und lang.",
+      "tip_ar": "تمرين يجمع بين مخرج العين الحلقيّ وزمن المدّ الطويل.",
+      "a": {
+        "ar": "عَلِمَ",
+        "latin": "ʿalima",
+        "de": "er wusste",
+        "hint_ar": "عَرَفَ وَأَدْرَكَ",
+        "vowel": "kurz",
+        "statement_ar": "عَلِمَ الحَقِيقَةَ سَرِيعًا.",
+        "statement_de": "Er erfuhr die Wahrheit schnell."
+      },
+      "b": {
+        "ar": "عَالِم",
+        "latin": "ʿālim",
+        "de": "Gelehrter",
+        "hint_ar": "صَاحِبُ العِلْمِ",
+        "vowel": "lang",
+        "statement_ar": "العَالِمُ يَبْحَثُ عَنِ المَعْرِفَةِ.",
+        "statement_de": "Der Gelehrte sucht nach Wissen."
+      }
+    },
+    {
+      "id": "pair_sin_sad",
+      "category": "artikulation",
+      "category_label_de": "Artikulations-Minimalpaar",
+      "category_label_ar": "ثُنَائِيَّات المَخَارِج",
+      "letters": [
+        "س",
+        "ص"
+      ],
+      "focus_de": "Helles Sin (س) vs. emphatisches Sad (ص)",
+      "focus_ar": "السين المرقّقة (س) مقابل الصاد المفخّمة (ص)",
+      "tip_de": "Bei س bleibt die Zunge flach; bei ص hebt sich der Zungenrücken tief nach hinten.",
+      "tip_ar": "في «سَارَ» يبقى اللسان منبسطاً، وفي «صَارَ» يرتفع أقصى اللسان للتفخيم.",
+      "a": {
+        "ar": "سَارَ",
+        "latin": "sāra",
+        "de": "er ging",
+        "hint_ar": "مَشَى فِي الطَّرِيقِ",
+        "vowel": "lang",
+        "statement_ar": "سَارَ المُسَافِرُ عَلَى الطَّرِيقِ.",
+        "statement_de": "Der Reisende ging den Weg entlang."
+      },
+      "b": {
+        "ar": "صَارَ",
+        "latin": "ṣāra",
+        "de": "er wurde",
+        "hint_ar": "أَصْبَحَ وَتَحَوَّلَ",
+        "vowel": "lang",
+        "statement_ar": "صَارَ الطَّقْسُ دَافِئًا.",
+        "statement_de": "Das Wetter wurde warm."
+      }
+    },
+    {
+      "id": "pair_ta_taemph",
+      "category": "artikulation",
+      "category_label_de": "Artikulations-Minimalpaar",
+      "category_label_ar": "ثُنَائِيَّات المَخَارِج",
+      "letters": [
+        "ت",
+        "ط"
+      ],
+      "focus_de": "Helles Ta (ت) vs. emphatisches Ta (ط)",
+      "focus_ar": "التاء المرقّقة (ت) مقابل الطاء المفخّمة (ط)",
+      "tip_de": "ت ist hell und leicht (tīn = Feigen), ط ist tief und kräftig (ṭīn = Lehm).",
+      "tip_ar": "التاء رقيقة مهموسة (تِين)، والطاء مفخّمة قوية مجهورة (طِين).",
+      "a": {
+        "ar": "تِين",
+        "latin": "tīn",
+        "de": "Feigen",
+        "hint_ar": "فَاكِهَةٌ حُلْوَةٌ",
+        "vowel": "lang",
+        "statement_ar": "أَكَلْنَا تِينًا طَازَجًا.",
+        "statement_de": "Wir aßen frische Feigen."
+      },
+      "b": {
+        "ar": "طِين",
+        "latin": "ṭīn",
+        "de": "Lehm / Ton",
+        "hint_ar": "تُرَابٌ مَمْزُوجٌ بِالمَاءِ",
+        "vowel": "lang",
+        "statement_ar": "صَنَعَ الفَخَّارُ إِنَاءً مِنَ الطِّينِ.",
+        "statement_de": "Der Töpfer formte ein Gefäß aus Ton."
+      }
+    },
+    {
+      "id": "pair_kaf_qaf",
+      "category": "artikulation",
+      "category_label_de": "Artikulations-Minimalpaar",
+      "category_label_ar": "ثُنَائِيَّات المَخَارِج",
+      "letters": [
+        "ك",
+        "ق"
+      ],
+      "focus_de": "Vorderes Kaf (ك) vs. tiefes Qaf (ق)",
+      "focus_ar": "الكاف الأمامية (ك) مقابل القاف العميقة (ق)",
+      "tip_de": "Berühmtes Minimalpaar: كَلْب (Hund, vorderes k) vs. قَلْب (Herz, tiefes q).",
+      "tip_ar": "مثال شهير لإتقان القاف: «كَلْب» من وسط الحنك، و«قَلْب» من أقصى اللسان.",
+      "a": {
+        "ar": "كَلْب",
+        "latin": "kalb",
+        "de": "Hund",
+        "hint_ar": "حَيَوَانٌ وَفِيٌّ",
+        "vowel": "kurz",
+        "statement_ar": "الكَلْبُ وَفِيٌّ لِصَاحِبِهِ.",
+        "statement_de": "Der Hund ist seinem Besitzer treu."
+      },
+      "b": {
+        "ar": "قَلْب",
+        "latin": "qalb",
+        "de": "Herz",
+        "hint_ar": "مَوْضِعُ المَحَبَّةِ",
+        "vowel": "kurz",
+        "statement_ar": "القَلْبُ الطَّيِّبُ يَنْشُرُ السَّلَامَ.",
+        "statement_de": "Ein gutes Herz verbreitet Frieden."
+      }
+    },
+    {
+      "id": "pair_ha_haemph",
+      "category": "artikulation",
+      "category_label_de": "Artikulations-Minimalpaar",
+      "category_label_ar": "ثُنَائِيَّات المَخَارِج",
+      "letters": [
+        "ه",
+        "ح"
+      ],
+      "focus_de": "Weiches Ha (ه) vs. tiefes Rachen-Ha (ح)",
+      "focus_ar": "الهاء الخفيفة (ه) مقابل الحاء الحلقية (ح)",
+      "tip_de": "ه ist ein lockeres 'h', ح ein kräftiges, warmes Hauchen aus dem mittleren Rachen.",
+      "tip_ar": "الهاء تخرج بسهولة من أقصى الحلق، والحاء تحتاج تضييقاً لطيفاً في وسط الحلق.",
+      "a": {
+        "ar": "هَرَم",
+        "latin": "haram",
+        "de": "Pyramide",
+        "hint_ar": "بِنَاءٌ تَارِيخِيٌّ",
+        "vowel": "kurz",
+        "statement_ar": "شَاهَدْنَا الهَرَمَ الكَبِيرَ.",
+        "statement_de": "Wir sahen die große Pyramide."
+      },
+      "b": {
+        "ar": "حَرَم",
+        "latin": "ḥaram",
+        "de": "Campus / Heiligtum",
+        "hint_ar": "الحَرَمُ الجَامِعِيُّ",
+        "vowel": "kurz",
+        "statement_ar": "الحَرَمُ الجَامِعِيُّ وَاسِعٌ.",
+        "statement_de": "Der Universitätscampus ist weitläufig."
+      }
+    },
+    {
+      "id": "pair_ha_kha",
+      "category": "artikulation",
+      "category_label_de": "Artikulations-Minimalpaar",
+      "category_label_ar": "ثُنَائِيَّات المَخَارِج",
+      "letters": [
+        "ح",
+        "خ"
+      ],
+      "focus_de": "Klares Rachen-Ha (ح) vs. reibendes Cha (خ)",
+      "focus_ar": "الحاء الصافية (ح) مقابل الخاء الاحتكاكية (خ)",
+      "tip_de": "ح kratzt niemals; خ hat die deutliche Reibung wie im deutschen 'Bach'.",
+      "tip_ar": "الحاء صافية بلا خشخشة، والخاء تخرج من أدنى الحلق باحتكاك واضح.",
+      "a": {
+        "ar": "حَال",
+        "latin": "ḥāl",
+        "de": "Zustand / Befinden",
+        "hint_ar": "الوَضْعُ وَالصِّحَّةُ",
+        "vowel": "lang",
+        "statement_ar": "كَيْفَ الحَالُ اليَوْمَ؟",
+        "statement_de": "Wie geht es dir heute?"
+      },
+      "b": {
+        "ar": "خَال",
+        "latin": "khāl",
+        "de": "Onkel (mütterl.)",
+        "hint_ar": "أَخُو الأُمِّ",
+        "vowel": "lang",
+        "statement_ar": "زَارَنَا خَالِي فِي العُطْلَةِ.",
+        "statement_de": "Mein Onkel besuchte uns in den Ferien."
+      }
+    },
+    {
+      "id": "pair_dal_dad",
+      "category": "artikulation",
+      "category_label_de": "Artikulations-Minimalpaar",
+      "category_label_ar": "ثُنَائِيَّات المَخَارِج",
+      "letters": [
+        "د",
+        "ض"
+      ],
+      "focus_de": "Helles Dal (د) vs. emphatisches Dad (ض)",
+      "focus_ar": "الدال المرقّقة (د) مقابل الضاد المفخّمة (ض)",
+      "tip_de": "Höre das helle دَرْب gegenüber dem tiefen, vollen ضَرْب.",
+      "tip_ar": "اسمع النعومة في «دَرْب» مقابل القوّة والامتلاء في «ضَرْب».",
+      "a": {
+        "ar": "دَرْب",
+        "latin": "darb",
+        "de": "Pfad / Weg",
+        "hint_ar": "طَرِيقٌ وَمَمَرٌّ",
+        "vowel": "kurz",
+        "statement_ar": "الدَّرْبُ مَلِيءٌ بِالأَشْجَارِ.",
+        "statement_de": "Der Pfad ist voller Bäume."
+      },
+      "b": {
+        "ar": "ضَرْب",
+        "latin": "ḍarb",
+        "de": "Multiplikation / Schlag",
+        "hint_ar": "عَمَلِيَّةٌ حِسَابِيَّةٌ",
+        "vowel": "kurz",
+        "statement_ar": "تَعَلَّمْنَا جَدْوَلَ الضَّرْبِ.",
+        "statement_de": "Wir lernten das Einmaleins."
+      }
+    }
+  ]
+}

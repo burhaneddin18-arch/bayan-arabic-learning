@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayan (بيان) · Arabisch lernen — Stufe 1</title>
+  <meta name="description" content="Modernes Python-Programm zum Arabischlernen (1. Stufe): Artikulationstraining, Schreibübung, Hören-Sehen-Sprechen Karussell, Wortpaare, Hör- & Bilder-Quiz und Template-Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar" id="app-header">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home">
+        <span class="brand-glyph" lang="ar" dir="rtl">بَيَان</span>
+        <div class="brand-meta">
+          <span class="brand-title" data-i18n="brandTitle">Bayan · Arabisch lernen</span>
+          <span class="brand-sub" data-i18n="brandSub">Stufe 1 · Hören · Sehen · Sprechen</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigation">
+        <button class="nav-tab active" data-view="articulation" id="tab-articulation">
+          <span class="nav-step">1</span>
+          <span data-i18n="navArt">Artikulation</span>
+        </button>
+        <button class="nav-tab" data-view="carousel" id="tab-carousel">
+          <span class="nav-step">2</span>
+          <span data-i18n="navCarousel">Karussell</span>
+        </button>
+        <button class="nav-tab" data-view="pairs" id="tab-pairs">
+          <span class="nav-step">3</span>
+          <span data-i18n="navPairs">Wortpaare</span>
+        </button>
+        <button class="nav-tab" data-view="quiz" id="tab-quiz">
+          <span class="nav-step">4</span>
+          <span data-i18n="navQuiz">Üben &amp; Quiz</span>
+        </button>
+        <button class="nav-tab" data-view="studio" id="tab-studio">
+          <span class="nav-step">5</span>
+          <span data-i18n="navStudio">Template &amp; Medien</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="header-progress-pill" title="Lernfortschritt">
+          <span class="progress-pill-dot"></span>
+          <span id="header-progress-text">0 / 28 ✓</span>
+        </div>
+
+        <label class="speed-toggle" title="Langsame Aussprache">
+          <input type="checkbox" id="global-slow-toggle" />
+          <span class="speed-label" data-i18n="slowToggle">0,65×</span>
+        </label>
+
+        <div class="lang-switch" role="group" aria-label="Sprache der Oberfläche">
+          <button class="lang-btn active" data-lang="de" id="btn-lang-de">DE</button>
+          <button class="lang-btn" data-lang="ar" id="btn-lang-ar">عربي</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- =====================================================
+         VIEW 1: ARTIKULATION & SCHREIBÜBUNG
+    ====================================================== -->
+    <section class="view-section active" id="view-articulation" aria-labelledby="art-heading">
+      <div class="section-intro">
+        <div>
+          <h1 id="art-heading" data-i18n="artHeading">Arabisch lernen · Schritt 1: Artikulation &amp; Buchstaben</h1>
+          <p class="section-lead" data-i18n="artLead">
+            Trainiere zuerst jeden der 28 Laute mit Mundraum-Diagramm, Schreibübung, allen vier Buchstabenformen sowie Kurz- und Langvokalen.
+          </p>
+        </div>
+        <div class="zone-filters" id="art-zone-filters"></div>
+      </div>
+
+      <!-- 28 Arabic Letters Ribbon -->
+      <div class="letter-ribbon-wrap">
+        <div class="letter-ribbon" id="letter-ribbon" role="listbox"></div>
+      </div>
+
+      <!-- Main Articulation Stage -->
+      <div class="articulation-grid">
+        <!-- Left: Vocal Tract + Coaching + Trace Pad -->
+        <div class="art-left-column">
+          <article class="surface-card art-anatomy-card">
+            <div class="art-card-header">
+              <div class="art-letter-hero">
+                <span class="hero-ar-glyph" id="art-hero-letter" lang="ar" dir="rtl">ا</span>
+                <div>
+                  <h2 class="art-letter-name" id="art-letter-name">Alif</h2>
+                  <div class="art-letter-meta">
+                    <span class="ar-inline" id="art-letter-ar" lang="ar" dir="rtl">أَلِف</span>
+                    <span class="meta-dot">·</span>
+                    <span class="ipa-code" id="art-letter-ipa">/ʔ/, /aː/</span>
+                    <span class="meta-dot">·</span>
+                    <span id="art-letter-group">Lektion 1</span>
+                  </div>
+                </div>
+              </div>
+              <div class="art-audio-actions">
+                <button class="btn btn-primary btn-sm" id="btn-play-letter">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span data-i18n="listenLetter">Laut hören</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="btn-toggle-master-letter">
+                  <span id="master-letter-label">Als gelernt ✓</span>
+                </button>
+                <button class="btn btn-ghost btn-sm" id="btn-practice-letter-carousel" data-i18n="openInCarousel">
+                  Im Karussell →
+                </button>
+              </div>
+            </div>
+
+            <div class="vocal-tract-stage">
+              <div class="vocal-tract-svg-box" id="vocal-tract-svg"></div>
+              <div class="vocal-tract-caption">
+                <div class="makhraj-tag">
+                  <span class="makhraj-label" data-i18n="makhrajLabel">Artikulationsort (Makhraj)</span>
+                  <span class="makhraj-ar" id="art-point-ar" lang="ar" dir="rtl"></span>
+                </div>
+                <p class="makhraj-point" id="art-point-de"></p>
+              </div>
+            </div>
+
+            <div class="art-coaching">
+              <div class="coaching-block">
+                <h3 data-i18n="howToTitle">So sprichst du den Laut aus</h3>
+                <p id="art-how-to"></p>
+              </div>
+              <div class="coaching-block coaching-hint">
+                <h3 data-i18n="tipTitle">Merkhilfe &amp; Tipp</h3>
+                <p id="art-tip-text"></p>
+              </div>
+              <div class="art-badges" id="art-badges"></div>
+            </div>
+          </article>
+
+          <!-- Interactive Writing / Tracing Canvas -->
+          <article class="surface-card write-card">
+            <div class="card-head-row">
+              <div>
+                <h3 data-i18n="writeTitle">Schreibübung · Buchstabe nachzeichnen</h3>
+                <p class="muted-small" data-i18n="writeSub">Zeichne den Buchstaben direkt mit Maus oder Finger von rechts nach links nach.</p>
+              </div>
+              <div class="write-controls">
+                <button class="btn btn-ghost btn-sm" id="btn-clear-canvas" data-i18n="clearCanvas">Löschen</button>
+              </div>
+            </div>
+            <div class="write-canvas-wrap">
+              <canvas id="letter-trace-canvas" width="520" height="190"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right: 4 Forms + Short & Long Vowels + Positional Words -->
+        <div class="art-right-column">
+          <article class="surface-card">
+            <div class="card-head-row">
+              <div>
+                <h3 data-i18n="formsTitle">Buchstabenformen nach Position</h3>
+                <p class="muted-small" id="art-connect-note"></p>
+              </div>
+              <span class="sun-moon-tag" id="art-sun-moon"></span>
+            </div>
+            <div class="forms-grid" id="art-forms-grid"></div>
+          </article>
+
+          <article class="surface-card">
+            <div class="card-head-row">
+              <div>
+                <h3 data-i18n="vowelsTitle">Kurzvokale &amp; Langvokale</h3>
+                <p class="muted-small" data-i18n="vowelsSub">Klicke auf eine Silbe, um den Unterschied in der Vokallänge zu hören.</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-play-all-vowels" data-i18n="playAllVowels">Alle abspielen</button>
+            </div>
+
+            <div class="vowel-group-label" data-i18n="shortVowelsLabel">Kurzvokale (Harakat · kurzer Takt)</div>
+            <div class="vowel-grid" id="art-short-vowels"></div>
+
+            <div class="vowel-group-label" data-i18n="longVowelsLabel">Langvokale (Madd · doppelte Dehnung)</div>
+            <div class="vowel-grid vowel-grid-long" id="art-long-vowels"></div>
+          </article>
+
+          <article class="surface-card">
+            <div class="card-head-row">
+              <div>
+                <h3 data-i18n="posWordsTitle">Wörter nach Position (Anfang · Mitte · Ende)</h3>
+                <p class="muted-small" data-i18n="posWordsSub">Klicke ein Bild an, um es groß im Hören–Sehen–Sprechen Karussell zu öffnen.</p>
+              </div>
+            </div>
+            <div class="positional-words-grid" id="art-positional-words"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 2: KARUSSELL (Hören · Sehen · Sprechen)
+    ====================================================== -->
+    <section class="view-section" id="view-carousel" aria-labelledby="carousel-heading">
+      <div class="carousel-topbar">
+        <div>
+          <h1 id="carousel-heading" data-i18n="carouselHeading">Hören · Sehen · Sprechen</h1>
+          <p class="section-lead" id="carousel-deck-summary"></p>
+        </div>
+
+        <div class="carousel-quick-filters">
+          <select id="carousel-letter-select" class="select-control"></select>
+          <select id="carousel-position-select" class="select-control"></select>
+          <select id="carousel-vowel-select" class="select-control"></select>
+          <button class="btn btn-ghost btn-sm" id="btn-reset-carousel-filter" data-i18n="resetBtn">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="carousel-stage" id="carousel-stage">
+        <button class="carousel-arrow carousel-prev" id="btn-carousel-prev" aria-label="Vorherige Karte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="carousel-card" id="carousel-card">
+          <div class="carousel-visual-col">
+            <div class="carousel-image-frame" id="carousel-image-frame">
+              <img id="carousel-img" src="" alt="" />
+              <div class="visual-overlay-top">
+                <span class="pos-pill" id="carousel-pos-badge"></span>
+                <span class="vowel-pill" id="carousel-vowel-badge"></span>
+              </div>
+              <div class="letter-medallion" id="carousel-letter-medallion">
+                <span class="medallion-ar" id="carousel-letter-char" lang="ar" dir="rtl">ا</span>
+                <span class="medallion-name" id="carousel-letter-name">Alif</span>
+              </div>
+              <button class="lightbox-btn" id="btn-open-lightbox" title="Vollbild">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+            <div class="carousel-progress-row">
+              <span class="slide-counter" id="carousel-counter">1 / 84</span>
+              <div class="progress-track">
+                <div class="progress-fill" id="carousel-progress-fill"></div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-toggle-master-word">
+                <span id="master-word-label">Gelernt ✓</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="carousel-content-col">
+            <div class="word-display-block">
+              <div class="word-ar-big" id="carousel-word-ar" lang="ar" dir="rtl"></div>
+              <div class="word-subline">
+                <span class="word-latin" id="carousel-word-latin"></span>
+                <span class="meta-dot">·</span>
+                <span class="word-de" id="carousel-word-de"></span>
+              </div>
+            </div>
+
+            <div class="statement-card">
+              <div class="statement-header">
+                <span class="statement-kicker" data-i18n="statementKicker">Aussage · Beispielsatz</span>
+                <button class="btn-icon-inline" id="btn-play-statement">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span data-i18n="listenStatement">Aussage hören</span>
+                </button>
+              </div>
+              <p class="statement-ar" id="carousel-stmt-ar" lang="ar" dir="rtl"></p>
+              <p class="statement-latin" id="carousel-stmt-latin"></p>
+              <p class="statement-de" id="carousel-stmt-de"></p>
+            </div>
+
+            <div class="tri-pillar-panel">
+              <div class="pillar-row">
+                <div class="pillar-label">
+                  <span class="pillar-dot pillar-hoeren"></span>
+                  <strong data-i18n="pillarHear">Hören</strong>
+                </div>
+                <div class="pillar-actions">
+                  <button class="btn btn-teal btn-sm" id="btn-play-word">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span data-i18n="listenWord">Wort anhören</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="btn-play-word-slow" data-i18n="listenSlow">Langsam (0,65×)</button>
+                  <span class="audio-source-tag" id="carousel-audio-source"></span>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <div class="pillar-label">
+                  <span class="pillar-dot pillar-sehen"></span>
+                  <strong data-i18n="pillarSee">Sehen</strong>
+                </div>
+                <div class="pillar-actions">
+                  <label class="inline-check">
+                    <input type="checkbox" id="toggle-highlight-letter" checked />
+                    <span data-i18n="highlightLetter">Buchstabe markieren</span>
+                  </label>
+                  <button class="btn btn-ghost btn-sm" id="btn-toggle-art-drawer" data-i18n="artTipBtn">Artikulations-Tipp</button>
+                </div>
+              </div>
+
+              <div class="art-inline-drawer" id="carousel-art-drawer" hidden>
+                <div class="art-drawer-text">
+                  <strong id="carousel-art-point"></strong>
+                  <p id="carousel-art-howto"></p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="btn-jump-to-art" data-i18n="openDiagram">Mund-Diagramm →</button>
+              </div>
+
+              <div class="pillar-row">
+                <div class="pillar-label">
+                  <span class="pillar-dot pillar-sprechen"></span>
+                  <strong data-i18n="pillarSpeak">Sprechen</strong>
+                </div>
+                <div class="pillar-actions">
+                  <button class="btn btn-blue btn-sm" id="btn-record-voice">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                    <span id="record-btn-label" data-i18n="recordBtn">Nachsprechen aufnehmen</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="btn-play-recording" disabled data-i18n="playRecBtn">Aufnahme abspielen</button>
+                  <button class="btn btn-ghost btn-sm" id="btn-speech-check" data-i18n="speechCheckBtn">Sprach-Check</button>
+                </div>
+              </div>
+              <div class="speak-feedback" id="speak-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-arrow carousel-next" id="btn-carousel-next" aria-label="Nächste Karte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="filmstrip-wrap">
+        <div class="filmstrip" id="carousel-filmstrip"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 3: WORTPAARE & GRUPPEN
+    ====================================================== -->
+    <section class="view-section" id="view-pairs" aria-labelledby="pairs-heading">
+      <div class="section-intro">
+        <div>
+          <h1 id="pairs-heading" data-i18n="pairsHeading">Wortpaare &amp; Gruppen auswählen</h1>
+          <p class="section-lead" data-i18n="pairsLead">
+            Wähle Buchstaben, Positionen, Kurz-/Langvokale und Minimalpaare aus — und starte daraus dein eigenes Lern-Karussell.
+          </p>
+        </div>
+        <button class="btn btn-primary btn-lg" id="btn-launch-custom-carousel">
+          <span data-i18n="launchCarousel">Auswahl im Karussell starten</span> (<span id="selection-count">Alle</span>) →
+        </button>
+      </div>
+
+      <article class="surface-card group-builder-card">
+        <div class="card-head-row">
+          <div>
+            <h2 data-i18n="builderStep1">1. Buchstaben &amp; Gruppen wählen</h2>
+            <p class="muted-small" data-i18n="builderSub">Klicke einzelne Buchstaben oder eine ganze Artikulationsgruppe an.</p>
+          </div>
+          <div class="builder-quick-btns">
+            <button class="btn btn-ghost btn-sm" id="btn-select-group1" data-i18n="grp1Btn">Lektion 1 (ا ب ت ث)</button>
+            <button class="btn btn-ghost btn-sm" id="btn-select-throat" data-i18n="throatBtn">Rachenlaute</button>
+            <button class="btn btn-ghost btn-sm" id="btn-select-emphatic" data-i18n="emphBtn">Emphatische</button>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-selection" data-i18n="clearSelBtn">Leeren</button>
+          </div>
+        </div>
+
+        <div class="multi-letter-grid" id="multi-letter-grid"></div>
+
+        <div class="builder-filters-bar">
+          <div class="filter-chip-group">
+            <span class="chip-group-title" data-i18n="posLabel">Position:</span>
+            <label class="chip-check"><input type="checkbox" class="pos-filter-cb" value="initial" /><span data-i18n="posInitial">Am Anfang</span></label>
+            <label class="chip-check"><input type="checkbox" class="pos-filter-cb" value="medial" /><span data-i18n="posMedial">In der Mitte</span></label>
+            <label class="chip-check"><input type="checkbox" class="pos-filter-cb" value="final" /><span data-i18n="posFinal">Am Ende</span></label>
+          </div>
+          <div class="filter-chip-group">
+            <span class="chip-group-title" data-i18n="vowelLabel">Vokale:</span>
+            <label class="chip-check"><input type="checkbox" class="vowel-filter-cb" value="kurz" /><span data-i18n="vowelShort">Kurzvokale</span></label>
+            <label class="chip-check"><input type="checkbox" class="vowel-filter-cb" value="lang" /><span data-i18n="vowelLong">Langvokale</span></label>
+          </div>
+        </div>
+      </article>
+
+      <div class="pairs-header-row">
+        <div>
+          <h2 data-i18n="builderStep2">2. Wörterpaare trainieren (Kurz ↔ Lang &amp; Minimalpaare)</h2>
+          <p class="muted-small" data-i18n="pairsSub">Höre beide Wörter im Wechsel und aktiviere Paare für dein Karussell.</p>
+        </div>
+        <div class="pair-category-tabs" id="pair-category-tabs">
+          <button class="pill-tab active" data-cat="all" data-i18n="catAll">Alle Paare</button>
+          <button class="pill-tab" data-cat="vokal" data-i18n="catVowel">Kurz ↔ Lang</button>
+          <button class="pill-tab" data-cat="artikulation" data-i18n="catArt">Artikulation</button>
+        </div>
+      </div>
+
+      <div class="pairs-grid" id="pairs-grid"></div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 4: ÜBEN & QUIZ (Interaktives Arabisch-Training!)
+    ====================================================== -->
+    <section class="view-section" id="view-quiz" aria-labelledby="quiz-heading">
+      <div class="section-intro">
+        <div>
+          <h1 id="quiz-heading" data-i18n="quizHeading">Interaktives Arabisch-Quiz &amp; Hörtraining</h1>
+          <p class="section-lead" data-i18n="quizLead">
+            Teste dein Gehör, erkenne Bilder und Wörter, bestimme Buchstabenpositionen und meistere Kurz- vs. Langvokale.
+          </p>
+        </div>
+        <div class="quiz-score-badge" id="quiz-score-badge">0 / 0</div>
+      </div>
+
+      <div class="quiz-mode-bar" id="quiz-mode-bar">
+        <button class="pill-tab active" data-qmode="audio_image" data-i18n="qModeAudioImg">Hör- &amp; Bilder-Quiz</button>
+        <button class="pill-tab" data-qmode="position" data-i18n="qModePosition">Buchstaben-Position</button>
+        <button class="pill-tab" data-qmode="minimal_pair" data-i18n="qModePairs">Kurz/Lang &amp; Minimalpaare</button>
+      </div>
+
+      <article class="surface-card quiz-stage-card" id="quiz-stage-card">
+        <div class="quiz-prompt-area" id="quiz-prompt-area"></div>
+        <div class="quiz-options-grid" id="quiz-options-grid"></div>
+        <div class="quiz-footer">
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+          <button class="btn btn-primary" id="btn-next-question" data-i18n="nextQuestion">Nächste Frage →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================
+         VIEW 5: TEMPLATE & MEDIEN STUDIO
+    ====================================================== -->
+    <section class="view-section" id="view-studio" aria-labelledby="studio-heading">
+      <div class="section-intro">
+        <div>
+          <h1 id="studio-heading" data-i18n="studioHeading">Template-Studio · Bilder &amp; Aussprache laden</h1>
+          <p class="section-lead" data-i18n="studioLead">
+            Lade eigene Bilder und Aussprache-Aufnahmen für jedes Wort hoch, importiere per URL, erstelle neue Wörter oder exportiere dein Template als JSON.
+          </p>
+        </div>
+        <div class="studio-top-actions">
+          <a class="btn btn-secondary" href="/api/template/export" download data-i18n="exportJson">Template JSON exportieren</a>
+          <label class="btn btn-primary file-btn">
+            <span data-i18n="importJson">Template JSON importieren</span>
+            <input type="file" id="input-import-template" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <article class="surface-card">
+          <h2 data-i18n="studioLoadTitle">Bild &amp; Aussprache für ein Wort laden</h2>
+          <p class="muted-small" data-i18n="studioLoadSub">Wähle Buchstabe und Wort, lade Datei oder URL oder nimm deine eigene Aussprache auf.</p>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="studio-letter-select" data-i18n="letterLabel">Buchstabe</label>
+              <select id="studio-letter-select" class="select-control"></select>
+            </div>
+            <div class="form-field">
+              <label for="studio-word-select" data-i18n="wordLabel">Wort</label>
+              <select id="studio-word-select" class="select-control"></select>
+            </div>
+          </div>
+
+          <div class="studio-preview-box">
+            <img id="studio-preview-img" src="" alt="Vorschau" />
+            <div class="studio-preview-meta">
+              <div class="studio-preview-ar" id="studio-preview-ar" lang="ar" dir="rtl"></div>
+              <div id="studio-preview-de"></div>
+              <div class="studio-preview-stmt" id="studio-preview-stmt" lang="ar" dir="rtl"></div>
+              <div class="studio-audio-badges" id="studio-audio-badges"></div>
+            </div>
+          </div>
+
+          <div class="media-action-box">
+            <h3 data-i18n="imgLoadTitle">Bild laden (Upload oder URL)</h3>
+            <div class="upload-row">
+              <input type="file" id="input-upload-image" accept="image/*" class="file-input" />
+              <button class="btn btn-primary btn-sm" id="btn-upload-image" data-i18n="uploadImgBtn">Bild hochladen</button>
+            </div>
+            <div class="upload-row">
+              <input type="url" id="input-fetch-image-url" class="text-input" dir="ltr" placeholder="https://example.com/bild.jpg" />
+              <button class="btn btn-secondary btn-sm" id="btn-fetch-image-url" data-i18n="fetchUrlBtn">Von URL laden</button>
+            </div>
+          </div>
+
+          <div class="media-action-box">
+            <h3 data-i18n="audioLoadTitle">Aussprache laden (Audio, Aufnahme oder TTS)</h3>
+            <div class="form-field">
+              <label for="studio-audio-target" data-i18n="audioTargetLabel">Ziel</label>
+              <select id="studio-audio-target" class="select-control">
+                <option value="word" data-i18n="optWordAudio">Wort-Aussprache</option>
+                <option value="statement" data-i18n="optStmtAudio">Aussage / Beispielsatz</option>
+              </select>
+            </div>
+            <div class="upload-row">
+              <input type="file" id="input-upload-audio" accept="audio/*" class="file-input" />
+              <button class="btn btn-teal btn-sm" id="btn-upload-audio" data-i18n="uploadAudioBtn">Audio hochladen</button>
+            </div>
+            <div class="upload-row">
+              <input type="url" id="input-fetch-audio-url" class="text-input" dir="ltr" placeholder="https://example.com/audio.mp3" />
+              <button class="btn btn-secondary btn-sm" id="btn-fetch-audio-url" data-i18n="fetchAudioBtn">Audio-URL laden</button>
+            </div>
+            <div class="upload-row">
+              <button class="btn btn-blue btn-sm" id="btn-studio-record-audio" data-i18n="studioRecBtn">Direkt einsprechen &amp; speichern</button>
+              <button class="btn btn-ghost btn-sm" id="btn-studio-generate-tts" data-i18n="studioTtsBtn">Python TTS (MP3)</button>
+            </div>
+          </div>
+
+          <div class="studio-status" id="studio-media-status" aria-live="polite"></div>
+        </article>
+
+        <article class="surface-card">
+          <h2 data-i18n="addWordTitle">Neues Wort &amp; Aussage hinzufügen</h2>
+          <p class="muted-small" data-i18n="addWordSub">Erweitere jeden Buchstaben um weitere Wörter für dein Karussell.</p>
+
+          <form id="form-add-word" class="stack-form">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="new-word-letter" data-i18n="letterLabel">Buchstabe</label>
+                <select id="new-word-letter" class="select-control" required></select>
+              </div>
+              <div class="form-field">
+                <label for="new-word-position" data-i18n="posLabel">Position</label>
+                <select id="new-word-position" class="select-control">
+                  <option value="initial" data-i18n="posInitial">Am Anfang</option>
+                  <option value="medial" data-i18n="posMedial">In der Mitte</option>
+                  <option value="final" data-i18n="posFinal">Am Ende</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="new-word-ar" data-i18n="arWordLabel">Arabisches Wort (mit Harakat)</label>
+                <input type="text" id="new-word-ar" class="text-input ar-input" dir="rtl" lang="ar" placeholder="بُسْتَان" required />
+              </div>
+              <div class="form-field">
+                <label for="new-word-vowel" data-i18n="vowelLabel">Vokal</label>
+                <select id="new-word-vowel" class="select-control">
+                  <option value="kurz" data-i18n="vowelShort">Kurzvokal</option>
+                  <option value="lang" data-i18n="vowelLong">Langvokal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="new-word-latin" data-i18n="latinLabel">Lautschrift</label>
+                <input type="text" id="new-word-latin" class="text-input" placeholder="bustān" />
+              </div>
+              <div class="form-field">
+                <label for="new-word-de" data-i18n="deMeaningLabel">Bedeutung</label>
+                <input type="text" id="new-word-de" class="text-input" placeholder="Obstgarten" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="new-word-stmt-ar" data-i18n="stmtArLabel">Aussage / Beispielsatz (Arabisch)</label>
+              <input type="text" id="new-word-stmt-ar" class="text-input ar-input" dir="rtl" lang="ar" placeholder="البُسْتَانُ مَلِيءٌ بِالأَشْجَارِ." required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="new-word-stmt-latin" data-i18n="stmtLatinLabel">Aussage Lautschrift</label>
+                <input type="text" id="new-word-stmt-latin" class="text-input" placeholder="al-bustānu malīʾun bi-l-aschdschāri." />
+              </div>
+              <div class="form-field">
+                <label for="new-word-stmt-de" data-i18n="stmtDeLabel">Aussage Bedeutung</label>
+                <input type="text" id="new-word-stmt-de" class="text-input" placeholder="Der Obstgarten ist voller Bäume." />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-i18n="saveWordBtn">Wort im Template speichern</button>
+            <div class="studio-status" id="studio-add-status" aria-live="polite"></div>
+          </form>
+        </article>
+      </div>
+
+      <!-- System, Installer & ZIP-Update Panel -->
+      <article class="surface-card system-update-card" id="system-update-card">
+        <div class="card-head-row">
+          <div>
+            <h2 data-i18n="zipUpdateTitle">System · Programm per ZIP aktualisieren &amp; Backups</h2>
+            <p class="muted-small" data-i18n="zipUpdateSub">
+              Lade ein Update-ZIP hoch (oder gib eine ZIP-URL ein). Vor jedem Update wird automatisch ein Backup erstellt und dein Lernfortschritt bleibt erhalten.
+            </p>
+          </div>
+          <div class="system-version-meta">
+            <span class="info-badge" id="sys-version-badge">v2.1.0</span>
+            <a class="btn btn-secondary btn-sm" href="/api/system/export-zip" download data-i18n="exportZipBtn">
+              Release-ZIP erstellen &amp; laden
+            </a>
+          </div>
+        </div>
+
+        <div class="system-grid">
+          <div class="system-box">
+            <h3 data-i18n="uploadZipHeading">ZIP-Update installieren (Datei oder URL)</h3>
+            <div class="upload-row">
+              <input type="file" id="input-update-zip" accept=".zip" class="file-input" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-zip" data-i18n="applyZipBtn">ZIP-Update einspielen</button>
+            </div>
+            <div class="upload-row">
+              <input type="url" id="input-update-zip-url" class="text-input" dir="ltr" placeholder="https://example.com/bayan-arabic-v2.2.0.zip" />
+              <button class="btn btn-teal btn-sm" id="btn-apply-zip-url" data-i18n="applyZipUrlBtn">Von ZIP-URL updaten</button>
+            </div>
+            <div class="studio-status" id="sys-update-status" aria-live="polite"></div>
+          </div>
+
+          <div class="system-box">
+            <h3 data-i18n="backupsHeading">Automatische Backups (Rollback)</h3>
+            <div class="backup-list" id="sys-backup-list"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" hidden role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="btn-close-lightbox" aria-label="Close">×</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <span class="lightbox-ar" id="lightbox-ar" lang="ar" dir="rtl"></span>
+        <span class="lightbox-de" id="lightbox-de"></span>
+        <p class="lightbox-stmt" id="lightbox-stmt" lang="ar" dir="rtl"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/js/articulation_svg.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
