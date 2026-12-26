@@ -1,15 +1,20 @@
-"""Main Window for Bayan (بيان) — Offline-First Native Python Qt6 Desktop Application."""
+"""Main Window for Bayan (بيان) v5.0.0 — Modern Offline-First Python Qt6 Desktop App with Top Menu Bar, Settings & ZIP Updater."""
 
 from __future__ import annotations
 
+from pathlib import Path
+from typing import Any
+
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QKeyEvent
+from PySide6.QtGui import QAction, QKeyEvent, QKeySequence
 from PySide6.QtWidgets import (
     QCheckBox,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
     QMainWindow,
+    QMessageBox,
     QPushButton,
     QStackedWidget,
     QVBoxLayout,
@@ -17,10 +22,13 @@ from PySide6.QtWidgets import (
 )
 
 from app.models import CarouselFilterRequest
+from app.settings_store import load_settings, save_settings
 from app.template_store import TemplateStore
+from app.updater import apply_zip_update, build_release_zip, get_version
 from qt_app.audio_engine import OfflineAudioEngine
 from qt_app.i18n import tr
-from qt_app.theme import QSS_THEME
+from qt_app.settings_dialog import SettingsDialog
+from qt_app.theme import get_stylesheet
 from qt_app.views.articulation_view import ArticulationView
 from qt_app.views.carousel_view import CarouselView
 from qt_app.views.level2_view import Level2View
@@ -30,20 +38,27 @@ from qt_app.views.studio_view import StudioView
 
 
 class BayanMainWindow(QMainWindow):
-    """Primary desktop window hosting all 6 Arabic learning modules (Stufe 1 & 2) completely offline by default."""
+    """Primary desktop window hosting all 6 Arabic learning modules + Top Menu Bar for Settings & ZIP Updates."""
 
-    def __init__(self, initial_lang: str = "de", enable_network: bool = False) -> None:
+    def __init__(self, initial_lang: str | None = None, enable_network: bool | None = None) -> None:
         super().__init__()
-        self.lang = initial_lang
-        self.network_enabled = enable_network
+        cfg = load_settings()
+        self.theme_name: str = str(cfg.get("theme", "warm"))
+        self.lang: str = initial_lang or str(cfg.get("lang", "de"))
+        self.network_enabled: bool = (
+            bool(cfg.get("network_enabled", False)) if enable_network is None else bool(enable_network)
+        )
 
         self.store = TemplateStore()
         self.audio = OfflineAudioEngine(self)
-        self.audio.network_enabled = enable_network
+        self.audio.network_enabled = self.network_enabled
 
-        self.setMinimumSize(1180, 740)
-        self.resize(1340, 840)
-        self.setStyleSheet(QSS_THEME)
+        self.setMinimumSize(1200, 760)
+        self.resize(1360, 860)
+        self.setStyleSheet(get_stylesheet(self.theme_name))
+
+        # ==================== TOP MENU BAR (Datei, Einstellungen, Ansicht, Hilfe) ====================
+        self._build_menu_bar()
 
         central = QWidget()
         central.setObjectName("CentralRoot")
@@ -52,12 +67,12 @@ class BayanMainWindow(QMainWindow):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
 
-        # Top Bar
+        # Top App Header Bar
         top_bar = QFrame()
         top_bar.setObjectName("TopBar")
         top_lay = QHBoxLayout(top_bar)
-        top_lay.setContentsMargins(14, 10, 14, 10)
-        top_lay.setSpacing(10)
+        top_lay.setContentsMargins(14, 9, 14, 9)
+        top_lay.setSpacing(9)
 
         # Brand
         brand_row = QHBoxLayout()
@@ -76,7 +91,7 @@ class BayanMainWindow(QMainWindow):
         brand_row.addLayout(b_meta)
         top_lay.addLayout(brand_row)
 
-        # Pill Navigation (6 Modules: 5x Stufe 1 + Stufe 2 100 Geschichten)
+        # Pill Navigation (6 Modules: 5x Stufe 1 + Stufe 2 100 Comics)
         nav_bar = QFrame()
         nav_bar.setObjectName("NavPillBar")
         nav_lay = QHBoxLayout(nav_bar)
@@ -91,7 +106,7 @@ class BayanMainWindow(QMainWindow):
             self.nav_buttons.append(btn)
         top_lay.addWidget(nav_bar, 1)
 
-        # Right Controls: Mastery Pill, Slow Mode, Optional Network Toggle, DE / عربي Switch
+        # Right Controls: Mastery Pill, Slow Mode, Optional Network Toggle, Settings Gear, DE / عربي Switch
         self.lbl_progress = QLabel("0/28 · 0/100 ✓")
         self.lbl_progress.setProperty("class", "badgeTeal")
 
@@ -104,6 +119,12 @@ class BayanMainWindow(QMainWindow):
         self.btn_network.setChecked(self.network_enabled)
         self.btn_network.toggled.connect(self._on_network_toggled)
 
+        self.btn_settings = QPushButton("⚙")
+        self.btn_settings.setProperty("class", "secondaryBtn")
+        self.btn_settings.setToolTip("Einstellungen · Stimme (Hugging Face) · Design · ZIP-Update (Ctrl+,)")
+        self.btn_settings.setFixedWidth(36)
+        self.btn_settings.clicked.connect(lambda: self.open_settings(0))
+
         self.btn_lang = QPushButton("عربي")
         self.btn_lang.setProperty("class", "pillBtn")
         self.btn_lang.setProperty("active", "true")
@@ -112,6 +133,7 @@ class BayanMainWindow(QMainWindow):
         top_lay.addWidget(self.lbl_progress)
         top_lay.addWidget(self.chk_slow)
         top_lay.addWidget(self.btn_network)
+        top_lay.addWidget(self.btn_settings)
         top_lay.addWidget(self.btn_lang)
         outer.addWidget(top_bar)
 
@@ -136,8 +158,11 @@ class BayanMainWindow(QMainWindow):
         outer.addWidget(self.stack, 1)
 
         # Status Footer
-        self.statusBar().showMessage("Bereit · 100 % Offline-Modus (Stufe 1 + Stufe 2 mit 100 Geschichten)")
+        self.statusBar().showMessage(
+            f"Bereit · Bayan v{get_version()} · Stimme: {self.audio.voice_engine.upper()} · Offline-First"
+        )
         self.audio.status_changed.connect(self.statusBar().showMessage)
+        self.audio.playback_error.connect(self._on_audio_error)
 
         # Cross-view Signals
         self.view_art.open_letter_in_carousel.connect(self._open_letter_in_carousel)
@@ -154,6 +179,211 @@ class BayanMainWindow(QMainWindow):
         self._update_progress_pill()
         self.switch_tab(0)
 
+    # ------------------------------------------------------------------ Top Menu Bar
+    def _build_menu_bar(self) -> None:
+        mb = self.menuBar()
+        mb.setNativeMenuBar(False)  # Always show sleek styled menu bar right inside the window!
+
+        # 1. Datei (File & Direct ZIP Updates)
+        self.menu_file = mb.addMenu("Datei")
+
+        self.act_zip_update = QAction("📦 Aus ZIP-Datei aktualisieren…", self)
+        self.act_zip_update.setShortcut(QKeySequence("Ctrl+U"))
+        self.act_zip_update.triggered.connect(self._quick_zip_update)
+        self.menu_file.addAction(self.act_zip_update)
+
+        self.act_zip_export = QAction("📤 Aktuelle Version als ZIP exportieren…", self)
+        self.act_zip_export.triggered.connect(self._quick_export_zip)
+        self.menu_file.addAction(self.act_zip_export)
+
+        self.act_zip_center = QAction("↺ Backups && URL-Update öffnen…", self)
+        self.act_zip_center.triggered.connect(lambda: self.open_settings(2))
+        self.menu_file.addAction(self.act_zip_center)
+
+        self.menu_file.addSeparator()
+
+        self.act_quit = QAction("Beenden", self)
+        self.act_quit.setShortcut(QKeySequence.StandardKey.Quit)
+        self.act_quit.triggered.connect(self.close)
+        self.menu_file.addAction(self.act_quit)
+
+        # 2. Einstellungen (Settings, Voice/Hugging Face, Themes, Language, Network)
+        self.menu_settings = mb.addMenu("Einstellungen")
+
+        self.act_open_settings = QAction("⚙ Einstellungen öffnen…", self)
+        self.act_open_settings.setShortcut(QKeySequence("Ctrl+,"))
+        self.act_open_settings.triggered.connect(lambda: self.open_settings(0))
+        self.menu_settings.addAction(self.act_open_settings)
+
+        self.act_voice_hf = QAction("🔊 Stimme && Hugging Face einrichten…", self)
+        self.act_voice_hf.triggered.connect(lambda: self.open_settings(0))
+        self.menu_settings.addAction(self.act_voice_hf)
+
+        self.menu_settings.addSeparator()
+
+        self.act_theme_warm = QAction("☀ Design: Warm Editorial (Hell)", self)
+        self.act_theme_warm.triggered.connect(lambda: self.apply_theme("warm"))
+        self.menu_settings.addAction(self.act_theme_warm)
+
+        self.act_theme_dark = QAction("🌙 Design: Modern Slate (Dunkel)", self)
+        self.act_theme_dark.triggered.connect(lambda: self.apply_theme("dark"))
+        self.menu_settings.addAction(self.act_theme_dark)
+
+        self.act_theme_oasis = QAction("🌿 Design: Oase (Modern Smaragd)", self)
+        self.act_theme_oasis.triggered.connect(lambda: self.apply_theme("oasis"))
+        self.menu_settings.addAction(self.act_theme_oasis)
+
+        self.menu_settings.addSeparator()
+
+        self.act_toggle_lang = QAction("🌐 Sprache wechseln (DE ↔ عربي)", self)
+        self.act_toggle_lang.triggered.connect(self._toggle_language)
+        self.menu_settings.addAction(self.act_toggle_lang)
+
+        self.act_toggle_slow = QAction("🐢 Langsame Aussprache (0,65×)", self)
+        self.act_toggle_slow.setCheckable(True)
+        self.act_toggle_slow.toggled.connect(lambda on: self.chk_slow.setChecked(on))
+        self.menu_settings.addAction(self.act_toggle_slow)
+
+        self.act_toggle_net = QAction("📡 Optionale Netzwerk-Funktionen", self)
+        self.act_toggle_net.setCheckable(True)
+        self.act_toggle_net.setChecked(self.network_enabled)
+        self.act_toggle_net.toggled.connect(lambda on: self.btn_network.setChecked(on))
+        self.menu_settings.addAction(self.act_toggle_net)
+
+        # 3. Ansicht (Quick Jump to Modules)
+        self.menu_view = mb.addMenu("Ansicht")
+        for idx, label in enumerate([
+            "1 · Artikulation & Schreiben",
+            "2 · Großbild-Karussell",
+            "3 · Wortpaare & Gruppen",
+            "4 · Üben & Quiz",
+            "5 · Template & Medien",
+            "6 · Stufe 2 (100 Comics & Sprüche)",
+        ]):
+            act = QAction(label, self)
+            act.triggered.connect(lambda _=False, i=idx: self.switch_tab(i))
+            self.menu_view.addAction(act)
+
+        # 4. Hilfe (Audio Test & About)
+        self.menu_help = mb.addMenu("Hilfe")
+
+        self.act_test_audio = QAction("🔊 Aussprache testen (Arabisch)", self)
+        self.act_test_audio.triggered.connect(
+            lambda: self.audio.play_arabic("السَّلَامُ عَلَيْكُمْ! أَهْلًا بِكَ فِي بَيَان.")
+        )
+        self.menu_help.addAction(self.act_test_audio)
+
+        self.act_about = QAction(f"Über Bayan v{get_version()}", self)
+        self.act_about.triggered.connect(self._show_about)
+        self.menu_help.addAction(self.act_about)
+
+    def _update_menu_labels(self) -> None:
+        if self.lang == "ar":
+            self.menu_file.setTitle("ملف")
+            self.menu_settings.setTitle("الإعدادات")
+            self.menu_view.setTitle("العرض")
+            self.menu_help.setTitle("مساعدة")
+            self.act_zip_update.setText("📦 تحديث البرنامج من ملف ZIP…")
+            self.act_zip_export.setText("📤 تصدير النسخة الحالية كملف ZIP…")
+            self.act_zip_center.setText("↺ النسخ الاحتياطية والتحديث عبر رابط…")
+            self.act_quit.setText("خروج")
+            self.act_open_settings.setText("⚙ فتح الإعدادات…")
+            self.act_voice_hf.setText("🔊 إعداد الصوت وHugging Face…")
+            self.act_toggle_lang.setText("🌐 تبديل اللغة (عربي ↔ DE)")
+        else:
+            self.menu_file.setTitle("Datei")
+            self.menu_settings.setTitle("Einstellungen")
+            self.menu_view.setTitle("Ansicht")
+            self.menu_help.setTitle("Hilfe")
+            self.act_zip_update.setText("📦 Aus ZIP-Datei aktualisieren…")
+            self.act_zip_export.setText("📤 Aktuelle Version als ZIP exportieren…")
+            self.act_zip_center.setText("↺ Backups && URL-Update öffnen…")
+            self.act_quit.setText("Beenden")
+            self.act_open_settings.setText("⚙ Einstellungen öffnen…")
+            self.act_voice_hf.setText("🔊 Stimme && Hugging Face einrichten…")
+            self.act_toggle_lang.setText("🌐 Sprache wechseln (DE ↔ عربي)")
+
+    # ------------------------------------------------------------------ Settings, Themes & ZIP Actions
+    def open_settings(self, initial_tab: int = 0) -> None:
+        dlg = SettingsDialog(self.audio, initial_tab=initial_tab, parent=self)
+        dlg.settings_applied.connect(self._on_settings_applied)
+        dlg.zip_updated.connect(self._on_template_updated)
+        dlg.exec()
+
+    def _on_settings_applied(self, cfg: dict[str, Any]) -> None:
+        new_theme = str(cfg.get("theme", self.theme_name))
+        if new_theme != self.theme_name:
+            self.apply_theme(new_theme, save=False)
+        new_lang = str(cfg.get("lang", self.lang))
+        if new_lang != self.lang:
+            self.lang = new_lang
+            self._apply_language()
+        new_net = bool(cfg.get("network_enabled", self.network_enabled))
+        if new_net != self.network_enabled:
+            self.btn_network.setChecked(new_net)
+        self.statusBar().showMessage(
+            f"Einstellungen gespeichert · Stimme: {self.audio.voice_engine.upper()} · Modell: {self.audio.hf_model}"
+        )
+
+    def apply_theme(self, theme_name: str, *, save: bool = True) -> None:
+        self.theme_name = theme_name
+        self.setStyleSheet(get_stylesheet(theme_name))
+        if save:
+            save_settings({"theme": theme_name})
+        self.statusBar().showMessage(f"Design gewechselt: {theme_name.capitalize()}")
+
+    def _quick_zip_update(self) -> None:
+        fp, _ = QFileDialog.getOpenFileName(
+            self, "Bayan Update-ZIP auswählen", str(Path.home()), "ZIP-Archive (*.zip)"
+        )
+        if not fp:
+            return
+        try:
+            res = apply_zip_update(Path(fp))
+            self._on_template_updated()
+            QMessageBox.information(
+                self,
+                "ZIP-Update erfolgreich",
+                f"Bayan wurde erfolgreich auf v{res['new_version']} aktualisiert!\n"
+                f"Aktualisierte Dateien: {res['updated_files_count']}\n"
+                f"Automatisches Backup: {res.get('backup_file')}\n\n"
+                "Lernfortschritt, Einstellungen und Audio-Cache wurden beibehalten.",
+            )
+        except Exception as exc:
+            QMessageBox.warning(self, "ZIP-Update fehlgeschlagen", str(exc))
+
+    def _quick_export_zip(self) -> None:
+        default_name = str(Path.home() / f"bayan-arabic-v{get_version()}.zip")
+        fp, _ = QFileDialog.getSaveFileName(self, "Release-ZIP speichern", default_name, "ZIP-Archiv (*.zip)")
+        if not fp:
+            return
+        try:
+            info = build_release_zip(output_path=Path(fp))
+            QMessageBox.information(
+                self,
+                "Release-ZIP erstellt",
+                f"Gespeichert unter:\n{info['path']}\n({info['files_count']} Dateien · {info['size_bytes'] / 1024:.1f} KB)",
+            )
+        except Exception as exc:
+            QMessageBox.warning(self, "Export fehlgeschlagen", str(exc))
+
+    def _on_audio_error(self, msg: str) -> None:
+        self.statusBar().showMessage(msg)
+
+    def _show_about(self) -> None:
+        d = self.audio.voice_diagnostics()
+        QMessageBox.information(
+            self,
+            f"Über Bayan v{get_version()}",
+            f"<b>Bayan (بَيَان) v{get_version()}</b><br>"
+            "Modernes Offline-First Python-Qt6-Lernprogramm für Arabisch.<br><br>"
+            "• <b>Stufe 1</b>: 28 Buchstaben, Artikulation, Karussell, Wortpaare, Quiz & Template-Studio<br>"
+            "• <b>Stufe 2</b>: 100 animierte Comic-Dialoge, 100 berühmte Sprüche, Schreiben, Lückentext & 100-%-Check<br>"
+            f"• <b>Stimmen-Engine</b>: {self.audio.voice_engine} ({self.audio.hf_model}) · Cache: {d['cache_count']} Dateien<br>"
+            "• <b>Updates</b>: Sicherer ZIP-Updater über <i>Datei → Aus ZIP-Datei aktualisieren…</i>",
+        )
+
+    # ------------------------------------------------------------------ Navigation & Language
     def switch_tab(self, index: int) -> None:
         self.stack.setCurrentIndex(index)
         for i, btn in enumerate(self.nav_buttons):
@@ -163,6 +393,7 @@ class BayanMainWindow(QMainWindow):
 
     def _toggle_language(self) -> None:
         self.lang = "ar" if self.lang == "de" else "de"
+        save_settings({"lang": self.lang})
         self._apply_language()
 
     def _apply_language(self) -> None:
@@ -174,6 +405,7 @@ class BayanMainWindow(QMainWindow):
         self.chk_slow.setText(tr(self.lang, "slowToggle"))
         self.btn_lang.setText("DE" if is_ar else "عربي")
         self.btn_network.setText(tr(self.lang, "netOn" if self.network_enabled else "netOff"))
+        self._update_menu_labels()
 
         nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2"]
         for btn, key in zip(self.nav_buttons, nav_keys):
@@ -191,17 +423,26 @@ class BayanMainWindow(QMainWindow):
 
     def _on_slow_toggled(self, checked: bool) -> None:
         self.audio.slow_mode = checked
+        if self.act_toggle_slow.isChecked() != checked:
+            self.act_toggle_slow.blockSignals(True)
+            self.act_toggle_slow.setChecked(checked)
+            self.act_toggle_slow.blockSignals(False)
 
     def _on_network_toggled(self, checked: bool) -> None:
         self.network_enabled = checked
         self.audio.network_enabled = checked
+        save_settings({"network_enabled": checked})
+        if self.act_toggle_net.isChecked() != checked:
+            self.act_toggle_net.blockSignals(True)
+            self.act_toggle_net.setChecked(checked)
+            self.act_toggle_net.blockSignals(False)
         self.btn_network.setText(tr(self.lang, "netOn" if checked else "netOff"))
         self.btn_network.setProperty("class", "tealBtn" if checked else "secondaryBtn")
         self.btn_network.style().unpolish(self.btn_network)
         self.btn_network.style().polish(self.btn_network)
         self.view_studio.set_network_enabled(checked)
         self.statusBar().showMessage(
-            "Netzwerk-Option aktiviert (URL-Downloads & Web-Server verfügbar)"
+            "Netzwerk-Option aktiviert (Hugging Face API, URL-Downloads & Web-Server verfügbar)"
             if checked
             else "Offline-Modus aktiv — kein Netzwerk erforderlich"
         )
@@ -225,6 +466,7 @@ class BayanMainWindow(QMainWindow):
         self.switch_tab(1)
 
     def _on_template_updated(self) -> None:
+        self.store.reload()
         self.view_art.refresh()
         self.view_carousel.load_deck(CarouselFilterRequest())
         self.view_pairs.refresh()

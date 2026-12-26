@@ -4,6 +4,8 @@ __pycache__/
 venv/
 backups/
 app/data/progress.json
+app/data/settings.json
 app/data/custom_templates/
+app/data/tts_cache/
 dist/*.zip
 .DS_Store

@@ -15,7 +15,7 @@ import sys
 def main() -> None:
     parser = argparse.ArgumentParser(description="Bayan (بيان) · Arabisch lernen")
     parser.add_argument("--web", action="store_true", help="Optionalen Web-Server (FastAPI) statt Qt-Desktop starten")
-    parser.add_argument("--lang", choices=["de", "ar"], default="de", help="Startsprache (de oder ar)")
+    parser.add_argument("--lang", choices=["de", "ar"], default=None, help="Startsprache (de oder ar)")
     parser.add_argument("--with-network", action="store_true", help="Optionale Netzwerk-Funktionen im Qt-Desktop aktivieren")
     parser.add_argument("--port", type=int, default=int(os.environ.get("BAYAN_PORT", "8000")), help="Port für --web")
     args = parser.parse_args()
@@ -33,7 +33,10 @@ def main() -> None:
 
     app = QApplication(sys.argv)
     app.setApplicationName("Bayan")
-    window = BayanMainWindow(initial_lang=args.lang, enable_network=args.with_network)
+    window = BayanMainWindow(
+        initial_lang=args.lang,
+        enable_network=(True if args.with_network else None),
+    )
     window.show()
     sys.exit(app.exec())
 

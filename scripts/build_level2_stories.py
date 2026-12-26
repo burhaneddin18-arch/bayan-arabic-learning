@@ -983,7 +983,6 @@ def make_cloze(sentences: list[tuple[str, str, str]], cloze_targets: list[str]) 
                     else:
                         distractors.append("الصَّبَاحُ")
                 options = [target] + distractors[:2]
-                # Deterministic rotation so correct answer isn't always first
                 rot = (s_idx + len(target)) % len(options)
                 options = options[rot:] + options[:rot]
                 exercises.append({
@@ -996,6 +995,284 @@ def make_cloze(sentences: list[tuple[str, str, str]], cloze_targets: list[str]) 
     return exercises
 
 
+THEME_CASTS: dict[str, dict] = {
+    "morning": {
+        "a": {"id": "karim", "ar": "كَرِيم", "de": "Karim", "shirt": "#B45309", "hair": "#292524", "skin": "#F1C7A3", "style": "boy"},
+        "b": {"id": "sara", "ar": "سَارَة", "de": "Sara", "shirt": "#0F766E", "hair": "#44403C", "skin": "#F5D0B0", "style": "girl"},
+    },
+    "home": {
+        "a": {"id": "omar", "ar": "عُمَر", "de": "Omar", "shirt": "#9A3412", "hair": "#1C1917", "skin": "#EBC09B", "style": "boy"},
+        "b": {"id": "layla", "ar": "لَيْلَى", "de": "Layla", "shirt": "#0F766E", "hair": "#3F2E21", "skin": "#F6D4B8", "style": "girl"},
+    },
+    "study": {
+        "a": {"id": "ahmad", "ar": "أَحْمَد", "de": "Ahmad", "shirt": "#1D4ED8", "hair": "#1C1917", "skin": "#F2C9A5", "style": "boy"},
+        "b": {"id": "nur", "ar": "الأُسْتَاذَة نُور", "de": "Lehrerin Nur", "shirt": "#0F766E", "hair": "#292524", "skin": "#F4CEAE", "style": "teacher"},
+    },
+    "food": {
+        "a": {"id": "sami", "ar": "سَامِي", "de": "Sami", "shirt": "#B45309", "hair": "#292524", "skin": "#EBC09B", "style": "boy"},
+        "b": {"id": "yasmin", "ar": "يَاسْمِين", "de": "Yasmin", "shirt": "#BE123C", "hair": "#1C1917", "skin": "#F6D4B8", "style": "girl"},
+    },
+    "nature": {
+        "a": {"id": "tariq", "ar": "طَارِق", "de": "Tariq", "shirt": "#15803D", "hair": "#292524", "skin": "#F1C7A3", "style": "boy"},
+        "b": {"id": "maryam", "ar": "مَرْيَم", "de": "Maryam", "shirt": "#0284C7", "hair": "#3F2E21", "skin": "#F5D0B0", "style": "girl"},
+    },
+    "animals": {
+        "a": {"id": "zaid", "ar": "زَيْد", "de": "Zaid", "shirt": "#B45309", "hair": "#1C1917", "skin": "#EBC09B", "style": "boy"},
+        "b": {"id": "hind", "ar": "هِنْد", "de": "Hind", "shirt": "#7C3AED", "hair": "#292524", "skin": "#F6D4B8", "style": "girl"},
+    },
+    "travel": {
+        "a": {"id": "rami", "ar": "رَامِي", "de": "Rami", "shirt": "#1D4ED8", "hair": "#292524", "skin": "#F1C7A3", "style": "boy"},
+        "b": {"id": "dana", "ar": "دَانَا", "de": "Dana", "shirt": "#0F766E", "hair": "#3F2E21", "skin": "#F6D4B8", "style": "girl"},
+    },
+    "tech": {
+        "a": {"id": "faris", "ar": "فَارِس", "de": "Faris", "shirt": "#2563EB", "hair": "#1C1917", "skin": "#F2C9A5", "style": "boy"},
+        "b": {"id": "lina", "ar": "لِينَا", "de": "Lina", "shirt": "#7C3AED", "hair": "#292524", "skin": "#F5D0B0", "style": "girl"},
+    },
+    "health": {
+        "a": {"id": "nabil", "ar": "نَبِيل", "de": "Nabil", "shirt": "#0F766E", "hair": "#1C1917", "skin": "#EBC09B", "style": "boy"},
+        "b": {"id": "rim", "ar": "رِيم", "de": "Rim", "shirt": "#EA580C", "hair": "#3F2E21", "skin": "#F6D4B8", "style": "girl"},
+    },
+    "culture": {
+        "a": {"id": "salim", "ar": "الجَدُّ سَلِيم", "de": "Opa Salim", "shirt": "#78350F", "hair": "#CBD5E1", "skin": "#EBC09B", "style": "elder"},
+        "b": {"id": "salma", "ar": "سَلْمَى", "de": "Salma", "shirt": "#0F766E", "hair": "#292524", "skin": "#F6D4B8", "style": "girl"},
+    },
+}
+
+# 100 berühmte arabische Sprichwörter & Weisheiten (10 pro Thema, vollständig vokalisiert)
+THEME_PROVERBS: dict[str, list[tuple[str, str, str]]] = {
+    "morning": [
+        ("البَرَكَةُ فِي البُكُورِ.", "al-barakatu fī l-bukūri.", "Morgenstund hat Gold im Mund (Segen liegt im frühen Aufstehen)."),
+        ("الوَقْتُ مِنْ ذَهَبٍ.", "al-waqtu min dhahabin.", "Zeit ist Gold."),
+        ("لَا تُؤَجِّلْ عَمَلَ اليَوْمِ إِلَى الغَدِ.", "lā tuʾaddschil ʿamala l-yaumi ilā l-ghadi.", "Was du heute kannst besorgen, das verschiebe nicht auf morgen."),
+        ("بِدَايَةُ النَّهَارِ تَصْنَعُ جَمَالَ اليَوْمِ.", "bidāyatu n-nahāri taṣnaʿu dschamāla l-yaumi.", "Ein guter Start am Morgen macht den ganzen Tag schön."),
+        ("ابْتَسِمْ تَبْتَسِمْ لَكَ الحَيَاةُ.", "ibtasim tabtasim laka l-ḥayātu.", "Lächle, und das Leben lächelt dir zurück."),
+        ("النَّظَافَةُ مِنَ الإِيمَانِ.", "an-naẓāfatu mina l-īmāni.", "Reinlichkeit und Ordnung gehören zum guten Charakter."),
+        ("مَنْ بَكَّرَ أَدْرَكَ المُنَى.", "man bakkara adraka l-munā.", "Wer früh aufsteht, erreicht seine Ziele."),
+        ("النِّظَامُ نِصْفُ النَّجَاحِ.", "an-niẓāmu niṣfu n-nadschāḥi.", "Ordnung und Planung sind der halbe Erfolg."),
+        ("فِي الحَرَكَةِ بَرَكَةٌ.", "fī l-ḥarakati barakatun.", "In der Bewegung liegt Segen."),
+        ("يَوْمٌ جَدِيدٌ، أَمَلٌ جَدِيدٌ.", "yaumun dschadīdun, amalun dschadīdun.", "Ein neuer Tag bringt neue Hoffnung."),
+    ],
+    "home": [
+        ("البَيْتُ السَّعِيدُ جَنَّةٌ عَلَى الأَرْضِ.", "al-baytu s-saʿīdu dschannatun ʿalā l-arḍi.", "Ein glückliches Zuhause ist ein Paradies auf Erden."),
+        ("الصَّدِيقُ وَقْتَ الضِّيقِ.", "aṣ-ṣadīqu waqta ḍ-ḍīqi.", "Ein wahrer Freund zeigt sich in der Not."),
+        ("الجَنَّةُ تَحْتَ أَقْدَامِ الأُمَّهَاتِ.", "al-dschannatu taḥta aqdāmi l-ummahāti.", "Das Paradies liegt unter den Füßen der Mütter."),
+        ("يَدٌ وَاحِدَةٌ لَا تُصَفِّقُ.", "yadun wāḥidatun lā tuṣaffiqu.", "Eine Hand allein kann nicht klatschen (Gemeinsam sind wir stark)."),
+        ("الكَلِمَةُ الطَّيِّبَةُ جَوَازُ مُرُورٍ إِلَى القُلُوبِ.", "al-kalimatu ṭ-ṭayyibatu dschawāzu murūrin ilā l-qulūbi.", "Ein freundliches Wort öffnet jedes Herz."),
+        ("الأُخُوَّةُ كَنْزٌ لَا يَفْنَى.", "al-ukhuwwatu kanzun lā yafnā.", "Geschwisterliebe ist ein Schatz, der niemals vergeht."),
+        ("الضَّيْفُ بَرَكَةُ البَيْتِ.", "aḍ-ḍayfu barakatu l-bayti.", "Ein Gast bringt Segen ins Haus."),
+        ("تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ.", "tabassumuka fī wadschhi akhīka ṣadaqatun.", "Dein Lächeln für deinen Mitmenschen ist eine gute Tat."),
+        ("الجَارُ قَبْلَ الدَّارِ.", "al-dschāru qabla d-dāri.", "Der gute Nachbar zählt noch vor dem Haus."),
+        ("الصَّدَاقَةُ الحَقِيقِيَّةُ تَدُومُ بِالاحْتِرَامِ.", "aṣ-ṣadāqatu l-ḥaqīqiyyatu tadūmu bi-l-iḥtirāmi.", "Wahre Freundschaft hält durch Respekt."),
+    ],
+    "study": [
+        ("العِلْمُ نُورٌ وَالجَهْلُ ظَلَامٌ.", "al-ʿilmu nūrun wa-l-dschahlu ẓalāmun.", "Wissen ist Licht und Unwissenheit ist Dunkelheit."),
+        ("خَيْرُ جَلِيسٍ فِي الزَّمَانِ كِتَابٌ.", "khayru dschalīsin fī z-zamāni kitābun.", "Der beste Gefährte zu jeder Zeit ist ein Buch (Al-Mutanabbi)."),
+        ("التَّكْرَارُ يُعَلِّمُ الشُّطَّارَ.", "at-takrāru yuʿallimu sch-schuṭṭāra.", "Übung und Wiederholung machen den Meister."),
+        ("مَنْ عَلَّمَنِي حَرْفًا صِرْتُ لَهُ مُمْتَنًّا.", "man ʿallamanī ḥarfan ṣirtu lahu mumtannan.", "Wer mich auch nur einen Buchstaben lehrt, dem bleibe ich dankbar."),
+        ("السُّؤَالُ مِفْتَاحُ العِلْمِ.", "as-suʾālu miftāḥu l-ʿilmi.", "Das Fragen ist der Schlüssel zum Wissen."),
+        ("اطْلُبِ العِلْمَ مِنَ المَهْدِ إِلَى اللَّحْدِ.", "uṭlubi l-ʿilma mina l-mahdi ilā l-laḥdi.", "Strebe nach Wissen von der Wiege bis zur Bahre."),
+        ("حُسْنُ الاسْتِمَاعِ نِصْفُ الفَهْمِ.", "ḥusnu l-istimāʿi niṣfu l-fahmi.", "Gutes Zuhören ist die Hälfte des Verstehens."),
+        ("العِلْمُ صَيْدٌ وَالكِتَابَةُ قَيْدُهُ.", "al-ʿilmu ṣaydun wa-l-kitābatu qayduhu.", "Wissen ist Beute, und das Aufschreiben hält sie fest."),
+        ("مَنْ جَدَّ وَجَدَ، وَمَنْ زَرَعَ حَصَدَ.", "man dschadda wadschada, wa-man zaraʿa ḥaṣada.", "Wer sich anstrengt, findet; und wer sät, erntet."),
+        ("مَنْ تَعَلَّمَ لُغَةَ قَوْمٍ أَمِنَ مَكْرَهُمْ وَفَهِمَهُمْ.", "man taʿallama lughata qaumin fahimahum.", "Wer die Sprache eines Volkes lernt, versteht seine Welt."),
+    ],
+    "food": [
+        ("الكَرَمُ زِينَةُ المَائِدَةِ.", "al-karamu zīnatu l-māʾidati.", "Großzügigkeit ist der schönste Schmuck des Tisches."),
+        ("القَهْوَةُ رَفِيقَةُ الحَدِيثِ الجَمِيلِ.", "al-qahwatu rafīqatu l-ḥadīthi l-dschamīli.", "Kaffee ist der Begleiter guter Gespräche."),
+        ("العَيْنُ تَأْكُلُ قَبْلَ الفَمِ.", "al-ʿaynu taʾkulu qabla l-fami.", "Das Auge isst mit (vor dem Mund)."),
+        ("بَيْنَنَا خُبْزٌ وَمِلْحٌ.", "baynanā khubzun wa-milḥun.", "Uns verbindet Brot und Salz (tiefe Treue & Freundschaft)."),
+        ("المَعِدَةُ بَيْتُ الدَّاءِ وَالحِمْيَةُ رَأْسُ الدَّوَاءِ.", "al-maʿidatu baytu d-dāʾi wa-l-ḥimyatu raʾsu d-dawāʾi.", "Gute Ernährung ist die beste Medizin."),
+        ("كُلُّ فَاكِهَةٍ فِي مَوْسِمِهَا أَطْيَبُ.", "kullu fākihatin fī mausimihā aṭyabu.", "Jede Frucht schmeckt in ihrer Saison am besten."),
+        ("مَنْ صَبَرَ عَلَى البَحْرِ نَالَ لُؤْلُؤَهُ.", "man ṣabara ʿalā l-baḥri nāla luʾluʾahu.", "Wer beim Meer Geduld hat, gewinnt seine Perlen."),
+        ("الضِّيَافَةُ عُنْوَانُ الأَصَالَةِ.", "aḍ-ḍiyāfatu ʿunwānu l-aṣālati.", "Gastfreundschaft ist das Zeichen echter Kultur."),
+        ("الشَّايُ يَجْمَعُ الأَحِبَّةَ.", "asch-schāyu yadschmaʿu l-aḥibbata.", "Tee bringt liebe Menschen zusammen."),
+        ("التَّدْبِيرُ نِصْفُ المَعِيشَةِ.", "at-tadbīru niṣfu l-maʿīschati.", "Kluges Haushalten ist das halbe Leben."),
+    ],
+    "nature": [
+        ("قَطْرَةٌ عَلَى قَطْرَةٍ تَصْنَعُ نَهْرًا.", "qaṭratun ʿalā qaṭratin taṣnaʿu nahran.", "Tropfen auf Tropfen ergibt einen Fluss."),
+        ("بَعْدَ العَاصِفَةِ تَصْفُو السَّمَاءُ.", "baʿda l-ʿāṣifati taṣfū s-samāʾu.", "Nach dem Sturm klärt sich der Himmel auf."),
+        ("لَا يُدْرِكُ القِمَّةَ مَنْ يَخَافُ الصُّعُودَ.", "lā yudriku l-qimmata man yakhāfu ṣ-ṣuʿūda.", "Den Gipfel erreicht nicht, wer den Aufstieg scheut."),
+        ("بَعْدَ كُلِّ شِتَاءٍ رَبِيعٌ جَمِيلٌ.", "baʿda kulli schitāʾin rabīʿun dschamīlun.", "Nach jedem Winter kommt ein schöner Frühling."),
+        ("مَنْ يَزْرَعْ شَجَرَةً يَجِدْ ظِلَّهَا.", "man yazraʿ schadscharatan yadschid ẓillahā.", "Wer einen Baum pflanzt, findet seinen Schatten."),
+        ("أَشَدُّ سَاعَاتِ اللَّيْلِ ظُلْمَةً تَسْبِقُ الفَجْرَ.", "aschaddu sāʿāti l-layli ẓulmatan tasbiqu l-fadschra.", "Die dunkelste Stunde der Nacht liegt kurz vor der Morgendämmerung."),
+        ("المَاءُ سِرُّ الحَيَاةِ.", "al-māʾu sirru l-ḥayāti.", "Wasser ist das Geheimnis des Lebens."),
+        ("مَا أَطْيَبَ شَجَرَةً جُذُورُهَا ثَابِتَةٌ.", "mā aṭyaba schadscharatan dschudhūruhā thābitatun.", "Wie stark ist ein Baum mit festen Wurzeln!"),
+        ("الطَّبِيعَةُ كِتَابٌ مَفْتُوحٌ لِمَنْ يَتَأَمَّلُ.", "aṭ-ṭabīʿatu kitābun maftūḥun li-man yataʾammalu.", "Die Natur ist ein offenes Buch für den, der genau hinschaut."),
+        ("الشَّهْرُ الجَدِيدُ بَابٌ لِخَيْرٍ جَدِيدٍ.", "asch-schahru l-dschadīdu bābun li-khayrin dschadīdin.", "Ein neuer Monat ist ein Tor zu neuem Guten."),
+    ],
+    "animals": [
+        ("القُوَّةُ الحَقِيقِيَّةُ فِي الهُدُوءِ وَالحِكْمَةِ.", "al-quwwatu l-ḥaqīqiyyatu fī l-hudūʾi wa-l-ḥikmati.", "Wahre Stärke liegt in Ruhe und Weisheit."),
+        ("الصَّبْرُ مِفْتَاحُ الفَرَجِ.", "aṣ-ṣabru miftāḥu l-faradschi.", "Geduld ist der Schlüssel zur Erleichterung."),
+        ("فِي التَّأَنِّي السَّلَامَةُ وَفِي العَجَلَةِ النَّدَامَةُ.", "fī t-taʾannī s-salāmatu wa-fī l-ʿadschalati n-nadāmatu.", "In der Ruhe liegt Sicherheit, in der Eile die Reue."),
+        ("العُصْفُورُ فِي اليَدِ خَيْرٌ مِنْ عَشَرَةٍ عَلَى الشَّجَرَةِ.", "al-ʿuṣfūru fī l-yadi khayrun min ʿascharatin ʿalā sch-schadscharati.", "Ein Spatz in der Hand ist besser als zehn auf dem Baum."),
+        ("الوَفَاءُ أَجْمَلُ الصِّفَاتِ.", "al-wafāʾu adschmalu ṣ-ṣifāti.", "Treue ist die schönste Eigenschaft."),
+        ("تَعَلَّمْ مِنَ النَّحْلَةِ العَمَلَ وَالإِتْقَانَ.", "taʿallam mina n-naḥlati l-ʿamala wa-l-itqāna.", "Lerne von der Biene Fleiß und Sorgfalt."),
+        ("الطُّيُورُ عَلَى أَشْكَالِهَا تَقَعُ.", "aṭ-ṭuyūru ʿalā aschkālihā taqaʿu.", "Gleich und Gleich gesellt sich gern."),
+        ("العَقْلُ زِينَةُ الحَيَاةِ.", "al-ʿaqlu zīnatu l-ḥayāti.", "Klugheit ist der schönste Schmuck des Lebens."),
+        ("البَحْرُ الوَاسِعُ يَسَعُ الجَمِيعَ.", "al-baḥru l-wāsiʿu yasaʿu l-dschamīʿa.", "Das weite Meer hat Platz für alle."),
+        ("الأُمُّ مَدْرَسَةُ الحَنَانِ وَالعَطَاءِ.", "al-ummu madrasatu l-ḥanāni wa-l-ʿaṭāʾi.", "Eine Mutter ist eine Schule der Güte und Fürsorge."),
+    ],
+    "travel": [
+        ("الرَّفِيقُ قَبْلَ الطَّرِيقِ.", "ar-rafīqu qabla ṭ-ṭarīqi.", "Erst der gute Reisegefährte, dann der Weg."),
+        ("فِي السَّفَرِ سَبْعُ فَوَائِدَ.", "fī s-safari sabʿu fawāʾida.", "Reisen bringt siebenfache Weisheit und Erfahrung."),
+        ("مَنْ سَارَ عَلَى الدَّرْبِ وَصَلَ.", "man sāra ʿalā d-darbi waṣala.", "Wer auf dem Weg bleibt, kommt ans Ziel."),
+        ("الابْتِسَامَةُ لُغَةٌ يَفْهَمُهَا كُلُّ العَالَمِ.", "al-ibtisāmatu lughatun yafhamuhā kullu l-ʿālami.", "Ein Lächeln ist eine Sprache, die die ganze Welt versteht."),
+        ("سَافِرْ تَجِدْ عِوَضًا عَمَّنْ تُفَارِقُهُ.", "sāfir tadschid ʿiwaḍan ʿamman tufāriquhu.", "Reise hinaus, und du entdeckst neue Freunde und Horizonte."),
+        ("كُلُّ مَدِينَةٍ تَحْكِي تَارِيخَهَا.", "kullu madīnatin taḥkī tārīkhahā.", "Jede Stadt erzählt ihre eigene Geschichte."),
+        ("الاسْتِعْدَادُ الجَيِّدُ يَجْعَلُ الرِّحْلَةَ سَهْلَةً.", "al-istiʿdādu l-dschayyidu yadschʿalu r-riḥlata sahlatan.", "Gute Vorbereitung macht jede Reise leicht."),
+        ("خَيْرُ الزَّادِ صُحْبَةٌ صَالِحَةٌ.", "khayru z-zādi ṣuḥbatun ṣāliḥatun.", "Der beste Reiseproviant ist gute Gesellschaft."),
+        ("مَنْ يَسْأَلْ لَا يَضِعْ فِي الطَّرِيقِ.", "man yasʾal lā yaḍiʿ fī ṭ-ṭarīqi.", "Wer fragt, verirrt sich nicht auf dem Weg."),
+        ("العَوْدَةُ إِلَى البَيْتِ أَجْمَلُ نِهَايَةٍ لِكُلِّ سَفَرٍ.", "al-ʿaudatu ilā l-bayti adschmalu nihāyatin li-kulli safarin.", "Heimzukehren ist das schönste Ende jeder Reise."),
+    ],
+    "tech": [
+        ("الحَاجَةُ أُمُّ الاخْتِرَاعِ.", "al-ḥādschatu ummu l-ikhtirāʿi.", "Not macht erfinderisch."),
+        ("الوَقْتُ كَالسَّيْفِ إِنْ لَمْ تَقْطَعْهُ قَطَعَكَ.", "al-waqtu ka-s-sayfi in lam taqṭaʿhu qaṭaʿaka.", "Die Zeit ist wie ein Schwert – nutzt du sie nicht, eilt sie dir davon."),
+        ("خَيْرُ الكَلَامِ مَا قَلَّ وَدَلَّ.", "khayru l-kalāmi mā qalla wa-dalla.", "Die beste Rede ist kurz und klar auf den Punkt."),
+        ("الإِتْقَانُ سِرُّ كُلِّ عَمَلٍ نَاجِحٍ.", "al-itqānu sirru kulli ʿamalin nādschiḥin.", "Sorgfalt ist das Geheimnis jeder erfolgreichen Arbeit."),
+        ("الأَمَانُ قَبْلَ السُّرْعَةِ.", "al-amānu qabla s-surʿati.", "Sicherheit geht vor Schnelligkeit."),
+        ("فِي الاتِّحَادِ قُوَّةٌ.", "fī l-ittiḥādi quwwatun.", "In der Einigkeit liegt Kraft."),
+        ("البَسَاطَةُ عُنْوَانُ الجَمَالِ.", "al-basāṭatu ʿunwānu l-dschamāli.", "Einfachheit ist der Schlüssel zur Schönheit."),
+        ("العَمَلُ الجَمَاعِيُّ يُصْنَعُ بِهِ المُسْتَحِيلُ.", "al-ʿamalu l-dschamāʿiyyu yuṣnaʿu bihi l-mustaḥīlu.", "Im Team wird das Unmögliche möglich."),
+        ("التَّعَلُّمُ مَدَى الحَيَاةِ يَصْنَعُ المُسْتَقْبَلَ.", "at-taʿallumu madā l-ḥayāti yaṣnaʿu l-mustaqbala.", "Lebenslanges Lernen gestaltet die Zukunft."),
+        ("التِّقْنِيَّةُ خَادِمَةٌ جَيِّدَةٌ إِذَا أَحْسَنَّا اسْتِخْدَامَهَا.", "at-tiqniyyatu khādimatun dschayyidatun idhā aḥsannā stikhdāmahā.", "Technik ist ein guter Helfer, wenn man sie klug nutzt."),
+    ],
+    "health": [
+        ("العَقْلُ السَّلِيمُ فِي الجِسْمِ السَّلِيمِ.", "al-ʿaqlu s-salīmu fī l-dschismi s-salīmi.", "Ein gesunder Geist wohnt in einem gesunden Körper."),
+        ("دِرْهَمُ وِقَايَةٍ خَيْرٌ مِنْ قِنْطَارِ عِلَاجٍ.", "dirhamu wiqāyatin khayrun min qinṭāri ʿilādschin.", "Ein Gramm Vorbeugung ist besser als ein Zentner Heilung."),
+        ("الصِّحَّةُ تَاجٌ عَلَى رُؤُوسِ الأَصِحَّاءِ.", "aṣ-ṣiḥḥatu tādschun ʿalā ruʾūsi l-aṣiḥḥāʾi.", "Gesundheit ist eine Krone auf den Häuptern der Gesunden."),
+        ("النَّوْمُ المُبَكِّرُ يُجَدِّدُ العَافِيَةَ.", "an-naumu l-mubakkiru yudschaddidu l-ʿāfiyata.", "Früher Schlaf erneuert Kraft und Wohlbefinden."),
+        ("الرُّوحُ الرِّيَاضِيَّةُ أَجْمَلُ مِنَ الفَوْزِ.", "ar-rūḥu r-riyāḍiyyatu adschmalu mina l-fauzi.", "Fairplay und Teamgeist sind schöner als der Sieg."),
+        ("اسْأَلِ الطَّبِيبَ وَلَا تَتَرَدَّدْ.", "isʾali ṭ-ṭabība wa-lā tataraddad.", "Frag den Fachmann, wenn es um die Gesundheit geht."),
+        ("الهِوَايَةُ تُرِيحُ النَّفْسَ وَتُسْعِدُ القَلْبَ.", "al-hiwāyatu turīḥu n-nafsa wa-tusʿidu l-qalba.", "Ein gutes Hobby beruhigt die Seele und erfreut das Herz."),
+        ("خُطْوَةٌ صَغِيرَةٌ كُلَّ يَوْمٍ تَصْنَعُ فَرْقًا كَبِيرًا.", "khuṭwatun ṣaghīratun kulla yaumin taṣnaʿu farqan kabīran.", "Ein kleiner Schritt jeden Tag macht einen großen Unterschied."),
+        ("الفَنُّ غِذَاءٌ لِلرُّوحِ.", "al-fannu ghidhāʾun li-r-rūḥi.", "Kunst ist Nahrung für die Seele."),
+        ("قَلِيلٌ دَائِمٌ خَيْرٌ مِنْ كَثِيرٍ مُنْقَطِعٍ.", "qalīlun dāʾimun khayrun min kathīrin munqaṭiʿin.", "Wenig, aber regelmäßig, ist besser als viel auf einmal."),
+    ],
+    "culture": [
+        ("مِشْوَارُ الأَلْفِ مِيلٍ يَبْدَأُ بِخُطْوَةٍ.", "mischwāru l-alfi mīlin yabdaʾu bi-khuṭwatin.", "Eine Reise von tausend Meilen beginnt mit einem einzigen Schritt."),
+        ("نُورُ القَلْبِ أَجْمَلُ مِنْ نُورِ الفَانُوسِ.", "nūru l-qalbi adschmalu min nūri l-fānūsi.", "Das Licht des Herzens leuchtet heller als jede Laterne."),
+        ("اللِّسَانُ العَذْبُ يَجْلِبُ المَحَبَّةَ.", "al-lisānu l-ʿadhbu yadschlibu l-maḥabbata.", "Eine freundliche Sprache bringt Sympathie und Liebe."),
+        ("الكِتَابُ جِسْرٌ بَيْنَ العُقُولِ وَالثَّقَافَاتِ.", "al-kitābu dschisrun bayna l-ʿuqūli wa-th-thaqāfāti.", "Ein Buch ist eine Brücke zwischen Köpfen und Kulturen."),
+        ("المُوسِيقَى لُغَةُ القُلُوبِ.", "al-mūsīqā lughatu l-qulūbi.", "Musik ist die Sprache der Herzen."),
+        ("العِيدُ فَرْحَةُ اللِّقَاءِ وَالمَحَبَّةِ.", "al-ʿīdu farḥatu l-liqāʾi wa-l-maḥabbati.", "Das schönste am Fest sind Begegnung und Herzlichkeit."),
+        ("التَّارِيخُ مُعَلِّمُ الأَجْيَالِ.", "at-tārīkhu muʿallimu l-adschyāli.", "Geschichte ist die Lehrerin der Generationen."),
+        ("العَرَبِيَّةُ بَحْرٌ وَاسِعٌ مِنَ الجَمَالِ.", "al-ʿarabiyyatu baḥrun wāsiʿun mina l-dschamāli.", "Die arabische Sprache ist ein weites Meer voller Schönheit."),
+        ("بِالأَمَلِ وَالعَمَلِ نَبْنِي غَدًا أَجْمَلَ.", "bi-l-amali wa-l-ʿamali nabnī ghadan adschmala.", "Mit Hoffnung und Tatkraft bauen wir ein schöneres Morgen."),
+        ("مِنَ الصَّبْرِ وَالإِصْرَارِ يُولَدُ النَّجَاحُ.", "mina ṣ-ṣabri wa-l-iṣrāri yūladu n-nadschāḥu.", "Aus Geduld und Ausdauer wird wahrer Erfolg geboren."),
+    ],
+}
+
+OPENINGS = [
+    ("السَّلَامُ عَلَيْكُمْ يَا {b_ar}! كَيْفَ حَالُكَ اليَوْمَ؟", "as-salāmu ʿalaykum yā {b_lat}! kayfa ḥāluka l-yauma?", "Hallo {b_de}! Wie geht es dir heute?"),
+    ("أَهْلًا يَا {b_ar}! مَا أَخْبَارُكَ؟ حَدِّثْنِي عَنْ «{title_ar}»!", "ahlan yā {b_lat}! mā akhbāruka? ḥaddithnī ʿan «{title_ar}»!", "Hey {b_de}! Was gibt's Neues? Erzähl mir von „{title_de}“!"),
+    ("مَرْحَبًا يَا {b_ar}! أَرَاكَ سَعِيدًا اليَوْمَ، مَا القِصَّةُ؟", "marḥaban yā {b_lat}! arāka saʿīdan al-yauma, mā l-qiṣṣatu?", "Hallo {b_de}! Du siehst heute fröhlich aus – was ist los?"),
+    ("صَبَاحُ الخَيْرِ يَا {b_ar}! هَلْ نَتَحَدَّثُ قَلِيلًا عَنْ «{title_ar}»؟", "ṣabāḥu l-khairi yā {b_lat}! hal nataḥaddathu qalīlan ʿan «{title_ar}»?", "Guten Tag {b_de}! Wollen wir kurz über „{title_de}“ sprechen?"),
+    ("يَا هَلَا يَا {b_ar}! كُنْتُ أُفَكِّرُ اليَوْمَ فِي «{title_ar}».", "yā halā yā {b_lat}! kuntu ufakkiru l-yauma fī «{title_ar}».", "Hi {b_de}! Ich habe heute an „{title_de}“ gedacht."),
+]
+
+MID_REACTIONS = [
+    ("حَقًّا؟ هَذَا جَمِيلٌ جِدًّا! وَمَاذَا حَدَثَ بَعْدَ ذَلِكَ؟", "ḥaqqan? hādhā dschamīlun dschiddan! wa-mādhā ḥadatha baʿda dhālika?", "Wirklich? Das ist sehr schön! Und was passierte danach?"),
+    ("مُمْتَازٌ! وَأَيْضًا أُحِبُّ أَنْ أُضِيفَ لَكَ هَذَا:", "mumtāzun! wa-ayḍan uḥibbu an uḍīfa laka hādhā:", "Ausgezeichnet! Dazu möchte ich noch etwas sagen:"),
+    ("أَعْجَبَنِي كَلَامُكَ كَثِيرًا! اسْمَعْ هَذِهِ التَّفَاصِيلَ أَيْضًا:", "aʿdschabanī kalāmuka kathīran! ismaʿ hādhihi t-tafāṣīla ayḍan:", "Mir gefällt, was du sagst! Hör dir auch das noch an:"),
+    ("رَائِعٌ يَا صَدِيقِي! وَتَعْرِفُ مَاذَا أَيْضًا؟", "rāʾiʿun yā ṣadīqī! wa-taʿrifu mādhā ayḍan?", "Wunderbar, mein Freund! Und weißt du was noch?"),
+    ("بِالطَّبْعِ! وَإِلَيْكَ تَكْمِلَةَ القِصَّةِ:", "bi-ṭ-ṭabʿi! wa-ilayka takmilata l-qiṣṣati:", "Natürlich! Und hier kommt die Fortsetzung:"),
+]
+
+PROVERB_INTROS = [
+    ("فِعْلًا! كَمَا يَقُولُ المَثَلُ العَرَبِيُّ المَشْهُورُ: «{prov_ar}»", "fiʿlan! kamā yaqūlu l-mathalu l-ʿarabiyyu l-maschhūru: «{prov_lat}»", "Genau! Wie das berühmte arabische Sprichwort sagt: „{prov_de}“"),
+    ("صَحِيحٌ مِائَةً فِي المِائَةِ! لِذَلِكَ نَقُولُ دَائِمًا: «{prov_ar}»", "ṣaḥīḥun miʾatan fī l-miʾati! li-dhālika naqūlu dāʾiman: «{prov_lat}»", "Hundertprozentig richtig! Darum sagt man immer: „{prov_de}“"),
+    ("يَا سَلَام! هَذَا يُذَكِّرُنِي بِالحِكْمَةِ المَشْهُورَةِ: «{prov_ar}»", "yā salām! hādhā yudhakkirunī bi-l-ḥikmati l-maschhūrati: «{prov_lat}»", "Wie schön! Das erinnert mich an den berühmten Spruch: „{prov_de}“"),
+    ("أَحْسَنْتَ! هُنَا تَنْطَبِقُ المَقُولَةُ العَرَبِيَّةُ: «{prov_ar}»", "aḥsanta! hunā tanṭabiqu l-maqūlatu l-ʿarabiyyatu: «{prov_lat}»", "Super! Hier passt das arabische Sprichwort perfekt: „{prov_de}“"),
+]
+
+CLOSINGS = [
+    ("مَا أَجْمَلَ هَذَا المَثَلَ! شُكْرًا لَكَ عَلَى هَذَا الحِوَارِ المُمْتِعِ، إِلَى اللِّقَاءِ!", "mā adschmala hādhā l-mathala! schukran laka ʿalā hādhā l-ḥiwāri l-mumtiʿi, ilā l-liqāʾi!", "Was für ein schönes Sprichwort! Danke für das tolle Gespräch, bis bald!"),
+    ("كَلَامٌ حَكِيمٌ فِعْلًا! تَعَلَّمْتُ اليَوْمَ كَلِمَاتٍ جَدِيدَةً، مَعَ السَّلَامَةِ!", "kalāmun ḥakīmun fiʿlan! taʿallamtu l-yauma kalimātin dschadīdatan, maʿa s-salāmati!", "Wirklich weise Worte! Ich habe heute neue Wörter gelernt, auf Wiedersehen!"),
+    ("أُوَافِقُكَ تَمَامًا! أَتَمَنَّى لَكَ يَوْمًا سَعِيدًا يَا {a_ar}!", "uwāfiquka tamāman! atamannā laka yauman saʿīdan yā {a_lat}!", "Da stimme ich dir voll zu! Ich wünsche dir einen schönen Tag, {a_de}!"),
+    ("حِوَارٌ رَائِعٌ وَبَسِيطٌ! نَلْتَقِي قَرِيبًا فِي قِصَّةٍ جَدِيدَةٍ!", "ḥiwārun rāʾiʿun wa-basīṭun! naltaqī qarīban fī qiṣṣatin dschadīdatin!", "Ein tolles, einfaches Gespräch! Wir sehen uns bald in einer neuen Geschichte!"),
+]
+
+
+def build_comic_dialogue(
+    cast: dict,
+    title_ar: str,
+    title_de: str,
+    sents: list[tuple[str, str, str]],
+    proverb: tuple[str, str, str],
+    idx: int,
+) -> list[dict]:
+    """Turn the story's core vocalized sentences + famous proverb into a lively 6-turn comic conversation."""
+    a, b = cast["a"], cast["b"]
+    op_ar, op_lat, op_de = OPENINGS[idx % len(OPENINGS)]
+    mid_ar, mid_lat, mid_de = MID_REACTIONS[idx % len(MID_REACTIONS)]
+    pi_ar, pi_lat, pi_de = PROVERB_INTROS[idx % len(PROVERB_INTROS)]
+    cl_ar, cl_lat, cl_de = CLOSINGS[idx % len(CLOSINGS)]
+    prov_ar, prov_lat, prov_de = proverb
+
+    s0_ar, s0_lat, s0_de = sents[0]
+    s1_ar, s1_lat, s1_de = sents[1]
+    s2_ar, s2_lat, s2_de = sents[2]
+
+    turns = [
+        {
+            "side": "left",
+            "speaker_ar": a["ar"],
+            "speaker_de": a["de"],
+            "emotion": "wave",
+            "ar": op_ar.format(b_ar=b["ar"], title_ar=title_ar),
+            "latin": op_lat.format(b_lat=b["de"], title_ar=title_de),
+            "de": op_de.format(b_de=b["de"], title_de=title_de),
+        },
+        {
+            "side": "right",
+            "speaker_ar": b["ar"],
+            "speaker_de": b["de"],
+            "emotion": "smile",
+            "ar": f"أَهْلًا يَا {a['ar']}! {s0_ar}",
+            "latin": f"ahlan yā {a['de']}! {s0_lat}",
+            "de": f"Hallo {a['de']}! {s0_de}",
+        },
+        {
+            "side": "left",
+            "speaker_ar": a["ar"],
+            "speaker_de": a["de"],
+            "emotion": "curious",
+            "ar": f"{mid_ar} {s1_ar}",
+            "latin": f"{mid_lat} {s1_lat}",
+            "de": f"{mid_de} {s1_de}",
+        },
+        {
+            "side": "right",
+            "speaker_ar": b["ar"],
+            "speaker_de": b["de"],
+            "emotion": "happy",
+            "ar": f"نَعَمْ! {s2_ar}",
+            "latin": f"naʿam! {s2_lat}",
+            "de": f"Ja! {s2_de}",
+        },
+        {
+            "side": "left",
+            "speaker_ar": a["ar"],
+            "speaker_de": a["de"],
+            "emotion": "wise",
+            "is_proverb": True,
+            "ar": pi_ar.format(prov_ar=prov_ar),
+            "latin": pi_lat.format(prov_lat=prov_lat),
+            "de": pi_de.format(prov_de=prov_de),
+        },
+        {
+            "side": "right",
+            "speaker_ar": b["ar"],
+            "speaker_de": b["de"],
+            "emotion": "cheer",
+            "ar": cl_ar.format(a_ar=a["ar"]),
+            "latin": cl_lat.format(a_lat=a["de"]),
+            "de": cl_de.format(a_de=a["de"]),
+        },
+    ]
+    return turns
+
+
 def main() -> None:
     stories_out = []
     story_num = 1
@@ -1003,10 +1280,16 @@ def main() -> None:
     for theme in THEMES:
         tid = theme["id"]
         entries = RAW_STORIES[tid]
+        proverbs = THEME_PROVERBS[tid]
+        cast = THEME_CASTS[tid]
         assert len(entries) == 10, f"Theme {tid} has {len(entries)} stories, expected 10"
-        for item in entries:
+        assert len(proverbs) == 10, f"Theme {tid} has {len(proverbs)} proverbs, expected 10"
+
+        for idx, item in enumerate(entries):
             title_ar, title_de, diff, l1_w, mod_w, sents, cloze_targets, q1, q2 = item
             cloze_list = make_cloze(sents, cloze_targets)
+            prov = proverbs[idx]
+            dialogue = build_comic_dialogue(cast, title_ar, title_de, sents, prov, story_num - 1)
 
             comp_list = []
             for q_de, q_ar, opts_de, opts_ar, c_idx in (q1, q2):
@@ -1025,12 +1308,19 @@ def main() -> None:
                 "theme_de": theme["name_de"],
                 "theme_ar": theme["name_ar"],
                 "animation_scene": theme["scene"],
+                "cast": cast,
                 "difficulty": diff,
                 "title_ar": title_ar,
                 "title_de": title_de,
+                "proverb": {
+                    "ar": prov[0],
+                    "latin": prov[1],
+                    "de": prov[2],
+                },
                 "level1_words": [{"ar": a, "latin": l, "de": d} for a, l, d in l1_w],
                 "modern_words": [{"ar": a, "latin": l, "de": d} for a, l, d in mod_w],
-                "sentences": [{"ar": a, "latin": l, "de": d} for a, l, d in sents],
+                "sentences": dialogue,
+                "core_sentences": [{"ar": a, "latin": l, "de": d} for a, l, d in sents],
                 "cloze_exercises": cloze_list,
                 "comprehension": comp_list,
             })
@@ -1038,10 +1328,10 @@ def main() -> None:
 
     assert len(stories_out) == 100, f"Expected 100 stories, got {len(stories_out)}"
     payload = {
-        "id": "arabic-level-2-stories-100",
-        "title_de": "Bayan · Stufe 2 — 100 Geschichten, Animationen & Textübungen",
-        "title_ar": "بَيَان · المُسْتَوَى الثَّانِي — ١٠٠ قِصَّةٍ وَتَمْرِينٍ نَصِّيٍّ",
-        "version": "4.0.0",
+        "id": "arabic-level-2-comics-100",
+        "title_de": "Bayan · Stufe 2 — 100 Comic-Dialoge, berühmte Sprüche & Lückentexte",
+        "title_ar": "بَيَان · المُسْتَوَى الثَّانِي — ١٠٠ حِوَارٍ كُومِيكٍ وَمَثَلٍ مَشْهُورٍ",
+        "version": "5.0.0",
         "stories_count": len(stories_out),
         "themes": THEMES,
         "stories": stories_out,
@@ -1049,8 +1339,9 @@ def main() -> None:
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Generated {OUT_PATH} with {len(stories_out)} unique vocalized stories across {len(THEMES)} themes!")
+    print(f"Generated {OUT_PATH} with {len(stories_out)} comic conversations (6 turns each) + 100 famous proverbs!")
 
 
 if __name__ == "__main__":
     main()
+

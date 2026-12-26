@@ -2,6 +2,11 @@
 PySide6>=6.6.0
 pydantic>=2.8.0
 
+# Optional für lokale Hugging-Face-Stimme (facebook/mms-tts-ara, danach 100 % offline):
+# Hinweis: Die Hugging Face Inference API funktioniert auch OHNE diese Pakete (nutzt Python urllib)!
+# transformers>=4.40.0
+# torch>=2.1.0
+
 # Optional für Web-Server / Netzwerk-Modus (nur bei Bedarf):
 # fastapi>=0.115.0
 # uvicorn>=0.30.0

@@ -160,31 +160,6 @@ class Level2View(QWidget):
         sb_lay.addLayout(status_row)
 
         self.list_stories = QListWidget()
-        self.list_stories.setStyleSheet(
-            """
-            QListWidget {
-                background-color: #FAF6EE;
-                border: 1px solid #E5DDD0;
-                border-radius: 12px;
-                padding: 4px;
-                outline: none;
-            }
-            QListWidget::item {
-                padding: 7px 8px;
-                border-radius: 8px;
-                margin: 2px 0px;
-                color: #1C1917;
-            }
-            QListWidget::item:hover {
-                background-color: #F0E9DC;
-            }
-            QListWidget::item:selected {
-                background-color: #B45309;
-                color: #FFFFFF;
-                font-weight: 700;
-            }
-            """
-        )
         self.list_stories.currentRowChanged.connect(self._on_list_row_changed)
         sb_lay.addWidget(self.list_stories, 1)
 
@@ -224,8 +199,9 @@ class Level2View(QWidget):
         top_strip.addWidget(self.btn_next_story)
         st_lay.addLayout(top_strip)
 
-        # Live Animation Banner
+        # Live Comic Animation Stage
         self.anim_widget = StoryAnimationWidget()
+        self.anim_widget.clicked.connect(self._play_full_story)
         st_lay.addWidget(self.anim_widget)
 
         # 4 Sub-Tab Pills (A: Wörter, B: Hören & Lesen, C: Schreiben, D: Lückentext & 100%-Check)
@@ -309,6 +285,33 @@ class Level2View(QWidget):
         cols.addWidget(card_mod, 1)
         lay.addLayout(cols)
 
+        # Famous Arabic Proverb Spotlight Card
+        prov_card = QFrame()
+        prov_card.setProperty("class", "proverbBox")
+        pv_lay = QHBoxLayout(prov_card)
+        pv_lay.setContentsMargins(14, 10, 14, 10)
+        pv_lay.setSpacing(12)
+        pv_txt = QVBoxLayout()
+        pv_txt.setSpacing(3)
+        self.lbl_prov_badge = QLabel()
+        self.lbl_prov_badge.setProperty("class", "badgeCedar")
+        self.lbl_prov_ar = QLabel()
+        self.lbl_prov_ar.setProperty("class", "arabicSentence")
+        self.lbl_prov_ar.setWordWrap(True)
+        self.lbl_prov_ar.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        self.lbl_prov_de = QLabel()
+        self.lbl_prov_de.setProperty("class", "muted")
+        self.lbl_prov_de.setWordWrap(True)
+        pv_txt.addWidget(self.lbl_prov_badge, 0, Qt.AlignmentFlag.AlignLeft)
+        pv_txt.addWidget(self.lbl_prov_ar)
+        pv_txt.addWidget(self.lbl_prov_de)
+        self.btn_play_proverb = QPushButton()
+        self.btn_play_proverb.setProperty("class", "primaryBtn")
+        self.btn_play_proverb.clicked.connect(self._play_proverb)
+        pv_lay.addLayout(pv_txt, 1)
+        pv_lay.addWidget(self.btn_play_proverb, 0, Qt.AlignmentFlag.AlignVCenter)
+        lay.addWidget(prov_card)
+
         foot = QHBoxLayout()
         foot.addStretch(1)
         self.btn_go_read = QPushButton()
@@ -326,6 +329,7 @@ class Level2View(QWidget):
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         body = QWidget()
+        self._read_body = body
         lay = QVBoxLayout(body)
         lay.setContentsMargins(2, 4, 6, 8)
         lay.setSpacing(10)
@@ -372,7 +376,7 @@ class Level2View(QWidget):
         lay.addWidget(ctrl)
 
         self.sentences_container = QVBoxLayout()
-        self.sentences_container.setSpacing(8)
+        self.sentences_container.setSpacing(10)
         lay.addLayout(self.sentences_container)
 
         foot = QHBoxLayout()
@@ -606,7 +610,10 @@ class Level2View(QWidget):
         self.btn_play_all_words.setText(tr(lang, "l2PlayAllWords"))
         self.lbl_l1_head.setText(tr(lang, "l2FromLevel1"))
         self.lbl_mod_head.setText(tr(lang, "l2ModernWords"))
+        self.lbl_prov_badge.setText(tr(lang, "l2ProverbBadge"))
+        self.btn_play_proverb.setText(tr(lang, "l2PlayProverb"))
         self.btn_go_read.setText(tr(lang, "l2GoRead"))
+        self.anim_widget.set_language(lang)
 
         self.btn_play_story.setText(tr(lang, "l2PlayStory"))
         self.btn_stop_story.setText(tr(lang, "l2Stop"))
@@ -782,20 +789,58 @@ class Level2View(QWidget):
         self.lbl_story_status.style().polish(self.lbl_story_status)
 
         subtitle = theme_label if self.lang == "ar" else s["title_de"]
+        self.anim_widget.set_cast(s.get("cast"))
         self.anim_widget.set_scene(
             s["animation_scene"],
             s["title_ar"],
             subtitle,
             f"#{s['number']:02d} · {s['difficulty']}",
         )
+        # Show first dialogue turn in the comic speech bubble right away so the comic feels alive!
+        sents = s.get("sentences", [])
+        if sents:
+            t0 = sents[0]
+            self.anim_widget.set_comic_turn(
+                side=t0.get("side", "left"),
+                speaker_ar=t0.get("speaker_ar", ""),
+                speaker_de=t0.get("speaker_de", ""),
+                text_ar=t0["ar"],
+                text_de=t0.get("de", ""),
+                emotion=t0.get("emotion", "wave"),
+                is_proverb=bool(t0.get("is_proverb", False)),
+                speaking_ticks=0,
+            )
+
+        prov = s.get("proverb") or {}
+        self.lbl_prov_ar.setText(prov.get("ar", ""))
+        self.lbl_prov_de.setText(
+            prov.get("latin", "") if self.lang == "ar" else f"{prov.get('de', '')}  ·  ({prov.get('latin', '')})"
+        )
 
         self._rebuild_words_ui()
         self._rebuild_sentences_ui()
         self._rebuild_write_ui()
-        if not preserve_checks:
-            self._rebuild_cloze_and_comp_ui()
-        else:
-            self._rebuild_cloze_and_comp_ui()
+        self._rebuild_cloze_and_comp_ui()
+
+    def _play_proverb(self) -> None:
+        s = self._current_story
+        if not s:
+            return
+        prov = s.get("proverb") or {}
+        if not prov.get("ar"):
+            return
+        cast_a = (s.get("cast") or {}).get("a") or {"ar": "الحَكِيم", "de": "Weisheit"}
+        self.anim_widget.set_comic_turn(
+            side="left",
+            speaker_ar=cast_a.get("ar", ""),
+            speaker_de=cast_a.get("de", ""),
+            text_ar=prov["ar"],
+            text_de=prov.get("de", ""),
+            emotion="wise",
+            is_proverb=True,
+            speaking_ticks=120,
+        )
+        self.audio.play_arabic(prov["ar"])
 
     def _clear_layout(self, layout) -> None:
         while layout.count():
@@ -844,12 +889,12 @@ class Level2View(QWidget):
         self._stop_sequence()
         words = s.get("level1_words", []) + s.get("modern_words", [])
         self._play_queue = [(w["ar"], -1) for w in words]
-        self._seq_timer.setInterval(1750)
+        self._seq_timer.setInterval(1900)
         self._play_next_in_queue()
         if self._play_queue:
             self._seq_timer.start()
 
-    # ---------- Read & Listen Tab ----------
+    # ---------- Read & Listen Tab (6-Turn Comic Dialogue) ----------
     def _rebuild_sentences_ui(self) -> None:
         s = self._current_story
         if not s:
@@ -859,21 +904,42 @@ class Level2View(QWidget):
         show_de = self.chk_show_de.isChecked()
 
         for idx, sent in enumerate(s.get("sentences", [])):
-            card = QFrame()
             is_active = idx == self._active_sentence_idx
-            card.setProperty("class", "hintBox" if is_active else "card")
+            is_prov = bool(sent.get("is_proverb", False))
+            side = sent.get("side", "left")
+
+            card = QFrame()
+            card.setProperty(
+                "class",
+                "hintBox" if is_active else ("proverbBox" if is_prov else "card"),
+            )
+            min_h = 84 + (20 if show_latin else 0) + (24 if (show_de and self.lang != "ar") else 0)
+            card.setMinimumHeight(min_h)
+            card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
             c_lay = QHBoxLayout(card)
-            c_lay.setContentsMargins(14, 10, 14, 10)
+            left_pad = 36 if side == "right" else 14
+            right_pad = 36 if side == "left" else 14
+            c_lay.setContentsMargins(left_pad, 10, right_pad, 10)
             c_lay.setSpacing(12)
 
             btn_listen = QPushButton(f"🔊 {idx + 1}")
-            btn_listen.setProperty("class", "primaryBtn" if is_active else "secondaryBtn")
+            btn_listen.setProperty("class", "primaryBtn" if (is_active or is_prov) else "secondaryBtn")
             btn_listen.setFixedWidth(68)
             btn_listen.clicked.connect(lambda _=False, ar=sent["ar"], i=idx: self._play_single_sentence(ar, i))
             c_lay.addWidget(btn_listen, 0, Qt.AlignmentFlag.AlignVCenter)
 
             txt_col = QVBoxLayout()
             txt_col.setSpacing(3)
+
+            sp_ar = sent.get("speaker_ar", "")
+            sp_de = sent.get("speaker_de", "")
+            if sp_ar or sp_de:
+                sp_label = sp_ar if self.lang == "ar" else f"{sp_de} ({sp_ar})"
+                if is_prov:
+                    sp_label += "  ·  ★ المَثَلُ المَشْهُور" if self.lang == "ar" else "  ·  ★ Berühmter Spruch"
+                lbl_sp = QLabel(sp_label)
+                lbl_sp.setProperty("class", "badgeCedar" if (side == "left" or is_prov) else "badgeTeal")
+                txt_col.addWidget(lbl_sp, 0, Qt.AlignmentFlag.AlignLeft)
 
             lbl_ar = QLabel(sent["ar"])
             lbl_ar.setProperty("class", "arabicSentence")
@@ -896,11 +962,35 @@ class Level2View(QWidget):
             c_lay.addLayout(txt_col, 1)
             self.sentences_container.addWidget(card)
 
+        n_cards = len(s.get("sentences", []))
+        card_h = 104 + (20 if show_latin else 0) + (24 if (show_de and self.lang != "ar") else 0)
+        self._read_body.setMinimumHeight(130 + n_cards * (card_h + 12))
+        self._read_body.updateGeometry()
+
+    def _activate_comic_turn_on_stage(self, idx: int) -> None:
+        s = self._current_story
+        if not s:
+            return
+        sents = s.get("sentences", [])
+        if 0 <= idx < len(sents):
+            turn = sents[idx]
+            self.anim_widget.set_comic_turn(
+                side=turn.get("side", "left"),
+                speaker_ar=turn.get("speaker_ar", ""),
+                speaker_de=turn.get("speaker_de", ""),
+                text_ar=turn["ar"],
+                text_de=turn.get("de", ""),
+                emotion=turn.get("emotion", "smile"),
+                is_proverb=bool(turn.get("is_proverb", False)),
+                speaking_ticks=125,
+            )
+
     def _play_single_sentence(self, text_ar: str, idx: int) -> None:
         self._stop_sequence()
         self._active_sentence_idx = idx
         self._rebuild_sentences_ui()
-        self._speak_and_pulse(text_ar)
+        self._activate_comic_turn_on_stage(idx)
+        self.audio.play_arabic(text_ar)
 
     def _play_full_story(self) -> None:
         s = self._current_story
@@ -908,7 +998,7 @@ class Level2View(QWidget):
             return
         self._stop_sequence()
         self._play_queue = [(sent["ar"], i) for i, sent in enumerate(s.get("sentences", []))]
-        self._seq_timer.setInterval(3300 if not self.audio.slow_mode else 4600)
+        self._seq_timer.setInterval(4400 if not self.audio.slow_mode else 5800)
         self._play_next_in_queue()
         if self._play_queue:
             self._seq_timer.start()
@@ -921,7 +1011,10 @@ class Level2View(QWidget):
         self._active_sentence_idx = sent_idx
         if sent_idx >= 0:
             self._rebuild_sentences_ui()
-        self._speak_and_pulse(text_ar)
+            self._activate_comic_turn_on_stage(sent_idx)
+            self.audio.play_arabic(text_ar)
+        else:
+            self._speak_and_pulse(text_ar)
         if not self._play_queue:
             self._seq_timer.stop()
 

@@ -51,9 +51,11 @@ ALLOWED_TOP_LEVEL = {
 # Paths preserved across program updates so user data is never wiped
 PRESERVED_PATHS = {
     "app/data/progress.json",
+    "app/data/settings.json",
 }
 PRESERVED_PREFIXES = (
     "app/data/custom_templates/",
+    "app/data/tts_cache/",
     "backups/",
     "dist/",
     ".venv/",

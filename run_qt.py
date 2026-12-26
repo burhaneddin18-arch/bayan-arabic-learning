@@ -13,7 +13,7 @@ from qt_app.main_window import BayanMainWindow
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Bayan · Arabisch lernen (Python Qt6 Offline-First)")
-    parser.add_argument("--lang", choices=["de", "ar"], default="de", help="Startsprache der Oberfläche (de oder ar)")
+    parser.add_argument("--lang", choices=["de", "ar"], default=None, help="Startsprache der Oberfläche (de oder ar)")
     parser.add_argument("--with-network", action="store_true", help="Optionale Netzwerk-Funktionen beim Start aktivieren")
     args = parser.parse_args()
 
@@ -21,7 +21,10 @@ def main() -> None:
     app.setApplicationName("Bayan")
     app.setOrganizationName("BayanArabic")
 
-    window = BayanMainWindow(initial_lang=args.lang, enable_network=args.with_network)
+    window = BayanMainWindow(
+        initial_lang=args.lang,
+        enable_network=(True if args.with_network else None),
+    )
     window.show()
     sys.exit(app.exec())
 

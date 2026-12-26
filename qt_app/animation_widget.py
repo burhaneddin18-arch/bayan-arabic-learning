@@ -1,19 +1,26 @@
 """
-100 % Offline Live Qt6 Story Animation Widget for Bayan Level 2.
-Renders 10 smooth, handcrafted vector scenes matching the 10 story themes using QPainter + QTimer,
-plus live acoustic equalizer waves and floating Arabic word banners when audio plays.
+100 % Offline Animated Comic Conversation Stage for Bayan Level 2 (v5.0.0).
+Features:
+- 10 animated thematic backdrops (sun, house, study, café, nature, desert, city, tech, sport, night)
+- Two expressive comic characters with blinking eyes, waving/gesturing arms, glasses/beards,
+  and live lip-sync mouth movement when speaking
+- Crisp comic speech bubbles pointing directly to the active speaker (Arabic + German)
+- Golden proverb highlight banner when a famous Arabic saying is spoken
+- Live acoustic equalizer inside the comic panel
 """
 
 from __future__ import annotations
 
 import math
+from typing import Any
 
-from PySide6.QtCore import QPointF, QRectF, Qt, QTimer
+from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
     QFont,
     QLinearGradient,
+    QMouseEvent,
     QPainter,
     QPainterPath,
     QPen,
@@ -23,40 +30,67 @@ from PySide6.QtWidgets import QWidget
 
 
 SCENE_PALETTES: dict[str, tuple[str, str, str]] = {
-    "morning_sun": ("#FCEBD2", "#F7D9B4", "#B45309"),
-    "cozy_home": ("#F5E7D6", "#EAD5BC", "#9A3412"),
-    "study_desk": ("#E8F2F0", "#D5E8E4", "#0F766E"),
-    "cafe_market": ("#F9E6D2", "#F1D2B4", "#B45309"),
-    "nature_weather": ("#E3F1EE", "#CBE5DF", "#0F766E"),
-    "animals_fable": ("#F8E8CC", "#EED2A4", "#9A3412"),
-    "city_travel": ("#E6EDF8", "#D2E0F5", "#1D4ED8"),
-    "modern_tech": ("#E4EEF8", "#CEDFF4", "#1D4ED8"),
-    "sport_health": ("#E4F3EC", "#C9E8D9", "#0F766E"),
+    "morning_sun": ("#FCEBD2", "#F5D4A9", "#B45309"),
+    "cozy_home": ("#F5E7D6", "#E8CFB3", "#9A3412"),
+    "study_desk": ("#E5F3F0", "#CBE5DF", "#0F766E"),
+    "cafe_market": ("#F9E6D2", "#EFCAA4", "#B45309"),
+    "nature_weather": ("#DFF0EC", "#C0E1D9", "#0F766E"),
+    "animals_fable": ("#F8E6C6", "#ECC993", "#9A3412"),
+    "city_travel": ("#E3ECF9", "#C8DCF5", "#1D4ED8"),
+    "modern_tech": ("#E2EDF9", "#C6DBF5", "#1D4ED8"),
+    "sport_health": ("#E0F3EA", "#C1E7D5", "#0F766E"),
     "culture_night": ("#1E293B", "#0F172A", "#F59E0B"),
+}
+
+DEFAULT_CAST = {
+    "a": {"id": "karim", "ar": "كَرِيم", "de": "Karim", "shirt": "#B45309", "hair": "#292524", "skin": "#F1C7A3", "style": "boy"},
+    "b": {"id": "sara", "ar": "سَارَة", "de": "Sara", "shirt": "#0F766E", "hair": "#44403C", "skin": "#F5D0B0", "style": "girl"},
 }
 
 
 class StoryAnimationWidget(QWidget):
-    """Smooth 30fps offline animated scene banner for Bayan Level-2 mini-stories."""
+    """Animated Comic Stage with two lip-syncing characters, comic speech bubbles & 10 backdrops."""
+
+    clicked = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.scene_id: str = "morning_sun"
         self.title_ar: str = "صَبَاحٌ مُشْرِقٌ"
         self.subtitle: str = "Ein sonniger Morgen"
-        self.badge_text: str = "A1+"
+        self.badge_text: str = "#01 · A1+"
+        self.cast: dict[str, dict[str, Any]] = DEFAULT_CAST
+        self.lang: str = "de"
+
+        # Active comic dialogue state
+        self._active_side: str = "left"  # "left" | "right" | ""
+        self._bubble_ar: str = ""
+        self._bubble_de: str = ""
+        self._speaker_label: str = ""
+        self._emotion: str = "smile"
+        self._is_proverb: bool = False
+
         self._phase: float = 0.0
         self._playing: bool = True
         self._pulse_ticks: int = 0
         self._spoken_text: str = ""
 
-        self.setMinimumHeight(168)
-        self.setMaximumHeight(196)
+        self.setMinimumHeight(214)
+        self.setMaximumHeight(240)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
 
         self._timer = QTimer(self)
         self._timer.setInterval(33)  # ~30 FPS
         self._timer.timeout.connect(self._tick)
         self._timer.start()
+
+    def set_language(self, lang: str) -> None:
+        self.lang = lang
+        self.update()
+
+    def set_cast(self, cast: dict[str, dict[str, Any]] | None) -> None:
+        self.cast = cast if cast and "a" in cast and "b" in cast else DEFAULT_CAST
+        self.update()
 
     def set_scene(
         self,
@@ -71,12 +105,44 @@ class StoryAnimationWidget(QWidget):
         self.badge_text = badge_text
         self._pulse_ticks = 0
         self._spoken_text = ""
+        self._bubble_ar = title_ar
+        self._bubble_de = subtitle
+        self._active_side = "left"
+        self._emotion = "wave"
+        self._is_proverb = False
+        self._speaker_label = ""
         self.update()
 
-    def trigger_audio_pulse(self, spoken_ar: str = "") -> None:
-        """Animate acoustic wave bars & floating Arabic highlight while speaking."""
+    def set_comic_turn(
+        self,
+        *,
+        side: str,
+        speaker_ar: str,
+        speaker_de: str,
+        text_ar: str,
+        text_de: str,
+        emotion: str = "smile",
+        is_proverb: bool = False,
+        speaking_ticks: int = 110,
+    ) -> None:
+        """Display a live comic speech bubble pointing to the speaking character with lip-sync."""
+        self._active_side = side if side in ("left", "right") else "left"
+        self._speaker_label = speaker_ar if self.lang == "ar" else f"{speaker_de} · {speaker_ar}"
+        self._bubble_ar = text_ar
+        self._bubble_de = text_de
+        self._emotion = emotion
+        self._is_proverb = is_proverb
+        self._spoken_text = text_ar
+        self._pulse_ticks = speaking_ticks
+        self.update()
+
+    def trigger_audio_pulse(self, spoken_ar: str = "", side: str | None = None) -> None:
         self._spoken_text = spoken_ar.strip()
-        self._pulse_ticks = 75  # ~2.5 seconds of lively pulse
+        if spoken_ar.strip() and not self._bubble_ar:
+            self._bubble_ar = spoken_ar.strip()
+        if side in ("left", "right"):
+            self._active_side = side
+        self._pulse_ticks = 90
         self.update()
 
     def toggle_play(self) -> bool:
@@ -91,8 +157,13 @@ class StoryAnimationWidget(QWidget):
     def is_playing(self) -> bool:
         return self._playing
 
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.clicked.emit()
+        super().mousePressEvent(event)
+
     def _tick(self) -> None:
-        self._phase += 0.055
+        self._phase += 0.06
         if self._phase > math.tau * 100:
             self._phase = 0.0
         if self._pulse_ticks > 0:
@@ -107,7 +178,7 @@ class StoryAnimationWidget(QWidget):
 
         w = float(self.width())
         h = float(self.height())
-        rect = QRectF(0.5, 0.5, w - 1.0, h - 1.0)
+        rect = QRectF(1.0, 1.0, w - 2.0, h - 2.0)
 
         clip = QPainterPath()
         clip.addRoundedRect(rect, 18.0, 18.0)
@@ -119,426 +190,425 @@ class StoryAnimationWidget(QWidget):
         grad = QLinearGradient(0, 0, w, h)
         grad.setColorAt(0.0, QColor(top_col))
         grad.setColorAt(1.0, QColor(bot_col))
-        p.fillRect(rect, grad)
+        p.fillRect(rect, QBrush(grad))
 
-        # Draw scene-specific animated artwork in the left/background canvas
-        self._draw_scene(p, w, h, QColor(accent_hex))
+        # 1. Animated thematic backdrop
+        self._draw_scene_backdrop(p, w, h)
 
-        # Subtle readability veil on the right side for the Arabic story title
-        veil = QLinearGradient(w * 0.35, 0, w, 0)
-        if is_dark:
-            veil.setColorAt(0.0, QColor(15, 23, 42, 0))
-            veil.setColorAt(0.55, QColor(15, 23, 42, 165))
-            veil.setColorAt(1.0, QColor(15, 23, 42, 220))
-        else:
-            veil.setColorAt(0.0, QColor(255, 253, 249, 0))
-            veil.setColorAt(0.52, QColor(255, 253, 249, 175))
-            veil.setColorAt(1.0, QColor(255, 253, 249, 235))
-        p.fillRect(rect, veil)
+        # Ground stage strip so comic characters stand cleanly on a subtle floor
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(15, 23, 42, 95) if is_dark else QColor(120, 82, 48, 36))
+        p.drawRect(QRectF(0, h - 28, w, 28))
 
-        # Story title & subtitle overlay on the right side
-        text_rect = QRectF(w * 0.42, 14, w * 0.54, h - 28)
-        ink_main = QColor("#FFFDF9") if is_dark else QColor("#1C1917")
-        ink_sub = QColor("#CBD5E1") if is_dark else QColor("#57534E")
+        # 2. Top-left & Top-right comic header badges
+        self._draw_top_badges(p, w, is_dark, QColor(accent_hex))
 
-        if self.badge_text:
-            badge_bg = QColor(245, 158, 11, 45) if is_dark else QColor(180, 83, 9, 25)
-            badge_fg = QColor("#FDE68A") if is_dark else QColor(accent_hex)
-            bf = QFont("Noto Sans", 9)
-            bf.setBold(True)
-            p.setFont(bf)
-            bw = max(56.0, p.fontMetrics().horizontalAdvance(self.badge_text) + 20.0)
-            brect = QRectF(text_rect.right() - bw, text_rect.top(), bw, 22)
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(badge_bg)
-            p.drawRoundedRect(brect, 11, 11)
-            p.setPen(badge_fg)
-            p.drawText(brect, Qt.AlignmentFlag.AlignCenter, self.badge_text)
+        # 3. Two animated comic characters (Left = Character A, Right = Character B)
+        char_a = self.cast["a"]
+        char_b = self.cast["b"]
+        speaking_left = self._pulse_ticks > 0 and self._active_side == "left"
+        speaking_right = self._pulse_ticks > 0 and self._active_side == "right"
 
-        ar_font = QFont("Amiri", 26)
-        ar_font.setBold(True)
-        p.setFont(ar_font)
-        p.setPen(ink_main)
-        title_box = QRectF(text_rect.left(), text_rect.top() + 26, text_rect.width(), 54)
-        p.drawText(title_box, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, self.title_ar)
+        self._draw_comic_character(
+            p,
+            cx=78.0,
+            base_y=h - 14.0,
+            spec=char_a,
+            facing_right=True,
+            is_speaking=speaking_left,
+            is_active=(self._active_side == "left"),
+            emotion=self._emotion if self._active_side == "left" else "listen",
+            is_dark=is_dark,
+        )
+        self._draw_comic_character(
+            p,
+            cx=w - 78.0,
+            base_y=h - 14.0,
+            spec=char_b,
+            facing_right=False,
+            is_speaking=speaking_right,
+            is_active=(self._active_side == "right"),
+            emotion=self._emotion if self._active_side == "right" else "listen",
+            is_dark=is_dark,
+        )
 
-        sub_font = QFont("Noto Sans", 11)
-        sub_font.setBold(True)
-        p.setFont(sub_font)
-        p.setPen(ink_sub)
-        sub_box = QRectF(text_rect.left(), text_rect.top() + 82, text_rect.width(), 24)
-        p.drawText(sub_box, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, self.subtitle)
+        # 4. Center Comic Speech Bubble pointing to active speaker!
+        self._draw_speech_bubble(p, w, h, is_dark, QColor(accent_hex))
 
-        # Acoustic equalizer + spoken word pill when audio pulse is active
-        if self._pulse_ticks > 0:
-            self._draw_audio_pulse(p, text_rect, is_dark, QColor(accent_hex))
-
+        # Crisp comic panel outer frame (IMPORTANT: NoBrush so it never fills over the scene!)
         p.setClipping(False)
         p.setBrush(Qt.BrushStyle.NoBrush)
-        p.setPen(QPen(QColor("#334155") if is_dark else QColor("#E5DDD0"), 1.3))
+        p.setPen(QPen(QColor("#F59E0B") if self._is_proverb else (QColor("#334155") if is_dark else QColor("#D8CCB8")), 2.0))
         p.drawRoundedRect(rect, 18.0, 18.0)
 
-    def _draw_audio_pulse(self, p: QPainter, text_rect: QRectF, is_dark: bool, accent: QColor) -> None:
-        pill_h = 34.0
-        pill_w = min(text_rect.width(), 340.0)
-        pill = QRectF(text_rect.right() - pill_w, text_rect.bottom() - pill_h + 2, pill_w, pill_h)
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(15, 118, 110, 225) if not is_dark else QColor(245, 158, 11, 225))
-        p.drawRoundedRect(pill, 12, 12)
+    def _draw_top_badges(self, p: QPainter, w: float, is_dark: bool, accent: QColor) -> None:
+        bf = QFont("Noto Sans", 9)
+        bf.setBold(True)
+        p.setFont(bf)
 
-        # Animated equalizer bars on the left of the pill
-        bar_col = QColor("#FFFFFF") if not is_dark else QColor("#0F172A")
-        p.setBrush(bar_col)
-        for i in range(6):
-            amp = 0.35 + 0.65 * abs(math.sin(self._phase * 2.4 + i * 0.75))
-            bh = 6.0 + 14.0 * amp
-            bx = pill.left() + 14 + i * 7
-            by = pill.center().y() - bh / 2.0
-            p.drawRoundedRect(QRectF(bx, by, 4.0, bh), 2, 2)
-
-        if self._spoken_text:
-            sf = QFont("Amiri", 14)
-            sf.setBold(True)
-            p.setFont(sf)
-            p.setPen(bar_col)
-            spoken_box = QRectF(pill.left() + 64, pill.top(), pill.width() - 78, pill.height())
-            clipped = self._spoken_text if len(self._spoken_text) <= 34 else self._spoken_text[:33] + "…"
-            p.drawText(spoken_box, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, clipped)
-
-    def _draw_scene(self, p: QPainter, w: float, h: float, accent: QColor) -> None:
-        t = self._phase
-        scene = self.scene_id
-
-        if scene == "morning_sun":
-            # Soft rolling hills
+        if self.badge_text:
+            bw = max(72.0, p.fontMetrics().horizontalAdvance(self.badge_text) + 18.0)
+            brect = QRectF(14, 10, bw, 22)
             p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#E5BE94"))
-            p.drawEllipse(QPointF(w * 0.16, h + 12), 180, 72)
-            p.setBrush(QColor("#D39E6A"))
-            p.drawEllipse(QPointF(w * 0.38, h + 22), 160, 64)
+            p.setBrush(QColor(245, 158, 11, 55) if is_dark else QColor(255, 253, 249, 215))
+            p.drawRoundedRect(brect, 11, 11)
+            p.setPen(QColor("#FDE68A") if is_dark else accent)
+            p.drawText(brect, Qt.AlignmentFlag.AlignCenter, self.badge_text)
 
-            # Pulsing morning sun with rotating rays
-            sun_x = 95.0
-            sun_y = 66.0 + math.sin(t * 0.7) * 5.0
-            p.setBrush(QColor(245, 158, 11, 45))
-            p.drawEllipse(QPointF(sun_x, sun_y), 44 + math.sin(t * 1.4) * 4, 44 + math.sin(t * 1.4) * 4)
-            p.setPen(QPen(QColor("#D97706"), 2.4, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            for i in range(10):
-                ang = t * 0.35 + i * (math.tau / 10.0)
-                p.drawLine(
-                    QPointF(sun_x + math.cos(ang) * 28, sun_y + math.sin(ang) * 28),
-                    QPointF(sun_x + math.cos(ang) * 38, sun_y + math.sin(ang) * 38),
-                )
+        # Comic mode indicator pill on top-right
+        tag = "★ حِكْمَة وَمَثَل" if (self._is_proverb and self.lang == "ar") else (
+            "★ Berühmter Spruch" if self._is_proverb else ("كُومِيك تَفَاعُلِيّ" if self.lang == "ar" else "Comic-Dialog")
+        )
+        tw = max(88.0, p.fontMetrics().horizontalAdvance(tag) + 20.0)
+        trect = QRectF(w - tw - 14, 10, tw, 22)
+        p.setPen(Qt.PenStyle.NoPen)
+        if self._is_proverb:
+            p.setBrush(QColor("#D97706"))
+            p.drawRoundedRect(trect, 11, 11)
+            p.setPen(QColor("#FFFFFF"))
+        else:
+            p.setBrush(QColor(15, 118, 110, 210))
+            p.drawRoundedRect(trect, 11, 11)
+            p.setPen(QColor("#FFFFFF"))
+        p.drawText(trect, Qt.AlignmentFlag.AlignCenter, tag)
+
+    def _draw_speech_bubble(self, p: QPainter, w: float, h: float, is_dark: bool, accent: QColor) -> None:
+        bx = 152.0
+        bw = max(240.0, w - 304.0)
+        by = 38.0
+        bh = h - 66.0
+        brect = QRectF(bx, by, bw, bh)
+
+        # Bubble shadow
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(0, 0, 0, 48 if is_dark else 24))
+        p.drawRoundedRect(brect.translated(2, 4), 18, 18)
+
+        # Bubble fill & border
+        if self._is_proverb:
+            bg = QColor("#FFFBEB") if not is_dark else QColor("#292524")
+            border_col = QColor("#D97706")
+        else:
+            bg = QColor("#FFFDF9") if not is_dark else QColor("#1E293B")
+            border_col = QColor("#0F766E") if self._pulse_ticks > 0 else (QColor("#475569") if is_dark else QColor("#D6C7B6"))
+
+        p.setBrush(bg)
+        p.setPen(QPen(border_col, 2.2))
+        p.drawRoundedRect(brect, 18, 18)
+
+        # Comic pointer tail toward active speaker
+        tail_y = by + bh * 0.54
+        if self._active_side == "left":
+            tail = QPolygonF([QPointF(bx + 2, tail_y - 10), QPointF(bx - 16, tail_y + 2), QPointF(bx + 2, tail_y + 12)])
+        else:
+            tail = QPolygonF([QPointF(bx + bw - 2, tail_y - 10), QPointF(bx + bw + 16, tail_y + 2), QPointF(bx + bw - 2, tail_y + 12)])
+        p.setBrush(bg)
+        p.setPen(QPen(border_col, 2.0))
+        p.drawPolygon(tail)
+        # Cover seam between tail and bubble
+        p.setPen(Qt.PenStyle.NoPen)
+        if self._active_side == "left":
+            p.drawRect(QRectF(bx, tail_y - 9, 4, 20))
+        else:
+            p.drawRect(QRectF(bx + bw - 4, tail_y - 9, 4, 20))
+
+        # Speaker name + equalizer header inside bubble
+        inner = brect.adjusted(16, 8, -16, -8)
+        sf = QFont("Noto Sans", 9)
+        sf.setBold(True)
+        p.setFont(sf)
+        speaker_txt = self._speaker_label or (
+            self.cast["a"]["ar"] if self._active_side == "left" else self.cast["b"]["ar"]
+        )
+        p.setPen(QColor("#D97706") if self._is_proverb else (QColor("#38BDF8") if is_dark else QColor("#0F766E")))
+        p.drawText(QRectF(inner.left(), inner.top(), inner.width() - 60, 18), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, speaker_txt)
+
+        # Equalizer bars on top-right of bubble when audio is active
+        if self._pulse_ticks > 0:
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(QColor("#D97706") if self._is_proverb else QColor("#0F766E"))
+            for i in range(5):
+                amp = 0.35 + 0.65 * abs(math.sin(self._phase * 2.8 + i * 0.8))
+                eh = 4.0 + 11.0 * amp
+                ex = inner.right() - 40 + i * 7
+                ey = inner.top() + 9 - eh / 2.0
+                p.drawRoundedRect(QRectF(ex, ey, 4.0, eh), 2, 2)
+
+        # Main Arabic text (big, crisp, wrapped cleanly)
+        ar_text = self._bubble_ar or self.title_ar
+        ar_pt = 19 if len(ar_text) < 42 else (16 if len(ar_text) < 75 else 14)
+        af = QFont("Amiri", ar_pt)
+        af.setBold(True)
+        p.setFont(af)
+        p.setPen(QColor("#FFFDF9") if is_dark else QColor("#1C1917"))
+        ar_box = QRectF(inner.left(), inner.top() + 20, inner.width(), inner.height() - (46 if self.lang != "ar" else 22))
+        p.drawText(
+            ar_box,
+            Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap,
+            ar_text,
+        )
+
+        # German subtitle underneath in DE mode
+        if self.lang != "ar" and self._bubble_de:
+            df = QFont("Noto Sans", 10)
+            p.setFont(df)
+            p.setPen(QColor("#CBD5E1") if is_dark else QColor("#57534E"))
+            de_box = QRectF(inner.left(), inner.bottom() - 28, inner.width(), 28)
+            p.drawText(
+                de_box,
+                Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap,
+                self._bubble_de,
+            )
+
+    def _draw_comic_character(
+        self,
+        p: QPainter,
+        *,
+        cx: float,
+        base_y: float,
+        spec: dict[str, Any],
+        facing_right: bool,
+        is_speaking: bool,
+        is_active: bool,
+        emotion: str,
+        is_dark: bool,
+    ) -> None:
+        t = self._phase
+        bob = math.sin(t * (2.6 if is_speaking else 1.2) + (0.0 if facing_right else 1.5)) * (3.2 if is_speaking else 1.6)
+        outline = QColor("#1C1917")
+        skin = QColor(spec.get("skin", "#F1C7A3"))
+        shirt = QColor(spec.get("shirt", "#B45309"))
+        hair = QColor(spec.get("hair", "#292524"))
+        style = spec.get("style", "boy")
+
+        # Subtle highlight halo behind active speaker
+        if is_active:
+            p.setPen(Qt.PenStyle.NoPen)
+            halo_r = 52.0 + (math.sin(t * 2.5) * 3.0 if is_speaking else 0.0)
+            p.setBrush(QColor(245, 158, 11, 52) if self._is_proverb else QColor(15, 118, 110, 42))
+            p.drawEllipse(QPointF(cx, base_y - 68 + bob), halo_r, halo_r)
+
+        # Torso / Shirt
+        torso = QRectF(cx - 28, base_y - 64 + bob * 0.5, 56, 48)
+        p.setBrush(shirt)
+        p.setPen(QPen(outline, 2.0))
+        p.drawRoundedRect(torso, 18, 18)
+
+        # Animated gesturing / waving arm
+        dir_x = 1.0 if facing_right else -1.0
+        arm_wave = math.sin(t * 4.0) * 9.0 if (emotion == "wave" or is_speaking) else 0.0
+        shoulder = QPointF(cx + dir_x * 24, base_y - 48 + bob * 0.5)
+        hand = QPointF(
+            cx + dir_x * (40 if (emotion in ("wave", "cheer") or is_speaking) else 32),
+            base_y - (68 + arm_wave if emotion in ("wave", "cheer") else (54 + arm_wave * 0.5)),
+        )
+        p.setPen(QPen(shirt, 9.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+        p.drawLine(shoulder, hand)
+        p.setPen(QPen(outline, 1.8))
+        p.setBrush(skin)
+        p.drawEllipse(hand, 6.5, 6.5)
+
+        # Head
+        head_y = base_y - 92 + bob
+        head_r = 28.0
+        if style == "girl" or style == "teacher":
+            # Back hair / headscarf drape
+            p.setBrush(hair if style == "girl" else shirt.darker(115))
+            p.setPen(QPen(outline, 2.0))
+            p.drawRoundedRect(QRectF(cx - 31, head_y - 26, 62, 56), 24, 24)
+
+        p.setBrush(skin)
+        p.setPen(QPen(outline, 2.2))
+        p.drawEllipse(QPointF(cx, head_y), head_r, head_r)
+
+        # Top hair cap
+        if style == "boy" or style == "elder":
+            p.setBrush(hair)
+            p.setPen(QPen(outline, 1.8))
+            hair_path = QPainterPath()
+            hair_path.moveTo(cx - 27, head_y - 6)
+            hair_path.cubicTo(cx - 26, head_y - 36, cx + 26, head_y - 36, cx + 27, head_y - 6)
+            hair_path.cubicTo(cx + 12, head_y - 18, cx - 12, head_y - 18, cx - 27, head_y - 6)
+            p.drawPath(hair_path)
+            if style == "elder":
+                # Friendly white beard
+                p.setBrush(QColor("#E2E8F0"))
+                p.drawChord(QRectF(cx - 20, head_y - 2, 40, 32), 200 * 16, 140 * 16)
+        elif style == "girl":
+            p.setBrush(hair)
+            p.setPen(QPen(outline, 1.6))
+            p.drawChord(QRectF(cx - 28, head_y - 29, 56, 30), 0, 180 * 16)
+
+        # Blinking Eyes
+        eye_offset = dir_x * 4.0
+        blink = (math.sin(t * 0.65 + (0.0 if facing_right else 2.1)) > 0.96)
+        for ex in (cx - 9 + eye_offset, cx + 9 + eye_offset):
+            if blink:
+                p.setPen(QPen(outline, 2.2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+                p.drawLine(QPointF(ex - 4, head_y - 3), QPointF(ex + 4, head_y - 3))
+            else:
+                p.setPen(Qt.PenStyle.NoPen)
+                p.setBrush(outline)
+                p.drawEllipse(QPointF(ex, head_y - 3), 3.4, 4.0)
+                p.setBrush(QColor("#FFFFFF"))
+                p.drawEllipse(QPointF(ex + 1.0, head_y - 4.2), 1.3, 1.3)
+
+        # Stylish glasses for teacher / elder
+        if style in ("teacher", "elder"):
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.setPen(QPen(QColor("#334155"), 1.8))
+            p.drawEllipse(QPointF(cx - 9 + eye_offset, head_y - 3), 7.2, 6.2)
+            p.drawEllipse(QPointF(cx + 9 + eye_offset, head_y - 3), 7.2, 6.2)
+            p.drawLine(QPointF(cx - 2 + eye_offset, head_y - 3), QPointF(cx + 2 + eye_offset, head_y - 3))
+
+        # Rosy cheeks
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(239, 68, 68, 55))
+        p.drawEllipse(QPointF(cx - 15 + eye_offset, head_y + 5), 4.5, 2.6)
+        p.drawEllipse(QPointF(cx + 15 + eye_offset, head_y + 5), 4.5, 2.6)
+
+        # Mouth — animated lip-sync when speaking!
+        mx = cx + eye_offset
+        my = head_y + 11
+        if is_speaking:
+            open_h = 3.0 + 5.5 * abs(math.sin(t * 6.5))
+            p.setPen(QPen(outline, 1.8))
+            p.setBrush(QColor("#991B1B"))
+            p.drawEllipse(QPointF(mx, my), 6.5, open_h)
+        else:
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.setPen(QPen(outline, 2.2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            p.drawArc(QRectF(mx - 8, my - 6, 16, 10), 205 * 16, 130 * 16)
+
+        # Sparkle / wisdom star above character when sharing a famous proverb
+        if self._is_proverb and is_active:
+            sy = head_y - 40 + math.sin(t * 3.0) * 3.0
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(QColor("#F59E0B"))
-            p.drawEllipse(QPointF(sun_x, sun_y), 22, 22)
+            p.drawEllipse(QPointF(cx, sy), 6.0, 6.0)
 
-            # Drifting cloud
-            cx = 165.0 + math.sin(t * 0.45) * 26.0
-            self._draw_cloud(p, cx, 42.0, 0.85, QColor(255, 253, 249, 215))
+        # Character name plate
+        nf = QFont("Noto Sans", 9)
+        nf.setBold(True)
+        p.setFont(nf)
+        name_txt = spec["ar"] if self.lang == "ar" else spec["de"]
+        nrect = QRectF(cx - 52, base_y - 12, 104, 18)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(15, 23, 42, 195) if is_dark else QColor(255, 253, 249, 225))
+        p.drawRoundedRect(nrect, 9, 9)
+        p.setPen(QColor("#FDE68A") if is_dark else QColor("#1C1917"))
+        p.drawText(nrect, Qt.AlignmentFlag.AlignCenter, name_txt)
 
-            # Warm steaming coffee cup on foreground sill
-            self._draw_coffee_cup(p, 215.0, h - 46.0, t)
+    def _draw_scene_backdrop(self, p: QPainter, w: float, h: float) -> None:
+        t = self._phase
+        scene = self.scene_id
+        p.setPen(Qt.PenStyle.NoPen)
+
+        if scene == "morning_sun":
+            sun_x = w * 0.24
+            sun_y = 54.0 + math.sin(t * 0.7) * 4.0
+            p.setBrush(QColor(245, 158, 11, 42))
+            p.drawEllipse(QPointF(sun_x, sun_y), 36, 36)
+            p.setBrush(QColor("#F59E0B"))
+            p.drawEllipse(QPointF(sun_x, sun_y), 18, 18)
+            self._draw_cloud(p, w * 0.72 + math.sin(t * 0.45) * 20, 42.0, 0.85, QColor(255, 253, 249, 195))
+            p.setBrush(QColor("#E3BC91"))
+            p.drawEllipse(QPointF(w * 0.3, h + 18), 260, 74)
+            p.setBrush(QColor("#D39E6A"))
+            p.drawEllipse(QPointF(w * 0.72, h + 24), 250, 68)
 
         elif scene == "cozy_home":
-            # Garden ground
-            p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(QColor("#CBDCC8"))
-            p.drawEllipse(QPointF(170, h + 16), 220, 65)
-
-            # Warm Mediterranean house with arched door & glowing window
-            hx, hy = 80.0, h - 102.0
-            p.setBrush(QColor("#FFFDF9"))
-            p.setPen(QPen(QColor("#D6C7B6"), 1.5))
-            p.drawRoundedRect(QRectF(hx, hy + 26, 112, 66), 6, 6)
-            # Terracotta roof
-            roof = QPolygonF([QPointF(hx - 10, hy + 28), QPointF(hx + 56, hy - 8), QPointF(hx + 122, hy + 28)])
-            p.setBrush(QColor("#B45309"))
-            p.setPen(Qt.PenStyle.NoPen)
-            p.drawPolygon(roof)
-            # Arched door
-            p.setBrush(QColor("#0F766E"))
-            p.drawRoundedRect(QRectF(hx + 44, hy + 52, 24, 40), 10, 10)
-            # Glowing windows (gentle warm flicker)
-            glow = 185 + int(40 * math.sin(t * 1.4))
-            p.setBrush(QColor(245, 158, 11, glow))
-            p.drawRoundedRect(QRectF(hx + 14, hy + 46, 20, 20), 4, 4)
-            p.drawRoundedRect(QRectF(hx + 78, hy + 46, 20, 20), 4, 4)
-
-            # Swaying tree next to house
-            sway = math.sin(t * 0.9) * 5.0
-            p.setBrush(QColor("#92400E"))
-            p.drawRoundedRect(QRectF(232, h - 62, 10, 44), 4, 4)
-            p.setBrush(QColor("#0F766E"))
-            p.drawEllipse(QPointF(237 + sway, h - 78), 26, 24)
-            p.setBrush(QColor("#14B8A6"))
-            p.drawEllipse(QPointF(228 + sway, h - 84), 16, 14)
-
-            # Drifting heart / welcome sparkles
-            for i in range(3):
-                yy = (h - 90) - ((t * 16 + i * 24) % 58)
-                xx = hx + 56 + math.sin(t + i * 2.0) * 14
-                alpha = max(0, int(200 * (1.0 - ((h - 90 - yy) / 58.0))))
-                p.setBrush(QColor(180, 83, 9, alpha))
-                p.drawEllipse(QPointF(xx, yy), 4.0, 4.0)
+            p.drawEllipse(QPointF(w * 0.5, h + 22), w * 0.55, 72)
+            # Soft glowing windows silhouettes in background
+            for gx in (w * 0.22, w * 0.78):
+                p.setBrush(QColor(245, 158, 11, 130 + int(30 * math.sin(t * 1.4))))
+                p.drawRoundedRect(QRectF(gx - 14, 48, 28, 34), 6, 6)
 
         elif scene == "study_desk":
-            # Desk edge
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#D6C2A8"))
-            p.drawRect(QRectF(0, h - 34, w * 0.55, 34))
-
-            # Open Arabic book with animated turning page
-            bx, by = 78.0, h - 92.0
-            p.setBrush(QColor("#0F766E"))
-            p.drawRoundedRect(QRectF(bx - 6, by + 18, 132, 48), 8, 8)
-            p.setBrush(QColor("#FFFDF9"))
-            p.setPen(QPen(QColor("#CBD5E1"), 1.2))
-            p.drawRoundedRect(QRectF(bx, by + 12, 58, 48), 5, 5)
-            p.drawRoundedRect(QRectF(bx + 62, by + 12, 58, 48), 5, 5)
-
-            # Flipping page arc
-            flip = (math.sin(t * 1.1) + 1.0) / 2.0  # 0..1
-            page_x = bx + 60 - flip * 54
-            p.setBrush(QColor(255, 253, 249, 235))
-            p.drawRoundedRect(QRectF(page_x, by + 8 - math.sin(flip * math.pi) * 10, 54, 48), 4, 4)
-
-            # Floating Arabic letters rising from book
-            letters = ["أ", "ب", "ق", "م", "ع"]
-            lf = QFont("Amiri", 16)
+            letters = ["أ", "ب", "ق", "م", "ع", "ن"]
+            lf = QFont("Amiri", 18)
             lf.setBold(True)
             p.setFont(lf)
             for idx, ch in enumerate(letters):
-                prog = ((t * 0.25) + idx * 0.2) % 1.0
-                lx = bx + 18 + idx * 24 + math.sin(t + idx) * 6
-                ly = by + 4 - prog * 56
-                alpha = int(220 * math.sin(prog * math.pi))
+                prog = ((t * 0.22) + idx * 0.17) % 1.0
+                lx = w * 0.18 + idx * (w * 0.13) + math.sin(t + idx) * 8
+                ly = h - 42 - prog * (h - 70)
+                alpha = int(130 * math.sin(prog * math.pi))
                 p.setPen(QColor(15, 118, 110, alpha))
                 p.drawText(QPointF(lx, ly), ch)
 
-            # Moving calligraphy pen
-            px = 232.0 + math.sin(t * 1.6) * 10.0
-            py = h - 70.0 + math.cos(t * 1.6) * 5.0
-            p.setPen(QPen(QColor("#B45309"), 5.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            p.drawLine(QPointF(px, py), QPointF(px + 26, py - 32))
-
         elif scene == "cafe_market":
-            # Striped market awning
-            stripe_w = 28.0
-            for i in range(11):
-                p.setPen(Qt.PenStyle.NoPen)
-                p.setBrush(QColor("#B45309") if i % 2 == 0 else QColor("#FFFDF9"))
-                p.drawRoundedRect(QRectF(12 + i * stripe_w, -6, stripe_w, 34), 6, 6)
-
-            # Basket of warm fruits (apples, pomegranate, figs)
-            p.setBrush(QColor("#C28A53"))
-            p.drawRoundedRect(QRectF(56, h - 58, 96, 36), 12, 12)
-            bob = math.sin(t * 1.3) * 2.5
-            p.setBrush(QColor("#DC2626"))
-            p.drawEllipse(QPointF(80, h - 62 + bob), 14, 13)
-            p.setBrush(QColor("#F59E0B"))
-            p.drawEllipse(QPointF(104, h - 65 - bob), 14, 14)
-            p.setBrush(QColor("#16A34A"))
-            p.drawEllipse(QPointF(128, h - 62 + bob), 13, 13)
-
-            # Steaming Arabic tea / coffee cup
-            self._draw_coffee_cup(p, 210.0, h - 48.0, t)
+            stripe_w = 34.0
+            count = int(w / stripe_w) + 1
+            for i in range(count):
+                p.setBrush(QColor(180, 83, 9, 135) if i % 2 == 0 else QColor(255, 253, 249, 170))
+                p.drawRoundedRect(QRectF(i * stripe_w, -10, stripe_w, 30), 6, 6)
 
         elif scene == "nature_weather":
-            # Soft hills
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#86C5B8"))
-            p.drawEllipse(QPointF(120, h + 18), 210, 66)
-            p.setBrush(QColor("#0F766E"))
-            p.drawEllipse(QPointF(260, h + 28), 180, 58)
-
-            # Two clouds drifting
-            c1x = 92.0 + math.sin(t * 0.45) * 18.0
-            c2x = 210.0 + math.cos(t * 0.4) * 20.0
-            self._draw_cloud(p, c1x, 42.0, 0.9, QColor("#FFFDF9"))
-            self._draw_cloud(p, c2x, 54.0, 0.72, QColor(255, 253, 249, 215))
-
-            # Falling gentle raindrops
-            p.setPen(QPen(QColor("#1D4ED8"), 2.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            for i in range(9):
-                rx = 58.0 + i * 24.0
-                ry = 68.0 + ((t * 48.0 + i * 19.0) % 78.0)
+            self._draw_cloud(p, w * 0.26 + math.sin(t * 0.4) * 16, 40.0, 0.9, QColor(255, 253, 249, 210))
+            self._draw_cloud(p, w * 0.74 + math.cos(t * 0.4) * 18, 46.0, 0.75, QColor(255, 253, 249, 195))
+            p.setPen(QPen(QColor(29, 78, 216, 130), 2.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            for i in range(12):
+                rx = w * 0.14 + i * (w * 0.065)
+                ry = 52.0 + ((t * 48.0 + i * 21.0) % (h - 75))
                 p.drawLine(QPointF(rx, ry), QPointF(rx - 3.0, ry + 10.0))
 
-            # Swaying olive sapling
-            sway = math.sin(t * 1.1) * 6.0
-            p.setPen(QPen(QColor("#78350F"), 4.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            p.drawLine(QPointF(268, h - 18), QPointF(268 + sway * 0.4, h - 62))
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#0F766E"))
-            p.drawEllipse(QPointF(268 + sway, h - 74), 22, 18)
-
         elif scene == "animals_fable":
-            # Warm desert dunes
-            p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(QColor("#E6BA7E"))
-            p.drawEllipse(QPointF(95, h + 24), 210, 72)
+            p.drawEllipse(QPointF(w * 0.28, h + 24), 280, 74)
             p.setBrush(QColor("#D49B54"))
-            p.drawEllipse(QPointF(265, h + 30), 200, 66)
-
-            # Warm sun
-            p.setBrush(QColor("#F59E0B"))
-            p.drawEllipse(QPointF(82, 48), 20, 20)
-
-            # Swaying palm tree
-            sway = math.sin(t * 0.85) * 6.0
-            p.setPen(QPen(QColor("#78350F"), 6.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            p.drawLine(QPointF(236, h - 16), QPointF(242 + sway * 0.5, h - 86))
-            p.setPen(QPen(QColor("#15803D"), 4.5, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            top = QPointF(242 + sway * 0.5, h - 86)
-            for dx, dy in [(-28, -4), (-22, -18), (0, -22), (24, -16), (28, -2)]:
-                p.drawLine(top, QPointF(top.x() + dx + sway * 0.3, top.y() + dy))
-
-            # Animated soaring birds
-            p.setPen(QPen(QColor("#78350F"), 2.2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            p.drawEllipse(QPointF(w * 0.75, h + 28), 260, 70)
+            p.setPen(QPen(QColor("#78350F"), 2.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
             for i in range(3):
-                bx = 60.0 + ((t * 28.0 + i * 75.0) % 240.0)
-                by = 46.0 + i * 16.0 + math.sin(t * 2.2 + i) * 6.0
-                wing = math.sin(t * 4.5 + i) * 5.0
+                bx = 120.0 + ((t * 32.0 + i * 160.0) % max(200.0, w - 240.0))
+                by = 42.0 + i * 14.0 + math.sin(t * 2.2 + i) * 5.0
+                wing = math.sin(t * 4.5 + i) * 4.5
                 p.drawLine(QPointF(bx - 8, by + wing), QPointF(bx, by))
                 p.drawLine(QPointF(bx, by), QPointF(bx + 8, by + wing))
 
         elif scene == "city_travel":
-            # City skyline silhouette
-            p.setPen(Qt.PenStyle.NoPen)
-            buildings = [(34, 62, 34), (74, 88, 38), (118, 54, 30), (154, 96, 42), (202, 70, 34), (242, 82, 36)]
-            for bx, bh, bw in buildings:
-                p.setBrush(QColor("#93B4E8"))
-                p.drawRoundedRect(QRectF(bx, h - 38 - bh, bw, bh), 5, 5)
-                # Tiny windows
-                p.setBrush(QColor("#FFFDF9"))
-                for wy in range(int(h - 30 - bh), int(h - 46), 14):
-                    p.drawRect(QRectF(bx + 7, wy, 6, 6))
-                    p.drawRect(QRectF(bx + bw - 13, wy, 6, 6))
-
-            # Rail track
-            p.setBrush(QColor("#64748B"))
-            p.drawRect(QRectF(0, h - 26, w * 0.65, 6))
-
-            # Gliding modern express train
-            tx = -90.0 + ((t * 58.0) % 420.0)
-            p.setBrush(QColor("#1D4ED8"))
-            p.drawRoundedRect(QRectF(tx, h - 54, 118, 28), 10, 10)
-            p.setBrush(QColor("#DBEAFE"))
-            for wx in (14, 38, 62, 86):
-                p.drawRoundedRect(QRectF(tx + wx, h - 48, 16, 11), 3, 3)
+            for bx, bh, bw in [(140, 80, 38), (200, 105, 44), (w - 260, 96, 42), (w - 190, 76, 36)]:
+                p.setBrush(QColor(147, 180, 232, 130))
+                p.drawRoundedRect(QRectF(bx, h - 28 - bh, bw, bh), 6, 6)
+            tx = -110.0 + ((t * 68.0) % (w + 220.0))
+            p.setBrush(QColor(29, 78, 216, 155))
+            p.drawRoundedRect(QRectF(tx, h - 46, 108, 20), 8, 8)
 
         elif scene == "modern_tech":
-            # Modern sleek laptop
-            lx, ly = 96.0, h - 108.0
-            p.setPen(QPen(QColor("#1E3A8A"), 2.0))
-            p.setBrush(QColor("#1E293B"))
-            p.drawRoundedRect(QRectF(lx, ly, 124, 72), 10, 10)
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#38BDF8"))
-            p.drawRoundedRect(QRectF(lx + 8, ly + 8, 108, 56), 5, 5)
-            # Base
-            p.setBrush(QColor("#475569"))
-            p.drawRoundedRect(QRectF(lx - 14, ly + 72, 152, 10), 5, 5)
-
-            # Animated typing code / Arabic chat bars inside screen
-            p.setBrush(QColor("#FFFDF9"))
-            for row in range(3):
-                bar_w = 34.0 + 46.0 * (0.5 + 0.5 * math.sin(t * 1.8 + row * 1.4))
-                p.drawRoundedRect(QRectF(lx + 18, ly + 18 + row * 14, bar_w, 7), 3, 3)
-
-            # Pulsing signal / Wi-Fi arcs above laptop
-            cx, cy = lx + 62, ly - 8
-            for i in range(3):
-                rad = 14.0 + i * 11.0 + (math.sin(t * 2.0 - i * 0.7) * 2.5)
-                alpha = int(190 - i * 45)
-                p.setPen(QPen(QColor(29, 78, 216, alpha), 2.5, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            p.setPen(QPen(QColor(29, 78, 216, 65), 2.0))
+            for i in range(4):
+                rad = 26.0 + i * 24.0 + math.sin(t * 1.5 - i * 0.5) * 4.0
                 p.setBrush(Qt.BrushStyle.NoBrush)
-                p.drawArc(QRectF(cx - rad, cy - rad, rad * 2, rad * 2), 35 * 16, 110 * 16)
+                p.drawEllipse(QPointF(w * 0.5, h * 0.5), rad * 2.2, rad)
 
         elif scene == "sport_health":
-            # Green stadium / park turf
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#A7DEC4"))
-            p.drawRect(QRectF(0, h - 38, w * 0.65, 38))
-
-            # Bouncing ball with shadow
-            bounce = abs(math.sin(t * 2.3))
-            bx = 94.0 + math.sin(t * 0.75) * 42.0
-            by = (h - 52.0) - bounce * 62.0
-            shadow_w = 26.0 - bounce * 10.0
-            p.setBrush(QColor(15, 118, 110, 55))
-            p.drawEllipse(QPointF(bx, h - 34), shadow_w, 5.5)
-            p.setBrush(QColor("#FFFDF9"))
-            p.setPen(QPen(QColor("#0F766E"), 2.4))
-            p.drawEllipse(QPointF(bx, by), 18, 18)
-            p.setBrush(QColor("#0F766E"))
-            p.drawEllipse(QPointF(bx, by), 6, 6)
-
-            # Live heart-rate / energy wave
-            p.setPen(QPen(QColor("#0F766E"), 2.8, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            p.setPen(QPen(QColor(15, 118, 110, 85), 2.5, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
             p.setBrush(Qt.BrushStyle.NoBrush)
-            wave = QPainterPath(QPointF(170, h - 78))
-            for i in range(1, 36):
-                wx = 170 + i * 3.4
-                wy = (h - 78) + math.sin(t * 2.4 + i * 0.55) * 14.0
+            wave = QPainterPath(QPointF(0, h - 50))
+            for i in range(1, 60):
+                wx = (w / 59.0) * i
+                wy = (h - 50) + math.sin(t * 2.4 + i * 0.45) * 12.0
                 wave.lineTo(wx, wy)
             p.drawPath(wave)
 
         elif scene == "culture_night":
-            # Twinkling golden stars
-            p.setPen(Qt.PenStyle.NoPen)
-            stars = [(42, 34), (96, 22), (146, 52), (196, 28), (242, 62), (74, 82), (274, 34)]
+            stars = [(w * 0.18, 34), (w * 0.28, 60), (w * 0.42, 26), (w * 0.62, 30), (w * 0.76, 56), (w * 0.84, 34)]
             for idx, (sx, sy) in enumerate(stars):
-                tw = 0.45 + 0.55 * abs(math.sin(t * 1.5 + idx * 1.1))
+                tw = 0.45 + 0.55 * abs(math.sin(t * 1.6 + idx * 1.1))
                 p.setBrush(QColor(253, 230, 138, int(255 * tw)))
-                r = 2.0 + 2.4 * tw
+                r = 2.0 + 2.2 * tw
                 p.drawEllipse(QPointF(sx, sy), r, r)
-
-            # Crescent moon (Hilal)
-            mx, my = 86.0, 62.0 + math.sin(t * 0.6) * 3.0
+            # Crescent moon
+            mx, my = w * 0.20, 48.0
             p.setBrush(QColor("#FBBF24"))
-            p.drawEllipse(QPointF(mx, my), 24, 24)
+            p.drawEllipse(QPointF(mx, my), 18, 18)
             p.setBrush(QColor("#172235"))
-            p.drawEllipse(QPointF(mx + 10, my - 4), 21, 21)
-
-            # Swaying Moroccan Fanous lantern
-            sway = math.sin(t * 1.05) * 8.0
-            lx, ly = 205.0 + sway, 58.0
-            p.setPen(QPen(QColor("#F59E0B"), 2.0))
-            p.drawLine(QPointF(205.0, 0.0), QPointF(lx, ly))
-            # Glow halo
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor(245, 158, 11, 50 + int(25 * math.sin(t * 2.2))))
-            p.drawEllipse(QPointF(lx, ly + 28), 38, 38)
-            # Lantern body
-            p.setBrush(QColor("#F59E0B"))
-            p.drawRoundedRect(QRectF(lx - 14, ly + 8, 28, 38), 7, 7)
-            p.setBrush(QColor("#FEF3C7"))
-            p.drawRoundedRect(QRectF(lx - 8, ly + 14, 16, 24), 4, 4)
+            p.drawEllipse(QPointF(mx + 7, my - 3), 15, 15)
 
     def _draw_cloud(self, p: QPainter, x: float, y: float, scale: float, color: QColor) -> None:
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(color)
-        p.drawEllipse(QPointF(x, y), 24 * scale, 15 * scale)
-        p.drawEllipse(QPointF(x - 18 * scale, y + 4 * scale), 16 * scale, 12 * scale)
-        p.drawEllipse(QPointF(x + 20 * scale, y + 4 * scale), 17 * scale, 12 * scale)
-
-    def _draw_coffee_cup(self, p: QPainter, x: float, y: float, t: float) -> None:
-        # Cup body
-        p.setPen(QPen(QColor("#92400E"), 2.0))
-        p.setBrush(QColor("#FFFDF9"))
-        p.drawRoundedRect(QRectF(x, y, 36, 28), 7, 7)
-        # Handle
-        p.setBrush(Qt.BrushStyle.NoBrush)
-        p.drawArc(QRectF(x + 30, y + 5, 14, 16), -90 * 16, 180 * 16)
-        # Rising gentle steam ribbons
-        p.setPen(QPen(QColor(180, 83, 9, 145), 2.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-        for i in range(3):
-            sx = x + 9 + i * 9
-            path = QPainterPath(QPointF(sx, y - 4))
-            for step in range(1, 5):
-                wy = y - 4 - step * 7
-                wx = sx + math.sin(t * 2.2 + i * 1.3 + step * 0.9) * 4.5
-                path.lineTo(wx, wy)
-            p.drawPath(path)
+        p.drawEllipse(QPointF(x, y), 24 * scale, 14 * scale)
+        p.drawEllipse(QPointF(x - 18 * scale, y + 4 * scale), 16 * scale, 11 * scale)
+        p.drawEllipse(QPointF(x + 20 * scale, y + 4 * scale), 17 * scale, 11 * scale)
