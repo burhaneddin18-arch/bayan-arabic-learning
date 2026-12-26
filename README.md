@@ -1,6 +1,6 @@
-# Bayan (بَيَان) v5.0.0 · Arabisch lernen — Modernes Python-Qt6-Lernprogramm
+# Bayan (بَيَان) v6.0.0 · Arabisch lernen — 100 % Lokal-Audio, Stufe 1, Stufe 2 & Stufe B (Mullah Nasreddin)
 
-Ein modernes, vollständiges **Python-Qt6-Desktop-Programm (PySide6)** zum **Arabischlernen (Stufe 1 & Stufe 2)** — **Offline-First**, mit **animierten Comic-Dialogen**, **100 berühmten arabischen Sprüchen**, **Hugging Face Neural-Stimme (`facebook/mms-tts-ara`)**, **oberer Menüleiste für Einstellungen & ZIP-Updates** sowie **3 modernen Designs (Warm Editorial Hell, Modern Slate Dunkel, Oase)**.
+Ein modernes, vollständiges **Python-Qt6-Desktop-Programm (PySide6)** zum **Arabischlernen (Stufe 1 · Stufe 2 · Stufe B)** mit **2.091 vorinstallierten lokalen arabischen MP3-Aussprachen** — funktioniert auf Windows, macOS und Linux **sofort 100 % offline ohne Download und ohne externes TTS-Programm**!
 
 ## Installation & Start
 
@@ -15,26 +15,28 @@ Doppelklick auf `install.bat`, danach `start_bayan.bat`.
 
 ### Startoptionen
 ```bash
-python3 run.py                # Standard: Native Python Qt6 Desktop-App
+python3 run.py                # Standard: Native Python Qt6 Desktop-App (100 % Offline)
 python3 run.py --lang ar      # Startet direkt auf Arabisch (RTL)
-python3 run.py --with-network # Aktiviert optionale Netzwerk-Funktionen (z. B. Hugging Face API)
+python3 run.py --with-network # Optional: Netzwerk-Funktionen aktivieren
 python3 run.py --web          # Optionaler Web-Server (Port 8000)
 ```
 
-## Neu in v5.0.0
-- **Animierte Comic-Bühne & 100 längere einfache Dialoge**: Zwei ausdrucksstarke Comic-Figuren pro Thema mit blinzelnden Augen, Handgesten, Live-Lippenbewegung und Sprechblasen über 6 einfache Gesprächszüge.
-- **100 berühmte arabische Sprüche & Weisheiten**: Jeder Comic-Dialog bindet ein echtes, vollständig vokalisiertes arabisches Sprichwort ein — mit deutscher Bedeutung und eigener Vorlese-Karte.
-- **Hugging Face Digitale Stimme & Audio-Engine (`facebook/mms-tts-ara`)**:
-  - **Hugging Face Inference API** (ohne Zusatzpakete, speichert erzeugtes Audio dauerhaft im lokalen Offline-Cache `app/data/tts_cache/`).
-  - **Hugging Face Lokal** (`facebook/mms-tts-ara` per 1-Klick-Download im Einstellungs-Menü — danach 100 % offline!).
-  - **Automatische Offline-Fallbacks**: `espeak-ng`, Windows SAPI (`System.Speech`), macOS `say` (`Majed`) sowie Live-Audio-Diagnose & Test-Button.
-- **Obere Menüleiste (`Datei · Einstellungen · Ansicht · Hilfe`) & Modernes Design**:
-  - Direktes **ZIP-Update** über `Datei → Aus ZIP-Datei aktualisieren…` (`Ctrl+U`) mit automatischem Backup und Erhalt von Fortschritt, Einstellungen und Audio-Cache.
-  - Zentrale **Einstellungen (`Ctrl+,`)** für Stimme/Hugging Face, Sprechtempo, Lautstärke, Design (**Warm Editorial Hell**, **Modern Slate Dunkel**, **Oase**), Sprache (**DE ↔ عربي RTL**) und ZIP-Updates.
+## Alle 7 Module (100 % Lokal & Offline nutzbar)
+1. **Laute & Artikulation (Stufe 1)**: Alle 28 Buchstaben, Mundraum-Diagramm, 4 Formen, Kurz- & Langvokale, Nachzeichen-Feld.
+2. **Großbild-Karussell**: 84 illustrierte Karten mit Aussage, lokaler Aussprache (normal & `0,65×`) & Offline-Mikrofonaufnahme.
+3. **Wortpaare & Gruppen**: Buchstaben-, Positions-, Vokal- und 12 Minimalpaar-Filter.
+4. **Üben & Quiz**: Hör-, Bilder-, Positions- und Minimalpaar-Quiz.
+5. **Template & ZIP**: Eigene Bilder/Audios laden, Wörter ergänzen & ZIP-Updates.
+6. **Stufe 2 — 100 animierte Comic-Dialoge & 100 berühmte Sprüche**: 6-Satz-Dialoge mit 2 animierten Figuren, Schreiben, Lückentext & 100-%-Check.
+7. **Stufe B — Langsame Grammatik & 30 Mullah-Nasreddin-Anekdoten (NEU in v6.0.0)**:
+   - **Animierte Mullah-Nasreddin-Bühne** (`NasreddinAnimationWidget`) mit Mullah Nasreddin (Turban, Bart, Lippenbewegung), seinem treuen Esel und 10 passenden Szenen-Requisiten.
+   - **6 schrittweise Grammatik-Lektionen** (Nominalsatz & Adjektive, Verbalsatz & Vergangenheit, Gegenwart/Zukunft/Verneinung, Präpositionen & Idafa, Dual/Plural/Fragewörter, Nebensätze/Bedingung/Komparativ) mit klaren Merkregeln & hörbaren Beispielen.
+   - **30 klassische, vollständig vokalisierte Mullah-Nasreddin-Anekdoten**, **90 interaktive Grammatik-Übungen**, Lückentexte & **100-%-Verständnis-Check** (`0 / 30 ✓`).
+- **Vorinstalliertes 100-%-Lokal-Sprachpaket (`static/media/audio/bundled/`)**: 2.091 kompakte MP3-Dateien für alle Stufen direkt im Paket — **kein Download nötig!**
+- **Obere Menüleiste (`Datei · Einstellungen · Ansicht · Hilfe`)**: Direktes **ZIP-Update (`Ctrl+U`)**, Einstellungen (`Ctrl+,`) & 3 moderne Designs (**Warm Editorial Hell**, **Modern Slate Dunkel**, **Oase**).
 
 ## ZIP-Update & Release-Paket (CLI)
 ```bash
-python3 scripts/build_release_zip.py --version 5.0.0
-python3 update_from_zip.py dist/bayan-arabic-v5.0.0.zip
-python3 update_from_zip.py --list-backups
+python3 scripts/build_release_zip.py --version 6.0.0
+python3 update_from_zip.py dist/bayan-arabic-v6.0.0.zip
 ```

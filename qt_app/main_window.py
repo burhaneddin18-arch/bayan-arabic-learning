@@ -32,13 +32,14 @@ from qt_app.theme import get_stylesheet
 from qt_app.views.articulation_view import ArticulationView
 from qt_app.views.carousel_view import CarouselView
 from qt_app.views.level2_view import Level2View
+from qt_app.views.levelb_view import LevelBView
 from qt_app.views.pairs_view import PairsView
 from qt_app.views.quiz_view import QuizView
 from qt_app.views.studio_view import StudioView
 
 
 class BayanMainWindow(QMainWindow):
-    """Primary desktop window hosting all 6 Arabic learning modules + Top Menu Bar for Settings & ZIP Updates."""
+    """Primary desktop window hosting all 7 Arabic learning modules (Stufe 1, 2 & B) + Top Menu Bar."""
 
     def __init__(self, initial_lang: str | None = None, enable_network: bool | None = None) -> None:
         super().__init__()
@@ -54,7 +55,7 @@ class BayanMainWindow(QMainWindow):
         self.audio.network_enabled = self.network_enabled
 
         self.setMinimumSize(1200, 760)
-        self.resize(1360, 860)
+        self.resize(1380, 860)
         self.setStyleSheet(get_stylesheet(self.theme_name))
 
         # ==================== TOP MENU BAR (Datei, Einstellungen, Ansicht, Hilfe) ====================
@@ -72,7 +73,7 @@ class BayanMainWindow(QMainWindow):
         top_bar.setObjectName("TopBar")
         top_lay = QHBoxLayout(top_bar)
         top_lay.setContentsMargins(14, 9, 14, 9)
-        top_lay.setSpacing(9)
+        top_lay.setSpacing(8)
 
         # Brand
         brand_row = QHBoxLayout()
@@ -91,14 +92,14 @@ class BayanMainWindow(QMainWindow):
         brand_row.addLayout(b_meta)
         top_lay.addLayout(brand_row)
 
-        # Pill Navigation (6 Modules: 5x Stufe 1 + Stufe 2 100 Comics)
+        # Pill Navigation (7 Modules: Stufe 1 + Stufe 2 Comics + Stufe B Nasreddin & Grammatik)
         nav_bar = QFrame()
         nav_bar.setObjectName("NavPillBar")
         nav_lay = QHBoxLayout(nav_bar)
         nav_lay.setContentsMargins(3, 3, 3, 3)
-        nav_lay.setSpacing(3)
+        nav_lay.setSpacing(2)
         self.nav_buttons: list[QPushButton] = []
-        for idx in range(6):
+        for idx in range(7):
             btn = QPushButton()
             btn.setProperty("class", "navTab")
             btn.clicked.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -107,7 +108,7 @@ class BayanMainWindow(QMainWindow):
         top_lay.addWidget(nav_bar, 1)
 
         # Right Controls: Mastery Pill, Slow Mode, Optional Network Toggle, Settings Gear, DE / عربي Switch
-        self.lbl_progress = QLabel("0/28 · 0/100 ✓")
+        self.lbl_progress = QLabel("0/28 · 0/100 · 0/30 ✓")
         self.lbl_progress.setProperty("class", "badgeTeal")
 
         self.chk_slow = QCheckBox()
@@ -121,7 +122,7 @@ class BayanMainWindow(QMainWindow):
 
         self.btn_settings = QPushButton("⚙")
         self.btn_settings.setProperty("class", "secondaryBtn")
-        self.btn_settings.setToolTip("Einstellungen · Stimme (Hugging Face) · Design · ZIP-Update (Ctrl+,)")
+        self.btn_settings.setToolTip("Einstellungen · Lokale Aussprache · Design · ZIP-Update (Ctrl+,)")
         self.btn_settings.setFixedWidth(36)
         self.btn_settings.clicked.connect(lambda: self.open_settings(0))
 
@@ -145,6 +146,7 @@ class BayanMainWindow(QMainWindow):
         self.view_quiz = QuizView(self.store, self.audio)
         self.view_studio = StudioView(self.store, self.audio)
         self.view_level2 = Level2View(self.store, self.audio)
+        self.view_levelb = LevelBView(self.store, self.audio)
 
         for v in (
             self.view_art,
@@ -153,13 +155,15 @@ class BayanMainWindow(QMainWindow):
             self.view_quiz,
             self.view_studio,
             self.view_level2,
+            self.view_levelb,
         ):
             self.stack.addWidget(v)
         outer.addWidget(self.stack, 1)
 
         # Status Footer
+        diag = self.audio.voice_diagnostics()
         self.statusBar().showMessage(
-            f"Bereit · Bayan v{get_version()} · Stimme: {self.audio.voice_engine.upper()} · Offline-First"
+            f"Bereit · Bayan v{get_version()} · 100 % Lokal-Sprachpaket ({diag['bundled_count']} MP3s vorinstalliert)"
         )
         self.audio.status_changed.connect(self.statusBar().showMessage)
         self.audio.playback_error.connect(self._on_audio_error)
@@ -173,6 +177,7 @@ class BayanMainWindow(QMainWindow):
         self.view_quiz.progress_changed.connect(self._update_progress_pill)
         self.view_studio.template_updated.connect(self._on_template_updated)
         self.view_level2.progress_changed.connect(self._update_progress_pill)
+        self.view_levelb.progress_changed.connect(self._update_progress_pill)
 
         self._apply_language()
         self._on_network_toggled(self.network_enabled)
@@ -259,6 +264,7 @@ class BayanMainWindow(QMainWindow):
             "4 · Üben & Quiz",
             "5 · Template & Medien",
             "6 · Stufe 2 (100 Comics & Sprüche)",
+            "7 · Stufe B (Grammatik & 30 Nasreddin-Anekdoten)",
         ]):
             act = QAction(label, self)
             act.triggered.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -376,10 +382,11 @@ class BayanMainWindow(QMainWindow):
             self,
             f"Über Bayan v{get_version()}",
             f"<b>Bayan (بَيَان) v{get_version()}</b><br>"
-            "Modernes Offline-First Python-Qt6-Lernprogramm für Arabisch.<br><br>"
+            "Modernes 100 % Offline-First Python-Qt6-Lernprogramm für Arabisch.<br><br>"
             "• <b>Stufe 1</b>: 28 Buchstaben, Artikulation, Karussell, Wortpaare, Quiz & Template-Studio<br>"
             "• <b>Stufe 2</b>: 100 animierte Comic-Dialoge, 100 berühmte Sprüche, Schreiben, Lückentext & 100-%-Check<br>"
-            f"• <b>Stimmen-Engine</b>: {self.audio.voice_engine} ({self.audio.hf_model}) · Cache: {d['cache_count']} Dateien<br>"
+            "• <b>Stufe B</b>: 6 langsame Grammatik-Lektionen & 30 animierte Mullah-Nasreddin-Anekdoten (جُحَا)<br>"
+            f"• <b>Lokales Sprachpaket</b>: {d['bundled_count']} vorinstallierte MP3-Aussprachen ({d['bundled_mb']} MB · 100 % lokal)<br>"
             "• <b>Updates</b>: Sicherer ZIP-Updater über <i>Datei → Aus ZIP-Datei aktualisieren…</i>",
         )
 
@@ -407,7 +414,7 @@ class BayanMainWindow(QMainWindow):
         self.btn_network.setText(tr(self.lang, "netOn" if self.network_enabled else "netOff"))
         self._update_menu_labels()
 
-        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2"]
+        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2", "navLevelB"]
         for btn, key in zip(self.nav_buttons, nav_keys):
             btn.setText(tr(self.lang, key))
 
@@ -418,6 +425,7 @@ class BayanMainWindow(QMainWindow):
             self.view_quiz,
             self.view_studio,
             self.view_level2,
+            self.view_levelb,
         ):
             v.set_language(self.lang)
 
@@ -442,16 +450,17 @@ class BayanMainWindow(QMainWindow):
         self.btn_network.style().polish(self.btn_network)
         self.view_studio.set_network_enabled(checked)
         self.statusBar().showMessage(
-            "Netzwerk-Option aktiviert (Hugging Face API, URL-Downloads & Web-Server verfügbar)"
+            "Netzwerk-Option aktiviert (URL-Downloads & Web-Server verfügbar)"
             if checked
-            else "Offline-Modus aktiv — kein Netzwerk erforderlich"
+            else "Offline-Modus aktiv — 100 % lokales Sprachpaket bereit"
         )
 
     def _update_progress_pill(self) -> None:
         prog = self.store.get_progress()
         m = len(prog.get("mastered_letters", []))
         s = len(prog.get("completed_stories", []))
-        self.lbl_progress.setText(f"{m}/28 · {s}/100 ✓")
+        b = len(prog.get("completed_nasreddin", []))
+        self.lbl_progress.setText(f"{m}/28 · {s}/100 · {b}/30 ✓")
 
     def _open_letter_in_carousel(self, letter_id: str, word_id: str) -> None:
         self.view_carousel.load_deck(CarouselFilterRequest(letter_ids=[letter_id]), jump_word_id=word_id)
@@ -472,6 +481,7 @@ class BayanMainWindow(QMainWindow):
         self.view_pairs.refresh()
         self.view_quiz.refresh_labels()
         self.view_level2.refresh()
+        self.view_levelb.refresh()
         self._update_progress_pill()
 
     def keyPressEvent(self, event: QKeyEvent) -> None:

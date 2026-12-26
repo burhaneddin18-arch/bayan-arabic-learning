@@ -43,11 +43,29 @@ from app.settings_store import load_settings
 from qt_app.i18n import resolve_media_path
 
 ROOT = Path(__file__).resolve().parent.parent
+BUNDLED_AUDIO_DIR = ROOT / "static" / "media" / "audio" / "bundled"
 TTS_CACHE_DIR = ROOT / "app" / "data" / "tts_cache"
 TEMP_DIR = Path(tempfile.gettempdir()) / "bayan_qt_audio_cache"
 
 # Cache loaded local Hugging Face pipeline in-process so repeat calls are instant
 _HF_LOCAL_CACHE: dict[str, tuple[Any, Any]] = {}
+
+
+def bundled_audio_key(text: str) -> str:
+    norm = " ".join((text or "").strip().split())
+    return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:12]
+
+
+def find_bundled_audio(text: str) -> Path | None:
+    """Return pre-bundled 100% local MP3/WAV file for text if present in static/media/audio/bundled/."""
+    if not BUNDLED_AUDIO_DIR.exists():
+        return None
+    key = bundled_audio_key(text)
+    for ext in (".mp3", ".wav", ".ogg"):
+        p = BUNDLED_AUDIO_DIR / f"ar_{key}{ext}"
+        if p.exists() and p.stat().st_size > 150:
+            return p
+    return None
 
 
 def find_espeak_binary() -> str | None:
@@ -457,7 +475,11 @@ class OfflineAudioEngine(QObject):
             pass
         cached_files = list(TTS_CACHE_DIR.glob("*.*")) if TTS_CACHE_DIR.exists() else []
         cache_kb = sum(f.stat().st_size for f in cached_files) / 1024.0
+        bundled_files = list(BUNDLED_AUDIO_DIR.glob("ar_*.*")) if BUNDLED_AUDIO_DIR.exists() else []
+        bundled_mb = sum(f.stat().st_size for f in bundled_files) / (1024.0 * 1024.0)
         return {
+            "bundled_count": len(bundled_files),
+            "bundled_mb": round(bundled_mb, 2),
             "espeak": bool(self.espeak_bin),
             "espeak_path": self.espeak_bin or "",
             "hf_local": has_hf_local,
@@ -521,18 +543,26 @@ class OfflineAudioEngine(QObject):
         self.player.play()
 
     def play_arabic(self, text: str, audio_url: str = "", *, slow: bool | None = None) -> None:
-        """Play saved audio or synthesize Arabic voice cleanly via Hugging Face / offline engine."""
+        """Play pre-bundled 100% local Arabic audio first, or fall back to local TTS / optional HF."""
         clean_text = (text or "").strip()
         if not clean_text:
             return
         use_slow = self.slow_mode if slow is None else slow
 
-        # 1. Custom/bundled local audio file always wins (instant & 100% offline)
+        # 1. Custom/saved per-word audio file always wins (instant & 100% offline)
         local_audio = resolve_media_path(audio_url)
         if local_audio and local_audio.exists():
             self.play_file(local_audio, slow=use_slow)
-            self.status_changed.emit(f"Audio: {local_audio.name}")
+            self.status_changed.emit(f"Audio (Lokal): {local_audio.name}")
             return
+
+        # 2. Pre-bundled 100% Local Audio Pack (ZERO download, ZERO external TTS needed!)
+        if self.voice_engine in ("auto", "bundled", "espeak", "system"):
+            bundled = find_bundled_audio(clean_text)
+            if bundled:
+                self.play_file(bundled, slow=use_slow)
+                self.status_changed.emit("Lokale Aussprache (100 % Offline-Sprachpaket)")
+                return
 
         # Cancel previous in-flight worker cleanly
         if self._active_worker and self._active_worker.isRunning():

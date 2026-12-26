@@ -148,11 +148,12 @@ class SettingsDialog(QDialog):
 
         self.cmb_engine = QComboBox()
         engines = [
-            ("auto", "Auto — Beste verfügbare Stimme (Empfohlen)"),
-            ("hf_api", "Hugging Face Neural API (Online + dauerhafter Offline-Cache)"),
-            ("hf_local", "Hugging Face Neural Lokal (facebook/mms-tts-ara · 100 % Offline)"),
+            ("auto", "Auto — Vorinstalliertes 100-%-Lokal-Sprachpaket (Empfohlen)"),
+            ("bundled", "Nur lokales Sprachpaket (100 % Offline · kein Download)"),
             ("espeak", "Offline espeak-ng (Arabisch lokal)"),
             ("system", "System-Stimme (Windows SAPI / macOS Majed)"),
+            ("hf_local", "Hugging Face Neural Lokal (facebook/mms-tts-ara)"),
+            ("hf_api", "Hugging Face Neural API (Online + Offline-Cache)"),
             ("gtts", "Optional Online gTTS (Google TTS)"),
         ]
         for key, label in engines:
@@ -411,13 +412,14 @@ class SettingsDialog(QDialog):
 
     def _refresh_diagnostics(self) -> None:
         d = self.audio.voice_diagnostics()
+        bc = d.get("bundled_count", 0)
+        bmb = d.get("bundled_mb", 0.0)
         lines = [
-            f"{'✓' if d['hf_local'] else '○'} Hugging Face Lokal (transformers/torch): {'Bereit (100 % Offline)' if d['hf_local'] else 'Nicht installiert (Button oben zum Laden)'}",
-            f"{'✓' if d['hf_api_ready'] else '○'} Hugging Face API: {'Netzwerk AN' if d['hf_api_ready'] else 'Netzwerk AUS (im Tab ZIP & Netzwerk aktivieren)'}"
-            + (" · Token gespeichert" if d["hf_has_token"] else " · ohne Token"),
-            f"{'✓' if d['espeak'] else '○'} Offline espeak-ng: {d['espeak_path'] if d['espeak'] else 'Nicht auf dem System gefunden'}",
-            f"{'✓' if d['os_native'] else '○'} System-Stimme (Windows SAPI / macOS): {'Verfügbar' if d['os_native'] else 'Linux (nutzt espeak-ng / Hugging Face)'}",
-            f"💾 Gespeicherter Offline-Audio-Cache: {d['cache_count']} Dateien ({d['cache_kb']} KB)",
+            f"{'✓' if bc > 0 else '○'} Vorinstalliertes 100-%-Lokal-Sprachpaket: {bc} arabische MP3-Aussprachen ({bmb} MB · kein Download nötig!)",
+            f"{'✓' if d['espeak'] else '○'} Offline espeak-ng: {d['espeak_path'] if d['espeak'] else 'Optional (nicht erforderlich dank lokalem Sprachpaket)'}",
+            f"{'✓' if d['os_native'] else '○'} System-Stimme (Windows SAPI / macOS): {'Verfügbar' if d['os_native'] else 'Linux'}",
+            f"{'✓' if d['hf_local'] else '○'} Hugging Face Lokal (optional): {'Bereit' if d['hf_local'] else 'Optional über Button oben'}",
+            f"💾 Zusätzlicher Offline-Audio-Cache: {d['cache_count']} Dateien ({d['cache_kb']} KB)",
         ]
         self.lbl_diag.setText("\n".join(lines))
 

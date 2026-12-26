@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bayan-arabic"
-version = "5.0.0"
-description = "Bayan (بيان) — Modernes Offline-First Python Qt6 Arabisch-Lernprogramm (Stufe 1 & 2: 100 Comic-Dialoge, berühmte Sprüche, Hugging Face Stimme & ZIP-Updater)"
+version = "6.0.0"
+description = "Bayan (بيان) — 100 % Offline-First Python Qt6 Arabisch-Lernprogramm (Stufe 1, Stufe 2 & Stufe B: Grammatik mit 30 Mullah-Nasreddin-Anekdoten + vorinstalliertes lokales Sprachpaket)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
