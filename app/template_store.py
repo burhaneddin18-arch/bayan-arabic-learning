@@ -21,6 +21,7 @@ DATA_DIR = ROOT / "app" / "data"
 DEFAULT_TEMPLATE_PATH = DATA_DIR / "arabic_level1_template.json"
 LEVEL2_STORIES_PATH = DATA_DIR / "arabic_level2_stories.json"
 LEVELB_NASREDDIN_PATH = DATA_DIR / "arabic_levelb_nasreddin.json"
+LEVELC_IBNAQIL_PATH = DATA_DIR / "arabic_levelc_ibn_aqil.json"
 PROGRESS_PATH = DATA_DIR / "progress.json"
 CUSTOM_TEMPLATES_DIR = DATA_DIR / "custom_templates"
 
@@ -44,6 +45,7 @@ class TemplateStore:
         self._data: dict[str, Any] = self._load_from_disk()
         self._level2: dict[str, Any] = self._load_level2_from_disk()
         self._levelb: dict[str, Any] = self._load_levelb_from_disk()
+        self._levelc: dict[str, Any] = self._load_levelc_from_disk()
         self._progress: dict[str, Any] = self._load_progress()
 
     def _load_from_disk(self) -> dict[str, Any]:
@@ -57,7 +59,7 @@ class TemplateStore:
                 return json.loads(LEVEL2_STORIES_PATH.read_text(encoding="utf-8"))
             except Exception:
                 pass
-        return {"id": "arabic-level-2-comics-100", "version": "6.0.0", "themes": [], "stories": []}
+        return {"id": "arabic-level-2-comics-100", "version": "7.0.0", "themes": [], "stories": []}
 
     def _load_levelb_from_disk(self) -> dict[str, Any]:
         if LEVELB_NASREDDIN_PATH.exists():
@@ -65,12 +67,21 @@ class TemplateStore:
                 return json.loads(LEVELB_NASREDDIN_PATH.read_text(encoding="utf-8"))
             except Exception:
                 pass
-        return {"id": "arabic-level-b-nasreddin-30", "version": "6.0.0", "units": [], "anecdotes": []}
+        return {"id": "arabic-level-b-nasreddin-30", "version": "7.0.0", "units": [], "anecdotes": []}
+
+    def _load_levelc_from_disk(self) -> dict[str, Any]:
+        if LEVELC_IBNAQIL_PATH.exists():
+            try:
+                return json.loads(LEVELC_IBNAQIL_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        return {"id": "arabic-level-c-ibn-aqil-alfiyya-68", "version": "7.0.0", "parts": [], "chapters": []}
 
     def reload(self) -> None:
         self._data = self._load_from_disk()
         self._level2 = self._load_level2_from_disk()
         self._levelb = self._load_levelb_from_disk()
+        self._levelc = self._load_levelc_from_disk()
         self._progress = self._load_progress()
 
     def _load_progress(self) -> dict[str, Any]:
@@ -79,6 +90,7 @@ class TemplateStore:
                 data = json.loads(PROGRESS_PATH.read_text(encoding="utf-8"))
                 data.setdefault("completed_stories", [])
                 data.setdefault("completed_nasreddin", [])
+                data.setdefault("completed_ibnaqil", [])
                 return data
             except Exception:
                 pass
@@ -87,6 +99,7 @@ class TemplateStore:
             "mastered_words": [],
             "completed_stories": [],
             "completed_nasreddin": [],
+            "completed_ibnaqil": [],
             "quiz_correct": 0,
             "quiz_total": 0,
         }
@@ -94,6 +107,7 @@ class TemplateStore:
     def get_progress(self) -> dict[str, Any]:
         self._progress.setdefault("completed_stories", [])
         self._progress.setdefault("completed_nasreddin", [])
+        self._progress.setdefault("completed_ibnaqil", [])
         return self._progress
 
     def save_progress(self, req: ProgressUpdateRequest) -> dict[str, Any]:
@@ -107,11 +121,17 @@ class TemplateStore:
             if req.completed_nasreddin is not None
             else sorted(set(self._progress.get("completed_nasreddin", [])))
         )
+        ibnaqil = (
+            sorted(set(req.completed_ibnaqil))
+            if req.completed_ibnaqil is not None
+            else sorted(set(self._progress.get("completed_ibnaqil", [])))
+        )
         self._progress = {
             "mastered_letters": sorted(set(req.mastered_letters)),
             "mastered_words": sorted(set(req.mastered_words)),
             "completed_stories": stories,
             "completed_nasreddin": nasreddin,
+            "completed_ibnaqil": ibnaqil,
             "quiz_correct": max(0, req.quiz_correct),
             "quiz_total": max(0, req.quiz_total),
         }
@@ -135,6 +155,9 @@ class TemplateStore:
 
     def get_levelb_nasreddin(self) -> dict[str, Any]:
         return self._levelb
+
+    def get_levelc_ibnaqil(self) -> dict[str, Any]:
+        return self._levelc
 
     def list_templates(self) -> list[dict[str, str]]:
         templates = [

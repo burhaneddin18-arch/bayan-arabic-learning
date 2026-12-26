@@ -68,6 +68,7 @@ async def health() -> dict[str, Any]:
     tpl = store.get_template()
     l2 = store.get_level2_stories()
     lb = store.get_levelb_nasreddin()
+    lc = store.get_levelc_ibnaqil()
     letters = tpl.get("letters", [])
     return {
         "status": "ok",
@@ -80,6 +81,7 @@ async def health() -> dict[str, Any]:
         "word_pairs_count": len(tpl.get("word_pairs", [])),
         "level2_stories_count": len(l2.get("stories", [])),
         "levelb_anecdotes_count": len(lb.get("anecdotes", [])),
+        "levelc_chapters_count": len(lc.get("chapters", [])),
         "progress": store.get_progress(),
         "backups_count": len(list_backups()),
         "capabilities": detect_tts_capabilities(),
@@ -99,6 +101,11 @@ async def get_level2_stories() -> dict[str, Any]:
 @app.get("/api/levelb/nasreddin")
 async def get_levelb_nasreddin() -> dict[str, Any]:
     return store.get_levelb_nasreddin()
+
+
+@app.get("/api/levelc/ibnaqil")
+async def get_levelc_ibnaqil() -> dict[str, Any]:
+    return store.get_levelc_ibnaqil()
 
 
 @app.get("/api/progress")

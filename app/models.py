@@ -66,6 +66,7 @@ class ProgressUpdateRequest(BaseModel):
     mastered_words: list[str] = Field(default_factory=list)
     completed_stories: list[str] | None = None
     completed_nasreddin: list[str] | None = None
+    completed_ibnaqil: list[str] | None = None
     quiz_correct: int = 0
     quiz_total: int = 0
 

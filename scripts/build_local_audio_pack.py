@@ -115,6 +115,30 @@ def collect_all_arabic_texts() -> list[str]:
                 if 0 <= ci < len(opts):
                     texts.add(str(opts[ci]))
 
+    # 4. Level C (Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik — 68 chapters, verses, Schawāhid, Iʿrāb)
+    lc_path = DATA_DIR / "arabic_levelc_ibn_aqil.json"
+    if lc_path.exists():
+        lc = json.loads(lc_path.read_text(encoding="utf-8"))
+        for ch in lc.get("chapters", []):
+            if ch.get("title_ar"):
+                texts.add(str(ch["title_ar"]))
+            for vs in ch.get("verses", []):
+                for k in ("ar_full", "ar_sadr", "ar_ajuz"):
+                    if vs.get(k):
+                        texts.add(str(vs[k]))
+            for sh in ch.get("shawahid", []):
+                if sh.get("ar"):
+                    texts.add(str(sh["ar"]))
+            for blk in ch.get("irab_blocks", []):
+                w = str(blk.get("word_ar", "")).strip()
+                if w and "⟹" not in w and not w.startswith("("):
+                    texts.add(w)
+            for cl in ch.get("verse_cloze", []):
+                if cl.get("verse_ar_blank") and cl.get("answer"):
+                    texts.add(cl["verse_ar_blank"].replace("______", cl["answer"]))
+                if cl.get("answer"):
+                    texts.add(str(cl["answer"]))
+
     # Normalize & deduplicate by exact hash key
     by_key: dict[str, str] = {}
     for t in texts:

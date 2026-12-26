@@ -33,13 +33,14 @@ from qt_app.views.articulation_view import ArticulationView
 from qt_app.views.carousel_view import CarouselView
 from qt_app.views.level2_view import Level2View
 from qt_app.views.levelb_view import LevelBView
+from qt_app.views.levelc_view import LevelCView
 from qt_app.views.pairs_view import PairsView
 from qt_app.views.quiz_view import QuizView
 from qt_app.views.studio_view import StudioView
 
 
 class BayanMainWindow(QMainWindow):
-    """Primary desktop window hosting all 7 Arabic learning modules (Stufe 1, 2 & B) + Top Menu Bar."""
+    """Primary desktop window hosting all 8 Arabic learning modules (Stufe 1, 2, B & C) + Top Menu Bar."""
 
     def __init__(self, initial_lang: str | None = None, enable_network: bool | None = None) -> None:
         super().__init__()
@@ -54,8 +55,8 @@ class BayanMainWindow(QMainWindow):
         self.audio = OfflineAudioEngine(self)
         self.audio.network_enabled = self.network_enabled
 
-        self.setMinimumSize(1200, 760)
-        self.resize(1380, 860)
+        self.setMinimumSize(1240, 760)
+        self.resize(1400, 880)
         self.setStyleSheet(get_stylesheet(self.theme_name))
 
         # ==================== TOP MENU BAR (Datei, Einstellungen, Ansicht, Hilfe) ====================
@@ -72,12 +73,12 @@ class BayanMainWindow(QMainWindow):
         top_bar = QFrame()
         top_bar.setObjectName("TopBar")
         top_lay = QHBoxLayout(top_bar)
-        top_lay.setContentsMargins(14, 9, 14, 9)
-        top_lay.setSpacing(8)
+        top_lay.setContentsMargins(12, 8, 12, 8)
+        top_lay.setSpacing(6)
 
         # Brand
         brand_row = QHBoxLayout()
-        brand_row.setSpacing(8)
+        brand_row.setSpacing(7)
         self.lbl_glyph = QLabel("بَيَان")
         self.lbl_glyph.setObjectName("BrandGlyph")
         b_meta = QVBoxLayout()
@@ -92,14 +93,14 @@ class BayanMainWindow(QMainWindow):
         brand_row.addLayout(b_meta)
         top_lay.addLayout(brand_row)
 
-        # Pill Navigation (7 Modules: Stufe 1 + Stufe 2 Comics + Stufe B Nasreddin & Grammatik)
+        # Pill Navigation (8 Modules: Stufe 1 + Stufe 2 Comics + Stufe B Nasreddin + Stufe C Ibn ʿAqīl)
         nav_bar = QFrame()
         nav_bar.setObjectName("NavPillBar")
         nav_lay = QHBoxLayout(nav_bar)
         nav_lay.setContentsMargins(3, 3, 3, 3)
         nav_lay.setSpacing(2)
         self.nav_buttons: list[QPushButton] = []
-        for idx in range(7):
+        for idx in range(8):
             btn = QPushButton()
             btn.setProperty("class", "navTab")
             btn.clicked.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -108,7 +109,7 @@ class BayanMainWindow(QMainWindow):
         top_lay.addWidget(nav_bar, 1)
 
         # Right Controls: Mastery Pill, Slow Mode, Optional Network Toggle, Settings Gear, DE / عربي Switch
-        self.lbl_progress = QLabel("0/28 · 0/100 · 0/30 ✓")
+        self.lbl_progress = QLabel("0/28 · 0/100 · 0/30 · 0/68 ✓")
         self.lbl_progress.setProperty("class", "badgeTeal")
 
         self.chk_slow = QCheckBox()
@@ -147,6 +148,7 @@ class BayanMainWindow(QMainWindow):
         self.view_studio = StudioView(self.store, self.audio)
         self.view_level2 = Level2View(self.store, self.audio)
         self.view_levelb = LevelBView(self.store, self.audio)
+        self.view_levelc = LevelCView(self.store, self.audio)
 
         for v in (
             self.view_art,
@@ -156,6 +158,7 @@ class BayanMainWindow(QMainWindow):
             self.view_studio,
             self.view_level2,
             self.view_levelb,
+            self.view_levelc,
         ):
             self.stack.addWidget(v)
         outer.addWidget(self.stack, 1)
@@ -178,6 +181,7 @@ class BayanMainWindow(QMainWindow):
         self.view_studio.template_updated.connect(self._on_template_updated)
         self.view_level2.progress_changed.connect(self._update_progress_pill)
         self.view_levelb.progress_changed.connect(self._update_progress_pill)
+        self.view_levelc.progress_changed.connect(self._update_progress_pill)
 
         self._apply_language()
         self._on_network_toggled(self.network_enabled)
@@ -258,13 +262,14 @@ class BayanMainWindow(QMainWindow):
         # 3. Ansicht (Quick Jump to Modules)
         self.menu_view = mb.addMenu("Ansicht")
         for idx, label in enumerate([
-            "1 · Artikulation & Schreiben",
+            "1 · Artikulation && Schreiben",
             "2 · Großbild-Karussell",
-            "3 · Wortpaare & Gruppen",
-            "4 · Üben & Quiz",
-            "5 · Template & Medien",
-            "6 · Stufe 2 (100 Comics & Sprüche)",
-            "7 · Stufe B (Grammatik & 30 Nasreddin-Anekdoten)",
+            "3 · Wortpaare && Gruppen",
+            "4 · Üben && Quiz",
+            "5 · Template && Medien",
+            "6 · Stufe 2 (100 Comics && Sprüche)",
+            "7 · Stufe B (Grammatik && 30 Nasreddin-Anekdoten)",
+            "8 · Stufe C (Sharḥ Ibn ʿAqīl · 68 Kapitel · Alfiyya)",
         ]):
             act = QAction(label, self)
             act.triggered.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -386,6 +391,7 @@ class BayanMainWindow(QMainWindow):
             "• <b>Stufe 1</b>: 28 Buchstaben, Artikulation, Karussell, Wortpaare, Quiz & Template-Studio<br>"
             "• <b>Stufe 2</b>: 100 animierte Comic-Dialoge, 100 berühmte Sprüche, Schreiben, Lückentext & 100-%-Check<br>"
             "• <b>Stufe B</b>: 6 langsame Grammatik-Lektionen & 30 animierte Mullah-Nasreddin-Anekdoten (جُحَا)<br>"
+            "• <b>Stufe C</b>: Komplettes Werk <i>Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik</i> (12 Teile · 68 Kapitel · 134 Verse · Majlis- & Iʿrāb-Animationen)<br>"
             f"• <b>Lokales Sprachpaket</b>: {d['bundled_count']} vorinstallierte MP3-Aussprachen ({d['bundled_mb']} MB · 100 % lokal)<br>"
             "• <b>Updates</b>: Sicherer ZIP-Updater über <i>Datei → Aus ZIP-Datei aktualisieren…</i>",
         )
@@ -414,7 +420,7 @@ class BayanMainWindow(QMainWindow):
         self.btn_network.setText(tr(self.lang, "netOn" if self.network_enabled else "netOff"))
         self._update_menu_labels()
 
-        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2", "navLevelB"]
+        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2", "navLevelB", "navLevelC"]
         for btn, key in zip(self.nav_buttons, nav_keys):
             btn.setText(tr(self.lang, key))
 
@@ -426,6 +432,7 @@ class BayanMainWindow(QMainWindow):
             self.view_studio,
             self.view_level2,
             self.view_levelb,
+            self.view_levelc,
         ):
             v.set_language(self.lang)
 
@@ -460,7 +467,8 @@ class BayanMainWindow(QMainWindow):
         m = len(prog.get("mastered_letters", []))
         s = len(prog.get("completed_stories", []))
         b = len(prog.get("completed_nasreddin", []))
-        self.lbl_progress.setText(f"{m}/28 · {s}/100 · {b}/30 ✓")
+        c = len(prog.get("completed_ibnaqil", []))
+        self.lbl_progress.setText(f"{m}/28 · {s}/100 · {b}/30 · {c}/68 ✓")
 
     def _open_letter_in_carousel(self, letter_id: str, word_id: str) -> None:
         self.view_carousel.load_deck(CarouselFilterRequest(letter_ids=[letter_id]), jump_word_id=word_id)
@@ -482,6 +490,7 @@ class BayanMainWindow(QMainWindow):
         self.view_quiz.refresh_labels()
         self.view_level2.refresh()
         self.view_levelb.refresh()
+        self.view_levelc.refresh()
         self._update_progress_pill()
 
     def keyPressEvent(self, event: QKeyEvent) -> None:

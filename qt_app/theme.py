@@ -177,7 +177,7 @@ QPushButton[class="navTab"] {{
     background: transparent;
     border: none;
     border-radius: 14px;
-    padding: 6px 9px;
+    padding: 5px 7px;
     color: {p['nav_text']};
     font-weight: 600;
     font-size: 12px;
