@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 from app.models import ProgressUpdateRequest
 from app.template_store import TemplateStore
 from qt_app.audio_engine import OfflineAudioEngine
+from qt_app.grammar_mindmap import GrammarMindmapWidget
 from qt_app.i18n import tr
 from qt_app.ibn_aqil_animation import IRAB_COLORS, IbnAqilAnimationWidget
 
@@ -189,14 +190,14 @@ class LevelCView(QWidget):
         self.anim.clicked.connect(self._play_all_verses)
         st_lay.addWidget(self.anim)
 
-        # 4 Guided Sub-Tabs
+        # 5 Guided Sub-Tabs (A Verses · B Deep Sharḥ · C Grammar Mindmap · D Iʿrāb · E 100% Training)
         sub_bar = QFrame()
         sub_bar.setObjectName("NavPillBar")
         sub_lay = QHBoxLayout(sub_bar)
         sub_lay.setContentsMargins(4, 4, 4, 4)
-        sub_lay.setSpacing(4)
+        sub_lay.setSpacing(3)
         self.sub_buttons: list[QPushButton] = []
-        for idx in range(4):
+        for idx in range(5):
             b = QPushButton()
             b.setProperty("class", "navTab")
             b.clicked.connect(lambda _=False, i=idx: self._switch_subtab(i))
@@ -207,6 +208,7 @@ class LevelCView(QWidget):
         self.sub_stack = QStackedWidget()
         self.sub_stack.addWidget(self._build_tab_verses())
         self.sub_stack.addWidget(self._build_tab_sharh())
+        self.sub_stack.addWidget(self._build_tab_mindmap())
         self.sub_stack.addWidget(self._build_tab_irab())
         self.sub_stack.addWidget(self._build_tab_training())
         st_lay.addWidget(self.sub_stack, 1)
@@ -264,7 +266,7 @@ class LevelCView(QWidget):
         lay.addLayout(foot)
         return page
 
-    # ------------------------------------------------------------------ Sub-Tab B: Ibn ʿAqīl Commentary & Schawāhid
+    # ------------------------------------------------------------------ Sub-Tab B: Deep Ibn ʿAqīl Commentary
     def _build_tab_sharh(self) -> QWidget:
         page = QWidget()
         lay = QVBoxLayout(page)
@@ -275,21 +277,86 @@ class LevelCView(QWidget):
         scroll.setWidgetResizable(True)
         self._sharh_body = QWidget()
         self._sharh_lay = QVBoxLayout(self._sharh_body)
-        self._sharh_lay.setContentsMargins(6, 6, 6, 14)
-        self._sharh_lay.setSpacing(10)
+        self._sharh_lay.setContentsMargins(6, 6, 6, 16)
+        self._sharh_lay.setSpacing(12)
         scroll.setWidget(self._sharh_body)
         lay.addWidget(scroll, 1)
 
         foot = QHBoxLayout()
         foot.addStretch(1)
-        self.btn_go_irab = QPushButton()
-        self.btn_go_irab.setProperty("class", "tealBtn")
-        self.btn_go_irab.clicked.connect(lambda: self._switch_subtab(2))
-        foot.addWidget(self.btn_go_irab)
+        self.btn_go_mindmap = QPushButton()
+        self.btn_go_mindmap.setProperty("class", "tealBtn")
+        self.btn_go_mindmap.clicked.connect(lambda: self._switch_subtab(2))
+        foot.addWidget(self.btn_go_mindmap)
         lay.addLayout(foot)
         return page
 
-    # ------------------------------------------------------------------ Sub-Tab C: Interactive Iʿrāb & Grammar Animation
+    # ------------------------------------------------------------------ Sub-Tab C: Interactive Grammar Mindmap
+    def _build_tab_mindmap(self) -> QWidget:
+        page = QWidget()
+        lay = QVBoxLayout(page)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(8)
+
+        bar = QHBoxLayout()
+        bar.setSpacing(8)
+        self.btn_mm_chapter = QPushButton()
+        self.btn_mm_chapter.setProperty("class", "pillBtn")
+        self.btn_mm_chapter.clicked.connect(lambda: self._set_mindmap_view("chapter"))
+
+        self.btn_mm_overview = QPushButton()
+        self.btn_mm_overview.setProperty("class", "pillBtn")
+        self.btn_mm_overview.clicked.connect(lambda: self._set_mindmap_view("overview"))
+
+        self.lbl_mm_hint = QLabel()
+        self.lbl_mm_hint.setProperty("class", "muted")
+
+        bar.addWidget(self.btn_mm_chapter)
+        bar.addWidget(self.btn_mm_overview)
+        bar.addSpacing(8)
+        bar.addWidget(self.lbl_mm_hint, 1)
+        lay.addLayout(bar)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        self.mindmap = GrammarMindmapWidget()
+        self.mindmap.node_selected.connect(self._on_mindmap_node_selected)
+        self.mindmap.part_selected.connect(self._on_mindmap_part_selected)
+        scroll.setWidget(self.mindmap)
+        lay.addWidget(scroll, 1)
+
+        # Inspector card for clicked Mindmap node
+        self.mm_inspector = QFrame()
+        self.mm_inspector.setProperty("class", "card")
+        ins_lay = QHBoxLayout(self.mm_inspector)
+        ins_lay.setContentsMargins(14, 8, 14, 8)
+        ins_lay.setSpacing(10)
+        self.lbl_mm_sel_badge = QLabel("🧠")
+        self.lbl_mm_sel_badge.setProperty("class", "badgeCedar")
+        self.lbl_mm_sel_text = QLabel()
+        self.lbl_mm_sel_text.setWordWrap(True)
+        self.btn_mm_speak = QPushButton("🔊")
+        self.btn_mm_speak.setProperty("class", "secondaryBtn")
+        self.btn_mm_speak.setFixedWidth(46)
+        self.btn_mm_speak.clicked.connect(self._speak_selected_mm_node)
+        self._last_mm_ar: str = ""
+        ins_lay.addWidget(self.lbl_mm_sel_badge)
+        ins_lay.addWidget(self.lbl_mm_sel_text, 1)
+        ins_lay.addWidget(self.btn_mm_speak)
+        lay.addWidget(self.mm_inspector)
+
+        foot = QHBoxLayout()
+        foot.addStretch(1)
+        self.btn_go_irab = QPushButton()
+        self.btn_go_irab.setProperty("class", "tealBtn")
+        self.btn_go_irab.clicked.connect(lambda: self._switch_subtab(3))
+        foot.addWidget(self.btn_go_irab)
+        lay.addLayout(foot)
+
+        self._mm_view = "chapter"
+        return page
+
+    # ------------------------------------------------------------------ Sub-Tab D: Interactive Iʿrāb & Grammar Animation
     def _build_tab_irab(self) -> QWidget:
         page = QWidget()
         lay = QVBoxLayout(page)
@@ -322,7 +389,7 @@ class LevelCView(QWidget):
         foot.addStretch(1)
         self.btn_go_train = QPushButton()
         self.btn_go_train.setProperty("class", "tealBtn")
-        self.btn_go_train.clicked.connect(lambda: self._switch_subtab(3))
+        self.btn_go_train.clicked.connect(lambda: self._switch_subtab(4))
         foot.addWidget(self.btn_go_train)
         lay.addLayout(foot)
         return page
@@ -438,9 +505,13 @@ class LevelCView(QWidget):
         if self._current:
             self.select_chapter(self._current["id"])
 
+    def set_dark_mode(self, dark: bool) -> None:
+        self.mindmap.set_dark_mode(dark)
+
     def set_language(self, lang: str) -> None:
         self.lang = lang
         self.anim.set_language(lang)
+        self.mindmap.set_language(lang)
 
         self.lbl_sb_title.setText(tr(lang, "lcSidebarTitle"))
         self.inp_search.setPlaceholderText(tr(lang, "lcSearchPlaceholder"))
@@ -455,7 +526,7 @@ class LevelCView(QWidget):
         self.btn_mode_irab.setText(tr(lang, "lcModeIrab"))
         self.btn_anim_toggle.setText(tr(lang, "lcAnimPause" if self.anim.is_playing() else "lcAnimPlay"))
 
-        sub_keys = ("lcSubVerses", "lcSubSharh", "lcSubIrab", "lcSubTrain")
+        sub_keys = ("lcSubVerses", "lcSubSharh", "lcSubMindmap", "lcSubIrab", "lcSubTrain")
         for b, k in zip(self.sub_buttons, sub_keys):
             b.setText(tr(lang, k))
 
@@ -464,6 +535,10 @@ class LevelCView(QWidget):
         self.chk_latin.setText(tr(lang, "l2ShowLatin"))
         self.chk_german.setText(tr(lang, "l2ShowGerman"))
         self.btn_go_sharh.setText(tr(lang, "lcGoSharh"))
+        self.btn_go_mindmap.setText(tr(lang, "lcGoMindmap"))
+        self.btn_mm_chapter.setText(tr(lang, "lcMindmapChapter"))
+        self.btn_mm_overview.setText(tr(lang, "lcMindmapOverview"))
+        self.lbl_mm_hint.setText(tr(lang, "lcMindmapHint"))
         self.btn_go_irab.setText(tr(lang, "lcGoIrab"))
         self.btn_trigger_anim.setText(tr(lang, "lcTriggerAnim"))
         self.btn_go_train.setText(tr(lang, "lcGoTrain"))
@@ -588,11 +663,13 @@ class LevelCView(QWidget):
     def _switch_subtab(self, index: int) -> None:
         self._active_subtab = index
         self.sub_stack.setCurrentIndex(index)
+        # Give the Mindmap full stage height so the entire tree is visible at once!
+        self.anim.setVisible(index != 2)
         for i, b in enumerate(self.sub_buttons):
             b.setProperty("active", "true" if i == index else "false")
             b.style().unpolish(b)
             b.style().polish(b)
-        if index == 2:
+        if index == 3:
             self.anim.trigger_rule_demo()
 
     # ------------------------------------------------------------------ Chapter Selection
@@ -638,6 +715,7 @@ class LevelCView(QWidget):
         self._update_header_badges()
         self._render_verses()
         self._render_sharh()
+        self._render_mindmap()
         self._render_irab()
         self._render_training()
 
@@ -768,29 +846,29 @@ class LevelCView(QWidget):
         self._seq_timer.stop()
         self._play_queue.clear()
 
-    # ------------------------------------------------------------------ Render B: Ibn ʿAqīl Sharḥ & Schawāhid
+    # ------------------------------------------------------------------ Render B: Deep Ibn ʿAqīl Sharḥ & Schawāhid
     def _render_sharh(self) -> None:
         self._clear_layout(self._sharh_lay)
         if not self._current:
             return
         ch = self._current
         sh = ch.get("sharh", {})
-        total_h = 20
+        total_h = 24
 
-        # 1. Main Ibn ʿAqīl Commentary Card
+        # 1. Main Ibn ʿAqīl Commentary Card (Overview & Classical Arabic Text)
         c1 = QFrame()
         c1.setProperty("class", "card")
         c1_lay = QVBoxLayout(c1)
-        c1_lay.setContentsMargins(16, 12, 16, 12)
+        c1_lay.setContentsMargins(16, 14, 16, 14)
         c1_lay.setSpacing(8)
-        t1 = QLabel("📖 " + ("شَرْحُ الإِمَامِ ابْنِ عَقِيلٍ" if self.lang == "ar" else "Ibn ʿAqīls Erläuterung (الشَّرْحُ)"))
+        t1 = QLabel("📖 " + ("١. الشَّرْحُ الأَسَاسِيُّ لِلْإِمَامِ ابْنِ عَقِيلٍ" if self.lang == "ar" else "1. Ibn ʿAqīls Haupt-Erläuterung (الشَّرْحُ الأَسَاسِيُّ)"))
         t1.setProperty("class", "h2")
         c1_lay.addWidget(t1)
 
         if self.lang != "ar":
             lbl_de = QLabel(sh.get("summary_de", ""))
             lbl_de.setWordWrap(True)
-            lbl_de.setStyleSheet("font-size: 13px; line-height: 1.45;")
+            lbl_de.setStyleSheet("font-size: 13px; line-height: 1.5;")
             c1_lay.addWidget(lbl_de)
 
         lbl_ar = QLabel(sh.get("summary_ar", ""))
@@ -798,31 +876,154 @@ class LevelCView(QWidget):
         lbl_ar.setWordWrap(True)
         lbl_ar.setAlignment(Qt.AlignmentFlag.AlignRight)
         c1_lay.addWidget(lbl_ar)
-        c1.setMinimumHeight(148)
+        c1.setMinimumHeight(168)
         self._sharh_lay.addWidget(c1)
-        total_h += 160
+        total_h += 182
 
-        # 2. Golden Rule Box
+        # 2. Verse-by-Verse Detailed Interpretation (تفسير الأبيات بالتفصيل)
+        v_comms = sh.get("verse_commentary", [])
+        if v_comms:
+            vc_card = QFrame()
+            vc_card.setProperty("class", "card")
+            vc_lay = QVBoxLayout(vc_card)
+            vc_lay.setContentsMargins(16, 14, 16, 14)
+            vc_lay.setSpacing(10)
+            vt = QLabel("🖋 " + ("٢. تَفْسِيرُ الأَبْيَاتِ بِالتَّفْصِيلِ (بَيْتًا بَيْتًا)" if self.lang == "ar" else "2. Ausführliche Vers-für-Vers-Auslegung (تَفْسِيرُ الأَبْيَاتِ)"))
+            vt.setProperty("class", "h2")
+            vc_lay.addWidget(vt)
+            vc_h = 54
+            for vc in v_comms:
+                box = QFrame()
+                box.setProperty("class", "softBox")
+                bl = QVBoxLayout(box)
+                bl.setContentsMargins(12, 10, 12, 10)
+                bl.setSpacing(5)
+                vh = QLabel(f"بَيْتٌ {vc['verse_num']}:  {vc['ar_sadr']}  ✦  {vc['ar_ajuz']}")
+                vh.setFont(QFont("Amiri", 15, QFont.Weight.Bold))
+                vh.setWordWrap(True)
+                vh.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                bl.addWidget(vh)
+
+                if self.lang != "ar":
+                    vd = QLabel(vc.get("explain_de", ""))
+                    vd.setWordWrap(True)
+                    vd.setStyleSheet("font-size: 13px; line-height: 1.48;")
+                    bl.addWidget(vd)
+
+                va = QLabel(vc.get("explain_ar", ""))
+                va.setFont(QFont("Amiri", 14))
+                va.setWordWrap(True)
+                va.setAlignment(Qt.AlignmentFlag.AlignRight)
+                va.setProperty("class", "muted")
+                bl.addWidget(va)
+                box.setMinimumHeight(148)
+                vc_lay.addWidget(box)
+                vc_h += 160
+            vc_card.setMinimumHeight(vc_h)
+            self._sharh_lay.addWidget(vc_card)
+            total_h += vc_h + 14
+
+        # 3. Grammatical Deep Architecture & Rationale (البنية النحوية والعلل)
+        if sh.get("deep_logic_de") or sh.get("deep_logic_ar"):
+            dl_card = QFrame()
+            dl_card.setProperty("class", "card")
+            dl_lay = QVBoxLayout(dl_card)
+            dl_lay.setContentsMargins(16, 14, 16, 14)
+            dl_lay.setSpacing(8)
+            dt = QLabel("🏛 " + ("٣. البِنْيَةُ النَّحْوِيَّةُ وَسِرُّ القَاعِدَةِ" if self.lang == "ar" else "3. Grammatische Tiefenanalyse & System-Zusammenhang"))
+            dt.setProperty("class", "h2")
+            dl_lay.addWidget(dt)
+
+            if self.lang != "ar" and sh.get("deep_logic_de"):
+                d_de = QLabel(sh["deep_logic_de"])
+                d_de.setWordWrap(True)
+                d_de.setStyleSheet("font-size: 13px; line-height: 1.52;")
+                dl_lay.addWidget(d_de)
+            if sh.get("deep_logic_ar"):
+                d_ar = QLabel(sh["deep_logic_ar"])
+                d_ar.setFont(QFont("Amiri", 14))
+                d_ar.setWordWrap(True)
+                d_ar.setAlignment(Qt.AlignmentFlag.AlignRight)
+                d_ar.setProperty("class", "muted")
+                dl_lay.addWidget(d_ar)
+            dl_card.setMinimumHeight(196)
+            self._sharh_lay.addWidget(dl_card)
+            total_h += 210
+
+        # 4. Golden Rule Box + Pitfall & Practical Reading Tip
         rule_card = QFrame()
         rule_card.setObjectName("RuleCardC")
         rule_card.setStyleSheet(
             "QFrame#RuleCardC { background: #FEF3C7; border: 1.5px solid #D97706; border-radius: 14px; }"
         )
         r_lay = QVBoxLayout(rule_card)
-        r_lay.setContentsMargins(14, 10, 14, 10)
-        r_lay.setSpacing(4)
-        rt = QLabel("★ " + ("القَاعِدَةُ الذَّهَبِيَّةُ" if self.lang == "ar" else "Goldene Merkregel (Ibn ʿAqīl)"))
+        r_lay.setContentsMargins(15, 11, 15, 11)
+        r_lay.setSpacing(5)
+        rt = QLabel("★ " + ("٤. القَاعِدَةُ الذَّهَبِيَّةُ (خُلَاصَةُ ابْنِ عَقِيلٍ)" if self.lang == "ar" else "4. Goldene Merkregel (Ibn ʿAqīl)"))
         rt.setStyleSheet("color: #92400E; font-weight: 800; font-size: 12px; border: none; background: transparent;")
         r_txt = QLabel(sh.get("key_rule_ar", "") if self.lang == "ar" else f"{sh.get('key_rule_de', '')}\n{sh.get('key_rule_ar', '')}")
         r_txt.setWordWrap(True)
         r_txt.setStyleSheet("color: #78350F; font-size: 13px; font-weight: 600; border: none; background: transparent;")
         r_lay.addWidget(rt)
         r_lay.addWidget(r_txt)
-        rule_card.setMinimumHeight(88)
+        rule_card.setMinimumHeight(96)
         self._sharh_lay.addWidget(rule_card)
-        total_h += 100
+        total_h += 108
 
-        # 3. Key Classical Terms Row
+        if sh.get("pitfall_de") or sh.get("reading_tip_de"):
+            tip_card = QFrame()
+            tip_card.setProperty("class", "card")
+            tl = QVBoxLayout(tip_card)
+            tl.setContentsMargins(15, 12, 15, 12)
+            tl.setSpacing(6)
+            p_lbl = QLabel(
+                ("⚠️ " + ("تَنْبِيهٌ وَخَطَأٌ شَائِعٌ: " + sh.get("pitfall_ar", "")))
+                if self.lang == "ar"
+                else ("⚠️ Häufige Stolperfalle: " + sh.get("pitfall_de", ""))
+            )
+            p_lbl.setWordWrap(True)
+            p_lbl.setStyleSheet("font-size: 13px; font-weight: 600;")
+            r_lbl = QLabel(
+                ("💡 " + ("تَطْبِيقٌ فِي القِرَاءَةِ: " + sh.get("reading_tip_ar", "")))
+                if self.lang == "ar"
+                else ("💡 Praxis-Tipp beim Lesen: " + sh.get("reading_tip_de", ""))
+            )
+            r_lbl.setWordWrap(True)
+            r_lbl.setProperty("class", "muted")
+            tl.addWidget(p_lbl)
+            tl.addWidget(r_lbl)
+            tip_card.setMinimumHeight(108)
+            self._sharh_lay.addWidget(tip_card)
+            total_h += 120
+
+        # 5. Step-by-Step Classical Iʿrāb Walkthrough
+        wt = sh.get("irab_walkthrough") or {}
+        if wt.get("steps"):
+            wt_card = QFrame()
+            wt_card.setProperty("class", "card")
+            wl = QVBoxLayout(wt_card)
+            wl.setContentsMargins(16, 14, 16, 14)
+            wl.setSpacing(6)
+            wh = QLabel("⚖️ " + ("٥. نَمُوذَجُ الإِعْرَابِ الكَامِلِ (خُطْوَةً بِخُطْوَةٍ)" if self.lang == "ar" else "5. Schrittweise klassische Iʿrāb-Musteranalyse"))
+            wh.setProperty("class", "h2")
+            wl.addWidget(wh)
+            for st in wt["steps"]:
+                row_txt = st["classical_ar"] if self.lang == "ar" else f"{st['explain_de']}   |   {st['classical_ar']}"
+                sl = QLabel(f"• {row_txt}")
+                sl.setWordWrap(True)
+                sl.setStyleSheet("font-size: 13px;")
+                wl.addWidget(sl)
+            if wt.get("extra_de") and self.lang != "ar":
+                ex_l = QLabel(wt["extra_de"])
+                ex_l.setProperty("class", "muted")
+                ex_l.setWordWrap(True)
+                wl.addWidget(ex_l)
+            wt_h = 84 + len(wt["steps"]) * 34
+            wt_card.setMinimumHeight(wt_h)
+            self._sharh_lay.addWidget(wt_card)
+            total_h += wt_h + 14
+
+        # 6. Key Classical Terms Row
         terms = sh.get("word_by_word", [])
         if terms:
             t_card = QFrame()
@@ -830,7 +1031,7 @@ class LevelCView(QWidget):
             tc_lay = QVBoxLayout(t_card)
             tc_lay.setContentsMargins(14, 10, 14, 10)
             tc_lay.setSpacing(6)
-            th = QLabel("🔑 " + ("المُصْطَلَحَاتُ النَّحْوِيَّةُ" if self.lang == "ar" else "Wichtige Fachbegriffe im Kapitel"))
+            th = QLabel("🔑 " + ("٦. المُصْطَلَحَاتُ النَّحْوِيَّةُ" if self.lang == "ar" else "6. Wichtige Fachbegriffe im Kapitel"))
             th.setProperty("class", "h2")
             tc_lay.addWidget(th)
 
@@ -857,15 +1058,15 @@ class LevelCView(QWidget):
                 bl.addWidget(wn)
                 row.addWidget(box, 1)
             tc_lay.addLayout(row)
-            t_card.setMinimumHeight(128)
+            t_card.setMinimumHeight(134)
             self._sharh_lay.addWidget(t_card)
-            total_h += 140
+            total_h += 148
 
-        # 4. Classical Schawāhid (Clickable with 100% Local Audio!)
-        sh_head = QLabel("📜 " + ("الشَّوَاهِدُ وَالأَمْثِلَةُ الكَلَاسِيكِيَّةُ (اُنْقُرْ لِلِاسْتِمَاعِ)" if self.lang == "ar" else "Klassische Schawāhid & Beispiele (Klicken = Lokale Aussprache)"))
+        # 7. Classical Schawāhid (Clickable with 100% Local Neural Audio!)
+        sh_head = QLabel("📜 " + ("٧. الشَّوَاهِدُ وَالأَمْثِلَةُ الكَلَاسِيكِيَّةُ (اُنْقُرْ لِلِاسْتِمَاعِ)" if self.lang == "ar" else "7. Klassische Schawāhid & Beispiele (Klicken = Natürliche Stimme)"))
         sh_head.setProperty("class", "h2")
         self._sharh_lay.addWidget(sh_head)
-        total_h += 32
+        total_h += 34
 
         for ex in ch.get("shawahid", []):
             ex_card = QFrame()
@@ -895,9 +1096,9 @@ class LevelCView(QWidget):
             note.setWordWrap(True)
             el.addWidget(note)
 
-            ex_card.setMinimumHeight(104)
+            ex_card.setMinimumHeight(110)
             self._sharh_lay.addWidget(ex_card)
-            total_h += 116
+            total_h += 124
 
         self._sharh_lay.addStretch(1)
         self._sharh_body.setMinimumHeight(total_h)
@@ -907,7 +1108,69 @@ class LevelCView(QWidget):
         self.anim.set_speech(ar_text, de_text, speaker="aqil", speaking_ticks=125)
         self.audio.play_arabic(ar_text)
 
-    # ------------------------------------------------------------------ Render C: Interactive Iʿrāb Blocks
+    # ------------------------------------------------------------------ Render C: Interactive Grammar Mindmap
+    def _set_mindmap_view(self, view_mode: str) -> None:
+        self._mm_view = view_mode
+        for m, b in (("chapter", self.btn_mm_chapter), ("overview", self.btn_mm_overview)):
+            b.setProperty("active", "true" if m == view_mode else "false")
+            b.style().unpolish(b)
+            b.style().polish(b)
+        self._render_mindmap()
+
+    def _render_mindmap(self) -> None:
+        if not self._current:
+            return
+        for m, b in (("chapter", self.btn_mm_chapter), ("overview", self.btn_mm_overview)):
+            b.setProperty("active", "true" if m == self._mm_view else "false")
+            b.style().unpolish(b)
+            b.style().polish(b)
+
+        if self._mm_view == "overview":
+            self.mindmap.set_overview_parts(self._parts, active_part_id=self._current.get("part_id", ""))
+            self.lbl_mm_sel_badge.setText("🌳 12")
+            self.lbl_mm_sel_text.setText(
+                "اُنْقُرْ عَلَى أَيِّ قِسْمٍ مِنَ الأَقْسَامِ الـ ١٢ لِتَصْفِيَةِ أَبْوَابِهِ فَوْرًا!"
+                if self.lang == "ar"
+                else "Klicke auf einen der 12 Hauptteile in der Mindmap, um direkt zu seinen Kapiteln zu springen!"
+            )
+            self._last_mm_ar = ""
+        else:
+            mm = self._current.get("mindmap") or {}
+            self.mindmap.set_chapter_mindmap(mm)
+            self.lbl_mm_sel_badge.setText("🧠")
+            self.lbl_mm_sel_text.setText(
+                f"{self._current['title_ar']} — اُنْقُرْ عَلَى أَيِّ عُقْدَةٍ لِقِرَاءَةِ الشَّرْحِ وَسَمَاعِ النُّطْقِ."
+                if self.lang == "ar"
+                else f"{self._current['title_de']} — Klicke auf einen beliebigen Knoten der Mindmap für Details & natürliche Aussprache."
+            )
+            self._last_mm_ar = self._current.get("title_ar", "")
+
+    def _on_mindmap_node_selected(self, node: dict[str, Any]) -> None:
+        branch = node.get("branch_title", "🧠")
+        self.lbl_mm_sel_badge.setText(branch)
+        detail = node.get("detail_ar") if self.lang == "ar" else node.get("detail_de")
+        self.lbl_mm_sel_text.setText(detail or node.get("ar", ""))
+        ar_txt = (node.get("ar") or "").replace("(", "").replace(")", "").split("⟹")[-1].strip()
+        self._last_mm_ar = ar_txt
+        if ar_txt:
+            self.anim.set_speech(ar_txt, node.get("de", ""), speaker="aqil", speaking_ticks=100)
+            self.audio.play_arabic(ar_txt)
+
+    def _on_mindmap_part_selected(self, part_id: str) -> None:
+        idx = self.cmb_part.findData(part_id)
+        if idx >= 0:
+            self.cmb_part.setCurrentIndex(idx)
+            self._apply_filters()
+            if self._filtered:
+                self.list_chapters.setCurrentRow(0)
+                self.select_chapter(self._filtered[0]["id"])
+                self._set_mindmap_view("chapter")
+
+    def _speak_selected_mm_node(self) -> None:
+        if self._last_mm_ar:
+            self.audio.play_arabic(self._last_mm_ar)
+
+    # ------------------------------------------------------------------ Render D: Interactive Iʿrāb Blocks
     def _render_irab(self) -> None:
         self._clear_layout(self._irab_lay)
         if not self._current:

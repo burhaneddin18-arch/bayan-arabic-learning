@@ -477,9 +477,17 @@ class OfflineAudioEngine(QObject):
         cache_kb = sum(f.stat().st_size for f in cached_files) / 1024.0
         bundled_files = list(BUNDLED_AUDIO_DIR.glob("ar_*.*")) if BUNDLED_AUDIO_DIR.exists() else []
         bundled_mb = sum(f.stat().st_size for f in bundled_files) / (1024.0 * 1024.0)
+        bundled_voice = "Menschliche Neural-Stimme (ar-SA-HamedNeural)"
+        mpath = BUNDLED_AUDIO_DIR / "voice_manifest.json"
+        if mpath.exists():
+            try:
+                bundled_voice = json.loads(mpath.read_text(encoding="utf-8")).get("voice_label_de", bundled_voice)
+            except Exception:
+                pass
         return {
             "bundled_count": len(bundled_files),
             "bundled_mb": round(bundled_mb, 2),
+            "bundled_voice": bundled_voice,
             "espeak": bool(self.espeak_bin),
             "espeak_path": self.espeak_bin or "",
             "hf_local": has_hf_local,
@@ -556,12 +564,12 @@ class OfflineAudioEngine(QObject):
             self.status_changed.emit(f"Audio (Lokal): {local_audio.name}")
             return
 
-        # 2. Pre-bundled 100% Local Audio Pack (ZERO download, ZERO external TTS needed!)
+        # 2. Pre-bundled 100% Local Human-Like Neural Audio Pack (ZERO download, ZERO external TTS needed!)
         if self.voice_engine in ("auto", "bundled", "espeak", "system"):
             bundled = find_bundled_audio(clean_text)
             if bundled:
                 self.play_file(bundled, slow=use_slow)
-                self.status_changed.emit("Lokale Aussprache (100 % Offline-Sprachpaket)")
+                self.status_changed.emit("Natürliche Neural-Stimme (ar-SA-HamedNeural · 100 % Lokal)")
                 return
 
         # Cancel previous in-flight worker cleanly

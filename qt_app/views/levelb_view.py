@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
 from app.models import ProgressUpdateRequest
 from app.template_store import TemplateStore
 from qt_app.audio_engine import OfflineAudioEngine
+from qt_app.grammar_mindmap import GrammarMindmapWidget
 from qt_app.i18n import tr
 from qt_app.nasreddin_animation import NasreddinAnimationWidget
 
@@ -327,6 +328,18 @@ class LevelBView(QWidget):
         r_lay.addWidget(self.lbl_g_rule)
         e_lay.addWidget(rule_box)
         lay.addWidget(exp_card)
+
+        # Interactive Grammar Mindmap for Stufe B Lesson
+        mm_head = QLabel("🧠 Grammatik-Mindmap (Klicken zum Anhören)")
+        mm_head.setProperty("class", "h2")
+        self.lbl_b_mm_head = mm_head
+        lay.addWidget(mm_head)
+
+        self.b_mindmap = GrammarMindmapWidget()
+        self.b_mindmap.setMinimumHeight(340)
+        self.b_mindmap.setMaximumHeight(380)
+        self.b_mindmap.node_selected.connect(self._on_b_mindmap_clicked)
+        lay.addWidget(self.b_mindmap)
 
         self.lbl_g_ex_head = QLabel()
         self.lbl_g_ex_head.setProperty("class", "h2")
@@ -822,8 +835,83 @@ class LevelBView(QWidget):
             lay.addLayout(col, 1)
             self.g_examples_box.addWidget(card)
 
-        self._gram_lesson_body.setMinimumHeight(320 + len(examples) * 100)
+        # Build interactive 3-branch Grammar Mindmap for this Nasreddin grammar unit
+        ex_nodes_r = [
+            {
+                "ar": ex["ar"],
+                "de": ex["de"][:32] + ("…" if len(ex["de"]) > 32 else ""),
+                "detail_de": f"{ex['de']} · {ex.get('note_de', '')}",
+                "detail_ar": ex["ar"],
+            }
+            for ex in examples[:2]
+        ]
+        ex_nodes_l = [
+            {
+                "ar": ex["ar"],
+                "de": ex["de"][:32] + ("…" if len(ex["de"]) > 32 else ""),
+                "detail_de": f"{ex['de']} · {ex.get('note_de', '')}",
+                "detail_ar": ex["ar"],
+            }
+            for ex in examples[2:4]
+        ]
+        self.b_mindmap.set_language(self.lang)
+        self.b_mindmap.set_chapter_mindmap(
+            {
+                "center_ar": g.get("topic_ar", ""),
+                "center_de": g.get("topic_de", ""),
+                "accent": "#0F766E",
+                "branches": [
+                    {
+                        "id": "rule",
+                        "side": "left",
+                        "color": "#B45309",
+                        "title_de": "Merkregel",
+                        "title_ar": "القَاعِدَةُ",
+                        "nodes": [
+                            {
+                                "ar": g.get("topic_ar", ""),
+                                "de": (g.get("rule_de", "")[:34] + "…") if len(g.get("rule_de", "")) > 34 else g.get("rule_de", ""),
+                                "detail_de": g.get("rule_de", ""),
+                                "detail_ar": g.get("rule_ar", ""),
+                            }
+                        ],
+                    },
+                    {
+                        "id": "ex_l",
+                        "side": "left",
+                        "color": "#4F46E5",
+                        "title_de": "Beispiele 3–4",
+                        "title_ar": "أَمْثِلَةٌ ٣–٤",
+                        "nodes": ex_nodes_l or ex_nodes_r[:1],
+                    },
+                    {
+                        "id": "ex_r",
+                        "side": "right",
+                        "color": "#0F766E",
+                        "title_de": "Beispiele 1–2",
+                        "title_ar": "أَمْثِلَةٌ ١–٢",
+                        "nodes": ex_nodes_r,
+                    },
+                ],
+            }
+        )
+        self.b_mindmap.setMinimumHeight(340)
+        self.lbl_b_mm_head.setText(
+            "🧠 الخَرِيطَةُ الذِّهْنِيَّةُ لِلْقَاعِدَةِ (اُنْقُرْ لِلِاسْتِمَاعِ)"
+            if self.lang == "ar"
+            else "🧠 Grammatik-Mindmap zu dieser Lektion (Klicken zum Anhören)"
+        )
+
+        self._gram_lesson_body.setMinimumHeight(720 + len(examples) * 100)
         self._gram_lesson_body.updateGeometry()
+
+    def set_dark_mode(self, dark: bool) -> None:
+        self.b_mindmap.set_dark_mode(dark)
+
+    def _on_b_mindmap_clicked(self, node: dict[str, Any]) -> None:
+        ar = (node.get("ar") or "").strip()
+        if ar:
+            self._play_grammar_ex(ar, node.get("de", ""), node.get("detail_de", ""))
 
     def _play_grammar_ex(self, ar: str, de: str, note: str) -> None:
         self.anim.set_line(ar, de, note, speaking_ticks=100)

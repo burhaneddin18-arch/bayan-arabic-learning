@@ -184,6 +184,8 @@ class BayanMainWindow(QMainWindow):
         self.view_levelc.progress_changed.connect(self._update_progress_pill)
 
         self._apply_language()
+        self.view_levelb.set_dark_mode(self.theme_name == "dark")
+        self.view_levelc.set_dark_mode(self.theme_name == "dark")
         self._on_network_toggled(self.network_enabled)
         self._update_progress_pill()
         self.switch_tab(0)
@@ -339,6 +341,11 @@ class BayanMainWindow(QMainWindow):
     def apply_theme(self, theme_name: str, *, save: bool = True) -> None:
         self.theme_name = theme_name
         self.setStyleSheet(get_stylesheet(theme_name))
+        is_dark = (theme_name == "dark")
+        if hasattr(self, "view_levelb"):
+            self.view_levelb.set_dark_mode(is_dark)
+        if hasattr(self, "view_levelc"):
+            self.view_levelc.set_dark_mode(is_dark)
         if save:
             save_settings({"theme": theme_name})
         self.statusBar().showMessage(f"Design gewechselt: {theme_name.capitalize()}")
