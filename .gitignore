@@ -5,6 +5,7 @@ venv/
 backups/
 app/data/progress.json
 app/data/settings.json
+app/data/levelc_custom_edits.json
 app/data/custom_templates/
 app/data/tts_cache/
 dist/*.zip

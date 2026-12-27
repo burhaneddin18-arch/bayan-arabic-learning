@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QPlainTextEdit,
     QProgressBar,
     QPushButton,
     QScrollArea,
@@ -53,6 +54,7 @@ class LevelCView(QWidget):
     """Level C module: Complete Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik (12 parts / 68 chapters)."""
 
     progress_changed = Signal()
+    open_recitation_studio = Signal(str, str)  # (source_kind="levelc", chapter_id)
 
     def __init__(self, store: TemplateStore, audio: OfflineAudioEngine, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -66,6 +68,22 @@ class LevelCView(QWidget):
         self._filtered: list[dict[str, Any]] = list(self._chapters)
         self._current: dict[str, Any] | None = self._chapters[0] if self._chapters else None
         self._active_subtab: int = 0
+
+        # Lyrics Carousel & All-Verse Training state
+        self._carousel_scope: str = "theme"  # "chapter" | "theme" | "all"
+        self._carousel_deck: list[dict[str, Any]] = []
+        self._carousel_idx: int = 0
+        self._verse_edit_mode: bool = False
+        self._verse_train_open: bool = False
+        self._sharh_edit_mode: bool = False
+        self._sharh_editors: dict[str, Any] = {}
+
+        # Inline Computer Auto-Typewriter timer for active carousel verse
+        self._tw_timer = QTimer(self)
+        self._tw_timer.setInterval(95)
+        self._tw_timer.timeout.connect(self._tick_carousel_typewriter)
+        self._tw_target: str = ""
+        self._tw_pos: int = 0
 
         self._seq_timer = QTimer(self)
         self._seq_timer.setInterval(5200)
@@ -217,21 +235,30 @@ class LevelCView(QWidget):
         self._set_anim_mode("combined")
         self._switch_subtab(0)
 
-    # ------------------------------------------------------------------ Sub-Tab A: Alfiyya Verses
+    # ------------------------------------------------------------------ Sub-Tab A: Alfiyya Lyrics Carousel nach Themen
     def _build_tab_verses(self) -> QWidget:
         page = QWidget()
         lay = QVBoxLayout(page)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(8)
 
+        # Top Carousel Scope & Action Bar
         ctrl = QHBoxLayout()
-        self.btn_play_verses = QPushButton()
-        self.btn_play_verses.setProperty("class", "primaryBtn")
-        self.btn_play_verses.clicked.connect(self._play_all_verses)
+        ctrl.setSpacing(6)
+        self.btn_scope_chapter = QPushButton()
+        self.btn_scope_chapter.setProperty("class", "pillBtn")
+        self.btn_scope_chapter.clicked.connect(lambda: self._set_carousel_scope("chapter"))
 
-        self.btn_stop_verses = QPushButton()
-        self.btn_stop_verses.setProperty("class", "secondaryBtn")
-        self.btn_stop_verses.clicked.connect(self._stop_sequence)
+        self.btn_scope_theme = QPushButton()
+        self.btn_scope_theme.setProperty("class", "pillBtn")
+        self.btn_scope_theme.clicked.connect(lambda: self._set_carousel_scope("theme"))
+
+        self.btn_scope_all = QPushButton()
+        self.btn_scope_all.setProperty("class", "pillBtn")
+        self.btn_scope_all.clicked.connect(lambda: self._set_carousel_scope("all"))
+
+        self.lbl_verse_mastery = QLabel("0 / 134 Verse ✓")
+        self.lbl_verse_mastery.setProperty("class", "badgeTeal")
 
         self.chk_latin = QCheckBox()
         self.chk_latin.setChecked(True)
@@ -241,37 +268,106 @@ class LevelCView(QWidget):
         self.chk_german.setChecked(True)
         self.chk_german.toggled.connect(self._render_verses)
 
-        ctrl.addWidget(self.btn_play_verses)
-        ctrl.addWidget(self.btn_stop_verses)
+        self.btn_open_studio_c = QPushButton()
+        self.btn_open_studio_c.setProperty("class", "indigoBtn")
+        self.btn_open_studio_c.clicked.connect(self._emit_open_studio)
+
+        ctrl.addWidget(self.btn_scope_chapter)
+        ctrl.addWidget(self.btn_scope_theme)
+        ctrl.addWidget(self.btn_scope_all)
+        ctrl.addWidget(self.lbl_verse_mastery)
         ctrl.addStretch(1)
         ctrl.addWidget(self.chk_latin)
         ctrl.addWidget(self.chk_german)
+        ctrl.addWidget(self.btn_open_studio_c)
         lay.addLayout(ctrl)
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         self._verses_body = QWidget()
         self._verses_lay = QVBoxLayout(self._verses_body)
-        self._verses_lay.setContentsMargins(6, 6, 6, 12)
-        self._verses_lay.setSpacing(12)
+        self._verses_lay.setContentsMargins(4, 4, 4, 12)
+        self._verses_lay.setSpacing(10)
         scroll.setWidget(self._verses_body)
         lay.addWidget(scroll, 1)
 
+        # Carousel Navigation & Playback Footer
         foot = QHBoxLayout()
-        foot.addStretch(1)
+        foot.setSpacing(8)
+        self.btn_car_prev = QPushButton()
+        self.btn_car_prev.setProperty("class", "secondaryBtn")
+        self.btn_car_prev.clicked.connect(lambda: self._step_carousel(-1))
+
+        self.btn_play_verses = QPushButton()
+        self.btn_play_verses.setProperty("class", "primaryBtn")
+        self.btn_play_verses.clicked.connect(self._play_active_carousel_verse)
+
+        self.btn_car_autotype = QPushButton()
+        self.btn_car_autotype.setProperty("class", "indigoBtn")
+        self.btn_car_autotype.clicked.connect(self._start_carousel_typewriter)
+
+        self.btn_stop_verses = QPushButton()
+        self.btn_stop_verses.setProperty("class", "secondaryBtn")
+        self.btn_stop_verses.clicked.connect(self._stop_sequence)
+
+        self.btn_car_next = QPushButton()
+        self.btn_car_next.setProperty("class", "secondaryBtn")
+        self.btn_car_next.clicked.connect(lambda: self._step_carousel(1))
+
         self.btn_go_sharh = QPushButton()
         self.btn_go_sharh.setProperty("class", "tealBtn")
         self.btn_go_sharh.clicked.connect(lambda: self._switch_subtab(1))
+
+        foot.addWidget(self.btn_car_prev)
+        foot.addWidget(self.btn_play_verses)
+        foot.addWidget(self.btn_car_autotype)
+        foot.addWidget(self.btn_stop_verses)
+        foot.addWidget(self.btn_car_next)
+        foot.addStretch(1)
         foot.addWidget(self.btn_go_sharh)
         lay.addLayout(foot)
         return page
 
-    # ------------------------------------------------------------------ Sub-Tab B: Deep Ibn ʿAqīl Commentary
+    # ------------------------------------------------------------------ Sub-Tab B: Deep Ibn ʿAqīl Commentary + Live Editor
     def _build_tab_sharh(self) -> QWidget:
         page = QWidget()
         lay = QVBoxLayout(page)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(8)
+
+        # Live-Edit Toolbar for Ibn ʿAqīl Interpretation
+        ed_bar = QHBoxLayout()
+        ed_bar.setSpacing(8)
+        self.btn_sharh_edit = QPushButton()
+        self.btn_sharh_edit.setProperty("class", "indigoBtn")
+        self.btn_sharh_edit.clicked.connect(self._toggle_sharh_edit)
+
+        self.btn_sharh_save = QPushButton()
+        self.btn_sharh_save.setProperty("class", "tealBtn")
+        self.btn_sharh_save.clicked.connect(self._save_sharh_live_edits)
+        self.btn_sharh_save.setVisible(False)
+
+        self.btn_sharh_cancel = QPushButton()
+        self.btn_sharh_cancel.setProperty("class", "secondaryBtn")
+        self.btn_sharh_cancel.clicked.connect(self._cancel_sharh_edit)
+        self.btn_sharh_cancel.setVisible(False)
+
+        self.lbl_sharh_edited_badge = QLabel()
+        self.lbl_sharh_edited_badge.setProperty("class", "badgeIndigo")
+        self.lbl_sharh_edited_badge.setVisible(False)
+
+        self.btn_sharh_reset = QPushButton()
+        self.btn_sharh_reset.setProperty("class", "secondaryBtn")
+        self.btn_sharh_reset.clicked.connect(self._reset_chapter_edits)
+        self.btn_sharh_reset.setVisible(False)
+
+        ed_bar.addWidget(self.btn_sharh_edit)
+        ed_bar.addWidget(self.btn_sharh_save)
+        ed_bar.addWidget(self.btn_sharh_cancel)
+        ed_bar.addWidget(self.lbl_sharh_edited_badge)
+        ed_bar.addStretch(1)
+        ed_bar.addWidget(self.btn_sharh_reset)
+        lay.addLayout(ed_bar)
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -495,6 +591,41 @@ class LevelCView(QWidget):
         self._update_header_badges()
         self.progress_changed.emit()
 
+    def _trained_verses_set(self) -> set[str]:
+        return set(self.store.get_progress().get("trained_alfiyya_verses", []))
+
+    def _total_verses_count(self) -> int:
+        return sum(len(c.get("verses", [])) for c in self._chapters)
+
+    def _mark_verse_trained(self, verse_uid: str) -> None:
+        prog = self.store.get_progress()
+        done_v = set(prog.get("trained_alfiyya_verses", []))
+        if verse_uid in done_v:
+            return
+        done_v.add(verse_uid)
+        self.store.save_progress(
+            ProgressUpdateRequest(
+                mastered_letters=prog.get("mastered_letters", []),
+                mastered_words=prog.get("mastered_words", []),
+                completed_stories=prog.get("completed_stories", []),
+                completed_nasreddin=prog.get("completed_nasreddin", []),
+                completed_ibnaqil=prog.get("completed_ibnaqil", []),
+                trained_alfiyya_verses=sorted(done_v),
+                quiz_correct=int(prog.get("quiz_correct", 0)),
+                quiz_total=int(prog.get("quiz_total", 0)),
+            )
+        )
+        self._update_verse_mastery_pill()
+        self.progress_changed.emit()
+
+    def _update_verse_mastery_pill(self) -> None:
+        n_done = len(self._trained_verses_set())
+        n_tot = max(1, self._total_verses_count())
+        if self.lang == "ar":
+            self.lbl_verse_mastery.setText(f"{n_done} / {n_tot} بَيْتًا ✓")
+        else:
+            self.lbl_verse_mastery.setText(f"{n_done} / {n_tot} Verse ✓")
+
     # ------------------------------------------------------------------ Public API
     def refresh(self) -> None:
         self._data = self.store.get_levelc_ibnaqil()
@@ -530,11 +661,25 @@ class LevelCView(QWidget):
         for b, k in zip(self.sub_buttons, sub_keys):
             b.setText(tr(lang, k))
 
+        self.btn_scope_chapter.setText("📖 البَابُ" if lang == "ar" else "📖 Kapitel")
+        self.btn_scope_theme.setText("📚 القِسْمُ (المَوْضُوعُ)" if lang == "ar" else "📚 Thema-Karussell")
+        self.btn_scope_all.setText("🌍 الأَلْفِيَّةُ كَامِلَةً" if lang == "ar" else "🌍 Alle 134 Verse")
+        self.btn_open_studio_c.setText("🎙 اِسْتُودْيُو الإِلْقَاءِ" if lang == "ar" else "🎙 Rezitations-Studio")
+        self.btn_car_prev.setText("← السَّابِقُ" if lang == "ar" else "← Vorheriger Vers")
+        self.btn_car_next.setText("التَّالِي →" if lang == "ar" else "Nächster Vers →")
+        self.btn_car_autotype.setText("⌨️ كِتَابَةٌ تِلْقَائِيَّةٌ" if lang == "ar" else "⌨️ Auto-Tippen")
         self.btn_play_verses.setText(tr(lang, "lcPlayVerses"))
         self.btn_stop_verses.setText(tr(lang, "l2Stop"))
         self.chk_latin.setText(tr(lang, "l2ShowLatin"))
         self.chk_german.setText(tr(lang, "l2ShowGerman"))
         self.btn_go_sharh.setText(tr(lang, "lcGoSharh"))
+
+        self.btn_sharh_edit.setText("✏️ تَعْدِيلُ الشَّرْحِ مُبَاشَرَةً" if lang == "ar" else "✏️ Interpretation live bearbeiten")
+        self.btn_sharh_save.setText("💾 حِفْظُ التَّعْدِيلَاتِ" if lang == "ar" else "💾 Änderungen live speichern")
+        self.btn_sharh_cancel.setText("إِلْغَاءٌ" if lang == "ar" else "Abbrechen")
+        self.lbl_sharh_edited_badge.setText("✓ تَعْدِيلٌ شَخْصِيٌّ" if lang == "ar" else "✓ Live bearbeitet")
+        self.btn_sharh_reset.setText("↺ اِسْتِعَادَةُ الأَصْلِ" if lang == "ar" else "↺ Auf Original zurücksetzen")
+
         self.btn_go_mindmap.setText(tr(lang, "lcGoMindmap"))
         self.btn_mm_chapter.setText(tr(lang, "lcMindmapChapter"))
         self.btn_mm_overview.setText(tr(lang, "lcMindmapOverview"))
@@ -546,6 +691,7 @@ class LevelCView(QWidget):
         self.lbl_banner_100.setText(tr(lang, "lcBanner100"))
         self.btn_next_chapter.setText(tr(lang, "lcNextChapter"))
 
+        self._update_verse_mastery_pill()
         self._populate_part_filter()
         self._refresh_list(keep_selection=True)
         if self._current:
@@ -679,10 +825,16 @@ class LevelCView(QWidget):
         if not found:
             return
         self._current = found
+        self._verse_edit_mode = False
+        self._verse_train_open = False
+        self._sharh_edit_mode = False
+        self._tw_timer.stop()
 
         is_done = chapter_id in self._completed_set()
         self._cloze_solved = {i: is_done for i in range(len(found.get("verse_cloze", [])))}
         self._quiz_solved = {i: is_done for i in range(len(found.get("irab_exercises", [])))}
+
+        self._rebuild_carousel_deck(jump_to_chapter=chapter_id)
 
         first_v = (found.get("verses") or [{}])[0]
         self.anim.set_chapter(
@@ -719,109 +871,451 @@ class LevelCView(QWidget):
         self._render_irab()
         self._render_training()
 
-    # ------------------------------------------------------------------ Render A: Alfiyya Verses
+    # ------------------------------------------------------------------ Lyrics Carousel Helpers
+    def _set_carousel_scope(self, scope: str) -> None:
+        self._carousel_scope = scope
+        self._verse_edit_mode = False
+        self._verse_train_open = False
+        self._tw_timer.stop()
+        cur_ch_id = self._current["id"] if self._current else ""
+        self._rebuild_carousel_deck(jump_to_chapter=cur_ch_id)
+        self._render_verses()
+
+    def _rebuild_carousel_deck(self, jump_to_chapter: str = "") -> None:
+        deck: list[dict[str, Any]] = []
+        if not self._chapters:
+            self._carousel_deck = []
+            self._carousel_idx = 0
+            return
+        cur_part_id = self._current.get("part_id", "") if self._current else self._chapters[0].get("part_id", "")
+        if self._carousel_scope == "chapter" and self._current:
+            source_chapters = [self._current]
+        elif self._carousel_scope == "theme":
+            source_chapters = [c for c in self._chapters if c.get("part_id") == cur_part_id] or self._chapters[:5]
+        else:
+            source_chapters = list(self._chapters)
+
+        jump_idx = 0
+        for ch in source_chapters:
+            for v_idx, vs in enumerate(ch.get("verses", [])):
+                if jump_to_chapter and ch["id"] == jump_to_chapter and v_idx == 0:
+                    jump_idx = len(deck)
+                deck.append(
+                    {
+                        "uid": f"{ch['id']}_v{v_idx}",
+                        "chapter_id": ch["id"],
+                        "chapter_num": ch["number"],
+                        "part_number": ch["part_number"],
+                        "part_de": ch["part_de"],
+                        "part_ar": ch["part_ar"],
+                        "title_ar": ch["title_ar"],
+                        "title_de": ch["title_de"],
+                        "verse_index": v_idx,
+                        "verse": vs,
+                    }
+                )
+        self._carousel_deck = deck
+        self._carousel_idx = min(jump_idx, max(0, len(deck) - 1))
+
+    def _active_carousel_entry(self) -> dict[str, Any] | None:
+        if not self._carousel_deck:
+            return None
+        self._carousel_idx = max(0, min(self._carousel_idx, len(self._carousel_deck) - 1))
+        return self._carousel_deck[self._carousel_idx]
+
+    def _step_carousel(self, delta: int) -> None:
+        if not self._carousel_deck:
+            return
+        self._tw_timer.stop()
+        self._verse_edit_mode = False
+        self._carousel_idx = (self._carousel_idx + delta) % len(self._carousel_deck)
+        entry = self._active_carousel_entry()
+        if entry:
+            vs = entry["verse"]
+            self.anim.set_speech(vs["ar_full"], vs["de"], speaker="malik", speaking_ticks=50)
+        self._render_verses()
+
+    def _build_auto_cloze_for_verse(self, entry: dict[str, Any]) -> dict[str, Any]:
+        """Create an automatic interactive cloze exercise for ANY of the 134 Alfiyya verses."""
+        vs = entry["verse"]
+        ch = next((c for c in self._chapters if c["id"] == entry["chapter_id"]), None)
+        # Prefer curated chapter cloze if it matches this verse
+        if ch and entry["verse_index"] == 0 and ch.get("verse_cloze"):
+            c0 = ch["verse_cloze"][0]
+            return {
+                "blank": c0["verse_ar_blank"],
+                "answer": c0["answer"],
+                "options": list(c0["options"]),
+                "hint_de": c0["hint_de"],
+                "hint_ar": c0["hint_ar"],
+            }
+        # Otherwise pick a meaningful vocalized Arabic word (>=4 chars) from the verse
+        words = [w for w in vs["ar_full"].split() if w not in ("—", "✦", "و", "فِي", "مِنْ", "أَوْ", "عَلَى")]
+        candidates = [w for w in words if len(_norm_ar(w)) >= 3]
+        target = candidates[-1] if candidates else (words[-1] if words else vs["ar_sadr"].split()[-1])
+        blank_text = vs["ar_full"].replace(target, "______", 1)
+        # Gather 2 authentic Arabic distractors from neighboring verses
+        pool: list[str] = []
+        for other in self._carousel_deck:
+            for ow in other["verse"]["ar_full"].split():
+                if len(_norm_ar(ow)) >= 3 and _norm_ar(ow) != _norm_ar(target) and ow not in ("—", "✦"):
+                    if ow not in pool:
+                        pool.append(ow)
+                if len(pool) >= 8:
+                    break
+            if len(pool) >= 8:
+                break
+        rot_p = sum(ord(c) for c in target) % max(1, len(pool))
+        distractors = (pool[rot_p:] + pool[:rot_p])[:2] or ["مُفِيدٌ", "كَرِيمٌ"]
+        opts = [target] + distractors
+        rot = sum(ord(c) for c in entry["uid"]) % len(opts)
+        opts = opts[rot:] + opts[:rot]
+        return {
+            "blank": blank_text,
+            "answer": target,
+            "options": opts,
+            "hint_de": f"Übersetzung: {vs['de']}",
+            "hint_ar": f"أَكْمِلِ الكَلِمَةَ النَّاقِصَةَ فِي هٰذَا البَيْتِ ({entry['title_ar']})",
+        }
+
+    # ------------------------------------------------------------------ Render A: Alfiyya Lyrics Carousel
     def _render_verses(self) -> None:
         self._clear_layout(self._verses_lay)
-        if not self._current:
+        for s_key, btn in (
+            ("chapter", self.btn_scope_chapter),
+            ("theme", self.btn_scope_theme),
+            ("all", self.btn_scope_all),
+        ):
+            btn.setProperty("active", "true" if self._carousel_scope == s_key else "false")
+            btn.style().unpolish(btn)
+            btn.style().polish(btn)
+
+        if not self._carousel_deck and self._current:
+            self._rebuild_carousel_deck(jump_to_chapter=self._current["id"])
+        entry = self._active_carousel_entry()
+        if not entry:
             return
-        ch = self._current
 
-        # Chapter calligraphic heading card
-        hdr = QFrame()
-        hdr.setProperty("class", "card")
-        h_lay = QVBoxLayout(hdr)
-        h_lay.setContentsMargins(16, 12, 16, 12)
-        h_lay.setSpacing(4)
-        l_ar = QLabel(ch["title_ar"])
-        l_ar.setFont(QFont("Amiri", 18, QFont.Weight.Bold))
-        l_ar.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        l_de = QLabel(f"{ch['part_de']} — {ch['title_de']}")
-        l_de.setProperty("class", "muted")
-        l_de.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        l_de.setWordWrap(True)
-        h_lay.addWidget(l_ar)
-        h_lay.addWidget(l_de)
-        self._verses_lay.addWidget(hdr)
+        vs = entry["verse"]
+        uid = entry["uid"]
+        is_trained = uid in self._trained_verses_set()
+        is_edited = self.store.has_levelc_custom_edits(entry["chapter_id"])
 
-        total_h = 92
-        show_lat = self.chk_latin.isChecked()
-        show_de = self.chk_german.isChecked()
+        # Hero Figma Carousel Card
+        hero = QFrame()
+        hero.setProperty("class", "carouselHero")
+        hl = QVBoxLayout(hero)
+        hl.setContentsMargins(20, 16, 20, 16)
+        hl.setSpacing(10)
 
-        for idx, vs in enumerate(ch.get("verses", []), 1):
-            card = QFrame()
-            card.setProperty("class", "card")
-            c_lay = QVBoxLayout(card)
-            c_lay.setContentsMargins(16, 12, 16, 12)
-            c_lay.setSpacing(6)
+        # Card Header Strip
+        top = QHBoxLayout()
+        top.setSpacing(8)
+        short_title = entry["title_de"]
+        if len(short_title) > 24:
+            short_title = short_title[:23].rstrip() + "…"
+        b_theme = QLabel(
+            f"{entry['part_ar']} · #{entry['chapter_num']:02d}"
+            if self.lang == "ar"
+            else f"Teil {entry['part_number']}/12 · #{entry['chapter_num']:02d} · {short_title}"
+        )
+        b_theme.setToolTip(f"Teil {entry['part_number']}/12 · Kap. #{entry['chapter_num']:02d} · {entry['title_de']}")
+        b_theme.setProperty("class", "badgeCedar")
 
-            top = QHBoxLayout()
-            badge = QLabel(f"بَيْتٌ {idx} · {vs.get('meter', 'بَحْرُ الرَّجَزِ')}")
-            badge.setProperty("class", "badgeCedar")
-            btn_play = QPushButton("🔊 " + ("اِسْتَمِعْ لِلْبَيْتِ" if self.lang == "ar" else "Vers rezitieren (Lokal)"))
-            btn_play.setProperty("class", "secondaryBtn")
-            btn_play.clicked.connect(
-                lambda _=False, a=vs["ar_full"], d=vs["de"]: self._speak_verse(a, d)
+        b_counter = QLabel(f"Karussell {self._carousel_idx + 1} / {len(self._carousel_deck)} · {vs.get('meter', 'بَحْرُ الرَّجَزِ')}")
+        b_counter.setProperty("class", "badgeNeutral")
+
+        b_done = QLabel("✓ Trainiert" if is_trained else "○ Zum Trainieren")
+        b_done.setProperty("class", "badgeTeal" if is_trained else "badgeNeutral")
+
+        btn_v_train = QPushButton(
+            ("🎯 إِغْلَاقُ التَّدْرِيبِ" if self._verse_train_open else "🎯 تَدْرِيبُ هٰذَا البَيْتِ")
+            if self.lang == "ar"
+            else ("🎯 Training schließen" if self._verse_train_open else "🎯 Diesen Vers trainieren")
+        )
+        btn_v_train.setProperty("class", "tealBtn" if not self._verse_train_open else "secondaryBtn")
+        btn_v_train.clicked.connect(self._toggle_verse_train)
+
+        btn_v_edit = QPushButton(
+            ("✏️ إِغْلَاقُ التَّعْدِيلِ" if self._verse_edit_mode else "✏️ تَعْدِيلُ التَّرْجَمَةِ")
+            if self.lang == "ar"
+            else ("✏️ Bearbeiten beenden" if self._verse_edit_mode else "✏️ Übersetzung bearbeiten")
+        )
+        btn_v_edit.setProperty("class", "indigoBtn" if not self._verse_edit_mode else "secondaryBtn")
+        btn_v_edit.clicked.connect(self._toggle_verse_edit)
+
+        top.addWidget(b_theme)
+        top.addWidget(b_counter)
+        top.addWidget(b_done)
+        if is_edited:
+            ed_b = QLabel("✓ Bearbeitet")
+            ed_b.setProperty("class", "badgeIndigo")
+            top.addWidget(ed_b)
+        top.addStretch(1)
+        top.addWidget(btn_v_train)
+        top.addWidget(btn_v_edit)
+        hl.addLayout(top)
+
+        # Big Calligraphic Two-Hemistich Alfiyya Verse
+        verse_box = QFrame()
+        verse_box.setProperty("class", "softBox")
+        vbl = QVBoxLayout(verse_box)
+        vbl.setContentsMargins(16, 16, 16, 16)
+        vbl.setSpacing(8)
+
+        hem_row = QHBoxLayout()
+        hem_row.setSpacing(16)
+        lbl_ajuz = QLabel(vs["ar_ajuz"])
+        lbl_ajuz.setFont(QFont("Amiri", 22, QFont.Weight.Bold))
+        lbl_ajuz.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        lbl_ajuz.setWordWrap(True)
+
+        star = QLabel("✦")
+        star.setStyleSheet("color: #C2590A; font-size: 20px; font-weight: 800;")
+        star.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        star.setFixedWidth(28)
+
+        lbl_sadr = QLabel(vs["ar_sadr"])
+        lbl_sadr.setFont(QFont("Amiri", 22, QFont.Weight.Bold))
+        lbl_sadr.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        lbl_sadr.setWordWrap(True)
+
+        if self.lang == "ar":
+            hem_row.addWidget(lbl_sadr, 1)
+            hem_row.addWidget(star)
+            hem_row.addWidget(lbl_ajuz, 1)
+        else:
+            hem_row.addWidget(lbl_ajuz, 1)
+            hem_row.addWidget(star)
+            hem_row.addWidget(lbl_sadr, 1)
+        vbl.addLayout(hem_row)
+
+        if self.chk_latin.isChecked():
+            l_lat = QLabel(vs["latin"])
+            l_lat.setProperty("class", "muted")
+            l_lat.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            l_lat.setWordWrap(True)
+            vbl.addWidget(l_lat)
+
+        if self.chk_german.isChecked():
+            l_tr = QLabel(vs["de"])
+            l_tr.setStyleSheet("font-size: 14px; font-weight: 600;")
+            l_tr.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            l_tr.setWordWrap(True)
+            vbl.addWidget(l_tr)
+
+        hl.addWidget(verse_box)
+
+        # Live Computer Auto-Typewriter Strip right underneath the verse!
+        tw_box = QFrame()
+        tw_box.setProperty("class", "terminalBox")
+        twl = QHBoxLayout(tw_box)
+        twl.setContentsMargins(14, 8, 14, 8)
+        twl.setSpacing(10)
+        tw_tag = QLabel("⌨️ AUTO-TYP")
+        tw_tag.setStyleSheet("color: #A5B4FC; font-weight: 800; font-size: 10px; font-family: monospace; background: transparent;")
+        self.lbl_car_typewriter = QLabel(
+            "Klicke «⌨️ Auto-Tippen», um diesen Vers langsam Zeichen für Zeichen mit Computerschreibweise anzuzeigen…"
+            if self.lang != "ar"
+            else "اُنْقُرْ «⌨️ كِتَابَةٌ تِلْقَائِيَّةٌ» لِعَرْضِ البَيْتِ حَرْفًا بَعْدَ حَرْفٍ…"
+        )
+        self.lbl_car_typewriter.setFont(QFont("Amiri", 15, QFont.Weight.Bold))
+        self.lbl_car_typewriter.setStyleSheet("color: #F9FAFB; background: transparent;")
+        self.lbl_car_typewriter.setWordWrap(True)
+        self.lbl_car_typewriter.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        twl.addWidget(tw_tag)
+        twl.addWidget(self.lbl_car_typewriter, 1)
+        hl.addWidget(tw_box)
+
+        total_h = 285
+
+        # Optional Inline Live Translation Editor (when user clicks ✏️ Übersetzung bearbeiten)
+        if self._verse_edit_mode:
+            ed_box = QFrame()
+            ed_box.setProperty("class", "editBox")
+            ebl = QVBoxLayout(ed_box)
+            ebl.setContentsMargins(14, 12, 14, 12)
+            ebl.setSpacing(8)
+            eh = QLabel("✏️ Live-Editor: Umschrift & Deutsche Übersetzung dieses Verses")
+            eh.setProperty("class", "h3")
+            ebl.addWidget(eh)
+
+            self._inp_v_latin = QLineEdit(vs["latin"])
+            self._inp_v_latin.setPlaceholderText("Lateinische Umschrift…")
+            self._inp_v_de = QPlainTextEdit(vs["de"])
+            self._inp_v_de.setFixedHeight(74)
+            ebl.addWidget(QLabel("Umschrift (Lateinisch):"))
+            ebl.addWidget(self._inp_v_latin)
+            ebl.addWidget(QLabel("Deutsche Übersetzung:"))
+            ebl.addWidget(self._inp_v_de)
+
+            ebtn_row = QHBoxLayout()
+            btn_v_save = QPushButton("💾 Übersetzung live speichern")
+            btn_v_save.setProperty("class", "tealBtn")
+            btn_v_save.clicked.connect(self._save_verse_live_edit)
+            btn_v_orig = QPushButton("↺ Auf Original zurücksetzen")
+            btn_v_orig.setProperty("class", "secondaryBtn")
+            btn_v_orig.clicked.connect(self._reset_active_verse_chapter_edits)
+            ebtn_row.addWidget(btn_v_save)
+            ebtn_row.addWidget(btn_v_orig)
+            ebtn_row.addStretch(1)
+            ebl.addLayout(ebtn_row)
+            hl.addWidget(ed_box)
+            total_h += 220
+
+        # Optional Inline All-Verse Training Box (EVERY single Alfiyya verse can be trained!)
+        if self._verse_train_open:
+            cl = self._build_auto_cloze_for_verse(entry)
+            tr_box = QFrame()
+            tr_box.setProperty("class", "hintBox")
+            trl = QVBoxLayout(tr_box)
+            trl.setContentsMargins(14, 12, 14, 12)
+            trl.setSpacing(8)
+            th = QLabel("🎯 Vers-Training (Lücke ausfüllen — alle 134 Alfiyya-Verse trainierbar!)")
+            th.setProperty("class", "h3")
+            trl.addWidget(th)
+
+            self._lbl_vtrain_blank = QLabel(cl["blank"])
+            self._lbl_vtrain_blank.setFont(QFont("Amiri", 18, QFont.Weight.Bold))
+            self._lbl_vtrain_blank.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self._lbl_vtrain_blank.setWordWrap(True)
+            trl.addWidget(self._lbl_vtrain_blank)
+
+            opt_row = QHBoxLayout()
+            opt_row.setSpacing(8)
+            for opt in cl["options"]:
+                b = QPushButton(opt)
+                b.setFont(QFont("Amiri", 15, QFont.Weight.Bold))
+                b.setProperty("class", "secondaryBtn")
+                b.clicked.connect(
+                    lambda _=False, chosen=opt, data=cl, u=uid: self._check_carousel_verse_cloze(chosen, data, u)
+                )
+                opt_row.addWidget(b, 1)
+            trl.addLayout(opt_row)
+
+            inp_row = QHBoxLayout()
+            inp_t = QLineEdit()
+            inp_t.setPlaceholderText("Oder das fehlende arabische Wort direkt eintippen…")
+            btn_chk = QPushButton("Prüfen")
+            btn_chk.setProperty("class", "primaryBtn")
+            btn_chk.clicked.connect(
+                lambda _=False, le=inp_t, data=cl, u=uid: self._check_carousel_verse_cloze(le.text(), data, u)
             )
-            top.addWidget(badge)
-            top.addStretch(1)
-            top.addWidget(btn_play)
-            c_lay.addLayout(top)
+            inp_row.addWidget(inp_t, 1)
+            inp_row.addWidget(btn_chk)
+            trl.addLayout(inp_row)
 
-            # Classical two-hemistich layout: الصَّدْر ✦ العَجُز
-            hem_row = QHBoxLayout()
-            hem_row.setSpacing(14)
-            lbl_ajuz = QLabel(vs["ar_ajuz"])
-            lbl_ajuz.setFont(QFont("Amiri", 18, QFont.Weight.Bold))
-            lbl_ajuz.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            lbl_ajuz.setWordWrap(True)
+            self._lbl_vtrain_fb = QLabel("✓ Bereits trainiert!" if is_trained else "")
+            if is_trained:
+                self._lbl_vtrain_fb.setStyleSheet("color: #0D9488; font-weight: 700;")
+            self._lbl_vtrain_fb.setWordWrap(True)
+            trl.addWidget(self._lbl_vtrain_fb)
+            hl.addWidget(tr_box)
+            total_h += 225
 
-            star = QLabel("✦")
-            star.setStyleSheet("color: #B45309; font-size: 16px; font-weight: 800;")
-            star.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            star.setFixedWidth(24)
-
-            lbl_sadr = QLabel(vs["ar_sadr"])
-            lbl_sadr.setFont(QFont("Amiri", 18, QFont.Weight.Bold))
-            lbl_sadr.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            lbl_sadr.setWordWrap(True)
-
-            # In LTR, put Sadr on the right and Ajuz on the left (natural classical Arabic book layout!)
-            if self.lang == "ar":
-                hem_row.addWidget(lbl_sadr, 1)
-                hem_row.addWidget(star)
-                hem_row.addWidget(lbl_ajuz, 1)
-            else:
-                hem_row.addWidget(lbl_ajuz, 1)
-                hem_row.addWidget(star)
-                hem_row.addWidget(lbl_sadr, 1)
-            c_lay.addLayout(hem_row)
-
-            est_h = 118
-            if show_lat:
-                l_lat = QLabel(vs["latin"])
-                l_lat.setProperty("class", "muted")
-                l_lat.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                l_lat.setWordWrap(True)
-                c_lay.addWidget(l_lat)
-                est_h += 28
-            if show_de:
-                l_tr = QLabel(vs["de"])
-                l_tr.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                l_tr.setWordWrap(True)
-                c_lay.addWidget(l_tr)
-                est_h += 38
-
-            card.setMinimumHeight(est_h)
-            self._verses_lay.addWidget(card)
-            total_h += est_h + 14
-
+        hero.setMinimumHeight(total_h)
+        self._verses_lay.addWidget(hero)
         self._verses_lay.addStretch(1)
-        self._verses_body.setMinimumHeight(total_h)
+        self._verses_body.setMinimumHeight(total_h + 24)
         self._verses_body.updateGeometry()
+
+    def _toggle_verse_edit(self) -> None:
+        self._verse_edit_mode = not self._verse_edit_mode
+        self._render_verses()
+
+    def _toggle_verse_train(self) -> None:
+        self._verse_train_open = not self._verse_train_open
+        self._render_verses()
+
+    def _check_carousel_verse_cloze(self, chosen: str, cl: dict[str, Any], uid: str) -> None:
+        if _norm_ar(chosen) == _norm_ar(cl["answer"]):
+            full_v = cl["blank"].replace("______", cl["answer"])
+            self._lbl_vtrain_blank.setText(full_v)
+            self._lbl_vtrain_fb.setText(f"✓ Perfekt! Vers gemeistert: {cl['answer']}")
+            self._lbl_vtrain_fb.setStyleSheet("color: #0D9488; font-weight: 700;")
+            self._mark_verse_trained(uid)
+            self._speak_verse(full_v, cl["hint_de"])
+        else:
+            self._lbl_vtrain_fb.setText("✗ Noch nicht ganz — probiere eine andere Antwort!")
+            self._lbl_vtrain_fb.setStyleSheet("color: #DC2626; font-weight: 600;")
+
+    def _save_verse_live_edit(self) -> None:
+        entry = self._active_carousel_entry()
+        if not entry:
+            return
+        new_lat = self._inp_v_latin.text().strip()
+        new_de = self._inp_v_de.toPlainText().strip()
+        self.store.save_levelc_edits(
+            entry["chapter_id"],
+            verse_index=entry["verse_index"],
+            verse_de=new_de,
+            verse_latin=new_lat,
+        )
+        self._reload_chapters_in_place(keep_carousel_idx=self._carousel_idx)
+        self._verse_edit_mode = False
+        self._render_all_tabs()
+
+    def _reset_active_verse_chapter_edits(self) -> None:
+        entry = self._active_carousel_entry()
+        if not entry:
+            return
+        self.store.reset_levelc_chapter_edits(entry["chapter_id"])
+        self._reload_chapters_in_place(keep_carousel_idx=self._carousel_idx)
+        self._verse_edit_mode = False
+        self._render_all_tabs()
+
+    def _reload_chapters_in_place(self, keep_carousel_idx: int = 0) -> None:
+        self._data = self.store.get_levelc_ibnaqil()
+        self._parts = self._data.get("parts", [])
+        self._chapters = self._data.get("chapters", [])
+        if self._current:
+            cid = self._current["id"]
+            self._current = next((c for c in self._chapters if c["id"] == cid), self._current)
+        self._rebuild_carousel_deck()
+        if self._carousel_deck:
+            self._carousel_idx = max(0, min(keep_carousel_idx, len(self._carousel_deck) - 1))
+
+    def _start_carousel_typewriter(self) -> None:
+        entry = self._active_carousel_entry()
+        if not entry:
+            return
+        vs = entry["verse"]
+        self._tw_target = vs["ar_full"]
+        self._tw_pos = 0
+        self._tw_timer.start()
+        self._speak_verse(vs["ar_full"], vs["de"])
+
+    def _tick_carousel_typewriter(self) -> None:
+        if not self._tw_target:
+            self._tw_timer.stop()
+            return
+        self._tw_pos += 1
+        # Advance across combining Arabic diacritics smoothly so each base letter appears cleanly
+        while self._tw_pos < len(self._tw_target) and "\u064b" <= self._tw_target[self._tw_pos] <= "\u065f":
+            self._tw_pos += 1
+        shown = self._tw_target[: self._tw_pos]
+        if self._tw_pos >= len(self._tw_target):
+            self.lbl_car_typewriter.setText(f"{shown}  ✓")
+            self._tw_timer.stop()
+        else:
+            self.lbl_car_typewriter.setText(f"{shown}▌")
+
+    def _emit_open_studio(self) -> None:
+        entry = self._active_carousel_entry()
+        cid = entry["chapter_id"] if entry else (self._current["id"] if self._current else "ibnaqil_01")
+        self.open_recitation_studio.emit("levelc", cid)
 
     def _speak_verse(self, ar_text: str, de_text: str) -> None:
         self.anim.set_speech(ar_text, de_text, speaker="malik", speaking_ticks=140)
         self.audio.play_arabic(ar_text)
+
+    def _play_active_carousel_verse(self) -> None:
+        entry = self._active_carousel_entry()
+        if entry:
+            vs = entry["verse"]
+            self._speak_verse(vs["ar_full"], vs["de"])
+        else:
+            self._play_all_verses()
 
     def _play_all_verses(self) -> None:
         self._stop_sequence()
@@ -844,7 +1338,104 @@ class LevelCView(QWidget):
 
     def _stop_sequence(self) -> None:
         self._seq_timer.stop()
+        self._tw_timer.stop()
         self._play_queue.clear()
+
+    # ------------------------------------------------------------------ Live Editor for Ibn ʿAqīl Sharḥ
+    def _toggle_sharh_edit(self) -> None:
+        self._sharh_edit_mode = not self._sharh_edit_mode
+        self._render_sharh()
+
+    def _cancel_sharh_edit(self) -> None:
+        self._sharh_edit_mode = False
+        self._render_sharh()
+
+    def _save_sharh_live_edits(self) -> None:
+        if not self._current or not self._sharh_editors:
+            return
+        vc_list = [ed.toPlainText().strip() for ed in self._sharh_editors.get("vc", [])]
+        patch = {
+            "summary_de": self._sharh_editors["summary_de"].toPlainText().strip(),
+            "summary_ar": self._sharh_editors["summary_ar"].toPlainText().strip(),
+            "deep_logic_de": self._sharh_editors["deep_logic_de"].toPlainText().strip(),
+            "key_rule_de": self._sharh_editors["key_rule_de"].toPlainText().strip(),
+            "key_rule_ar": self._sharh_editors["key_rule_ar"].toPlainText().strip(),
+            "pitfall_de": self._sharh_editors["pitfall_de"].toPlainText().strip(),
+            "reading_tip_de": self._sharh_editors["reading_tip_de"].toPlainText().strip(),
+            "verse_commentaries_de": vc_list,
+        }
+        self.store.save_levelc_edits(self._current["id"], sharh_patch=patch)
+        self._reload_chapters_in_place(keep_carousel_idx=self._carousel_idx)
+        self._sharh_edit_mode = False
+        self._render_all_tabs()
+
+    def _reset_chapter_edits(self) -> None:
+        if not self._current:
+            return
+        self.store.reset_levelc_chapter_edits(self._current["id"])
+        self._reload_chapters_in_place(keep_carousel_idx=self._carousel_idx)
+        self._sharh_edit_mode = False
+        self._render_all_tabs()
+
+    def _render_sharh_live_editor(self, ch: dict[str, Any]) -> None:
+        sh = ch.get("sharh", {})
+        self._sharh_editors = {}
+
+        box = QFrame()
+        box.setProperty("class", "editBox")
+        bl = QVBoxLayout(box)
+        bl.setContentsMargins(18, 16, 18, 16)
+        bl.setSpacing(10)
+
+        hdr = QLabel(
+            f"✏️ Live-Editor · Ibn ʿAqīl Interpretation — #{ch['number']:02d} {ch['title_de']}"
+        )
+        hdr.setProperty("class", "h2")
+        bl.addWidget(hdr)
+
+        sub = QLabel("Alle Änderungen werden sofort lokal gespeichert (bleiben auch nach zukünftigen ZIP-Updates erhalten!).")
+        sub.setProperty("class", "muted")
+        sub.setWordWrap(True)
+        bl.addWidget(sub)
+
+        def add_area(key: str, label: str, val: str, h: int = 86, rtl: bool = False) -> None:
+            lb = QLabel(label)
+            lb.setProperty("class", "h3")
+            ed = QPlainTextEdit(val)
+            ed.setFixedHeight(h)
+            if rtl:
+                ed.setFont(QFont("Amiri", 14))
+                ed.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+            bl.addWidget(lb)
+            bl.addWidget(ed)
+            self._sharh_editors[key] = ed
+
+        add_area("summary_de", "1. Haupt-Erläuterung (Deutsch):", sh.get("summary_de", ""), 96)
+        add_area("summary_ar", "1b. Haupt-Erläuterung (Arabisch · الشَّرْحُ):", sh.get("summary_ar", ""), 86, rtl=True)
+
+        vc_eds: list[QPlainTextEdit] = []
+        for vc in sh.get("verse_commentary", []):
+            lb = QLabel(f"2. Vers {vc['verse_num']}-Auslegung ({vc['ar_sadr']}):")
+            lb.setProperty("class", "h3")
+            ed = QPlainTextEdit(vc.get("explain_de", ""))
+            ed.setFixedHeight(84)
+            bl.addWidget(lb)
+            bl.addWidget(ed)
+            vc_eds.append(ed)
+        self._sharh_editors["vc"] = vc_eds
+
+        add_area("deep_logic_de", "3. Grammatische Tiefenanalyse (Deutsch):", sh.get("deep_logic_de", ""), 96)
+        add_area("key_rule_de", "4a. Goldene Merkregel (Deutsch):", sh.get("key_rule_de", ""), 68)
+        add_area("key_rule_ar", "4b. Goldene Merkregel (Arabisch):", sh.get("key_rule_ar", ""), 68, rtl=True)
+        add_area("pitfall_de", "⚠️ Häufige Stolperfalle (Deutsch):", sh.get("pitfall_de", ""), 64)
+        add_area("reading_tip_de", "💡 Praxis-Tipp beim Lesen (Deutsch):", sh.get("reading_tip_de", ""), 64)
+
+        total_h = 840 + len(vc_eds) * 116
+        box.setMinimumHeight(total_h)
+        self._sharh_lay.addWidget(box)
+        self._sharh_lay.addStretch(1)
+        self._sharh_body.setMinimumHeight(total_h + 24)
+        self._sharh_body.updateGeometry()
 
     # ------------------------------------------------------------------ Render B: Deep Ibn ʿAqīl Sharḥ & Schawāhid
     def _render_sharh(self) -> None:
@@ -852,6 +1443,17 @@ class LevelCView(QWidget):
         if not self._current:
             return
         ch = self._current
+        has_edits = self.store.has_levelc_custom_edits(ch["id"])
+        self.btn_sharh_edit.setVisible(not self._sharh_edit_mode)
+        self.btn_sharh_save.setVisible(self._sharh_edit_mode)
+        self.btn_sharh_cancel.setVisible(self._sharh_edit_mode)
+        self.lbl_sharh_edited_badge.setVisible(has_edits and not self._sharh_edit_mode)
+        self.btn_sharh_reset.setVisible(has_edits)
+
+        if self._sharh_edit_mode:
+            self._render_sharh_live_editor(ch)
+            return
+
         sh = ch.get("sharh", {})
         total_h = 24
 

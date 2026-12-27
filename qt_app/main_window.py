@@ -1,4 +1,4 @@
-"""Main Window for Bayan (بيان) v5.0.0 — Modern Offline-First Python Qt6 Desktop App with Top Menu Bar, Settings & ZIP Updater."""
+"""Main Window for Bayan (بيان) v9.0.0 — Figma-Styled Offline-First Python Qt6 Desktop App with Top Menu Bar, Recitation & Auto-Typing Studio, Live Editor & ZIP Updater."""
 
 from __future__ import annotations
 
@@ -13,10 +13,13 @@ from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QMainWindow,
     QMessageBox,
+    QPlainTextEdit,
     QPushButton,
     QStackedWidget,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -27,6 +30,7 @@ from app.template_store import TemplateStore
 from app.updater import apply_zip_update, build_release_zip, get_version
 from qt_app.audio_engine import OfflineAudioEngine
 from qt_app.i18n import tr
+from qt_app.recitation_studio import RecitationStudioDialog
 from qt_app.settings_dialog import SettingsDialog
 from qt_app.theme import get_stylesheet
 from qt_app.views.articulation_view import ArticulationView
@@ -113,6 +117,7 @@ class BayanMainWindow(QMainWindow):
         self.lbl_progress.setProperty("class", "badgeTeal")
 
         self.chk_slow = QCheckBox()
+        self.chk_slow.setToolTip("Langsame Aussprache (0,65×)")
         self.chk_slow.toggled.connect(self._on_slow_toggled)
 
         self.btn_network = QPushButton()
@@ -121,10 +126,18 @@ class BayanMainWindow(QMainWindow):
         self.btn_network.setChecked(self.network_enabled)
         self.btn_network.toggled.connect(self._on_network_toggled)
 
+        self.btn_recitation = QPushButton("🎙")
+        self.btn_recitation.setProperty("class", "indigoBtn")
+        self.btn_recitation.setToolTip("Rezitations- & Computer-Auto-Tipp-Studio öffnen (Ctrl+R)")
+        self.btn_recitation.setFixedSize(34, 32)
+        self.btn_recitation.setStyleSheet("padding: 0px;")
+        self.btn_recitation.clicked.connect(lambda: self.open_recitation_studio())
+
         self.btn_settings = QPushButton("⚙")
         self.btn_settings.setProperty("class", "secondaryBtn")
         self.btn_settings.setToolTip("Einstellungen · Lokale Aussprache · Design · ZIP-Update (Ctrl+,)")
-        self.btn_settings.setFixedWidth(36)
+        self.btn_settings.setFixedSize(34, 32)
+        self.btn_settings.setStyleSheet("padding: 0px;")
         self.btn_settings.clicked.connect(lambda: self.open_settings(0))
 
         self.btn_lang = QPushButton("عربي")
@@ -135,6 +148,7 @@ class BayanMainWindow(QMainWindow):
         top_lay.addWidget(self.lbl_progress)
         top_lay.addWidget(self.chk_slow)
         top_lay.addWidget(self.btn_network)
+        top_lay.addWidget(self.btn_recitation)
         top_lay.addWidget(self.btn_settings)
         top_lay.addWidget(self.btn_lang)
         outer.addWidget(top_bar)
@@ -182,6 +196,7 @@ class BayanMainWindow(QMainWindow):
         self.view_level2.progress_changed.connect(self._update_progress_pill)
         self.view_levelb.progress_changed.connect(self._update_progress_pill)
         self.view_levelc.progress_changed.connect(self._update_progress_pill)
+        self.view_levelc.open_recitation_studio.connect(self.open_recitation_studio)
 
         self._apply_language()
         self.view_levelb.set_dark_mode(self.theme_name == "dark")
@@ -232,15 +247,15 @@ class BayanMainWindow(QMainWindow):
 
         self.menu_settings.addSeparator()
 
-        self.act_theme_warm = QAction("☀ Design: Warm Editorial (Hell)", self)
+        self.act_theme_warm = QAction("☀ Design: Figma Editorial (Hell)", self)
         self.act_theme_warm.triggered.connect(lambda: self.apply_theme("warm"))
         self.menu_settings.addAction(self.act_theme_warm)
 
-        self.act_theme_dark = QAction("🌙 Design: Modern Slate (Dunkel)", self)
+        self.act_theme_dark = QAction("🌙 Design: Figma Studio (Dunkel)", self)
         self.act_theme_dark.triggered.connect(lambda: self.apply_theme("dark"))
         self.menu_settings.addAction(self.act_theme_dark)
 
-        self.act_theme_oasis = QAction("🌿 Design: Oase (Modern Smaragd)", self)
+        self.act_theme_oasis = QAction("🌿 Design: Figma Oase (Smaragd)", self)
         self.act_theme_oasis.triggered.connect(lambda: self.apply_theme("oasis"))
         self.menu_settings.addAction(self.act_theme_oasis)
 
@@ -261,8 +276,15 @@ class BayanMainWindow(QMainWindow):
         self.act_toggle_net.toggled.connect(lambda on: self.btn_network.setChecked(on))
         self.menu_settings.addAction(self.act_toggle_net)
 
-        # 3. Ansicht (Quick Jump to Modules)
+        # 3. Ansicht (Recitation & Auto-Typing Studio + Quick Jump to Modules)
         self.menu_view = mb.addMenu("Ansicht")
+
+        self.act_recitation_studio = QAction("🎙 Rezitations- && Auto-Tipp-Studio…", self)
+        self.act_recitation_studio.setShortcut(QKeySequence("Ctrl+R"))
+        self.act_recitation_studio.triggered.connect(lambda: self.open_recitation_studio())
+        self.menu_view.addAction(self.act_recitation_studio)
+        self.menu_view.addSeparator()
+
         for idx, label in enumerate([
             "1 · Artikulation && Schreiben",
             "2 · Großbild-Karussell",
@@ -271,7 +293,7 @@ class BayanMainWindow(QMainWindow):
             "5 · Template && Medien",
             "6 · Stufe 2 (100 Comics && Sprüche)",
             "7 · Stufe B (Grammatik && 30 Nasreddin-Anekdoten)",
-            "8 · Stufe C (Sharḥ Ibn ʿAqīl · 68 Kapitel · Alfiyya)",
+            "8 · Stufe C (Sharḥ Ibn ʿAqīl · Lyrik-Karussell · 68 Kapitel)",
         ]):
             act = QAction(label, self)
             act.triggered.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -303,6 +325,7 @@ class BayanMainWindow(QMainWindow):
             self.act_open_settings.setText("⚙ فتح الإعدادات…")
             self.act_voice_hf.setText("🔊 إعداد الصوت وHugging Face…")
             self.act_toggle_lang.setText("🌐 تبديل اللغة (عربي ↔ DE)")
+            self.act_recitation_studio.setText("🎙 استوديو الإلقاء والكتابة التلقائية…")
         else:
             self.menu_file.setTitle("Datei")
             self.menu_settings.setTitle("Einstellungen")
@@ -315,8 +338,22 @@ class BayanMainWindow(QMainWindow):
             self.act_open_settings.setText("⚙ Einstellungen öffnen…")
             self.act_voice_hf.setText("🔊 Stimme && Hugging Face einrichten…")
             self.act_toggle_lang.setText("🌐 Sprache wechseln (DE ↔ عربي)")
+            self.act_recitation_studio.setText("🎙 Rezitations- && Auto-Tipp-Studio…")
 
-    # ------------------------------------------------------------------ Settings, Themes & ZIP Actions
+    # ------------------------------------------------------------------ Settings, Recitation Studio, Themes & ZIP Actions
+    def open_recitation_studio(self, source: str = "levelc", item_id: str = "") -> None:
+        """Open the dedicated Recitation & Slow Computer Auto-Typing Studio window."""
+        dlg = RecitationStudioDialog(
+            self.store,
+            self.audio,
+            initial_source=source or "levelc",
+            initial_item_id=item_id or "",
+            lang=self.lang,
+            parent=self,
+        )
+        dlg.setStyleSheet(self.styleSheet())
+        dlg.exec()
+
     def open_settings(self, initial_tab: int = 0) -> None:
         dlg = SettingsDialog(self.audio, initial_tab=initial_tab, parent=self)
         dlg.settings_applied.connect(self._on_settings_applied)
@@ -393,14 +430,15 @@ class BayanMainWindow(QMainWindow):
         QMessageBox.information(
             self,
             f"Über Bayan v{get_version()}",
-            f"<b>Bayan (بَيَان) v{get_version()}</b><br>"
+            f"<b>Bayan (بَيَان) v{get_version()}</b> — Figma-UI Edition<br>"
             "Modernes 100 % Offline-First Python-Qt6-Lernprogramm für Arabisch.<br><br>"
             "• <b>Stufe 1</b>: 28 Buchstaben, Artikulation, Karussell, Wortpaare, Quiz & Template-Studio<br>"
             "• <b>Stufe 2</b>: 100 animierte Comic-Dialoge, 100 berühmte Sprüche, Schreiben, Lückentext & 100-%-Check<br>"
-            "• <b>Stufe B</b>: 6 langsame Grammatik-Lektionen & 30 animierte Mullah-Nasreddin-Anekdoten (جُحَا)<br>"
-            "• <b>Stufe C</b>: Komplettes Werk <i>Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik</i> (12 Teile · 68 Kapitel · 134 Verse · Majlis- & Iʿrāb-Animationen)<br>"
-            f"• <b>Lokales Sprachpaket</b>: {d['bundled_count']} vorinstallierte MP3-Aussprachen ({d['bundled_mb']} MB · 100 % lokal)<br>"
-            "• <b>Updates</b>: Sicherer ZIP-Updater über <i>Datei → Aus ZIP-Datei aktualisieren…</i>",
+            "• <b>Stufe B</b>: 6 langsame Grammatik-Lektionen, Mindmaps & 30 animierte Mullah-Nasreddin-Anekdoten (جُحَا)<br>"
+            "• <b>Stufe C</b>: Komplettes Werk <i>Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik</i> (12 Teile · 68 Kapitel · 134 Verse · Themen-Lyrik-Karussell · Alle-Verse-Training · Live-Editor · Mindmaps · Majlis- & Iʿrāb-Animationen)<br>"
+            "• <b>Rezitations- & Auto-Tipp-Studio</b>: Menüfenster (<i>Ansicht → 🎙 Rezitations- & Auto-Tipp-Studio…</i>, <code>Ctrl+R</code>) mit langsamem Computer-Auto-Tippen & leuchtender Arabisch-Tastatur<br>"
+            f"• <b>Menschenähnliche Neural-Stimme (100 % lokal)</b>: {d['bundled_count']} vorinstallierte MP3-Aussprachen ({d['bundled_mb']} MB)<br>"
+            "• <b>Updates</b>: Sicherer ZIP-Updater über <i>Datei → Aus ZIP-Datei aktualisieren…</i> (eigene Live-Bearbeitungen bleiben erhalten)",
         )
 
     # ------------------------------------------------------------------ Navigation & Language
@@ -501,7 +539,9 @@ class BayanMainWindow(QMainWindow):
         self._update_progress_pill()
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
-        if self.stack.currentIndex() == 1:
+        focused = self.focusWidget()
+        in_editor = isinstance(focused, (QLineEdit, QPlainTextEdit, QTextEdit))
+        if not in_editor and self.stack.currentIndex() == 1:
             if event.key() == Qt.Key.Key_Right:
                 self.view_carousel.step(-1 if self.lang == "ar" else 1)
                 return
@@ -510,6 +550,18 @@ class BayanMainWindow(QMainWindow):
                 return
             if event.key() == Qt.Key.Key_Space:
                 self.view_carousel.play_active_word()
+                return
+        elif (
+            not in_editor
+            and self.stack.currentIndex() == 7
+            and self.view_levelc._active_subtab == 0
+            and not self.view_levelc._verse_edit_mode
+        ):
+            if event.key() == Qt.Key.Key_Right:
+                self.view_levelc._step_carousel(-1 if self.lang == "ar" else 1)
+                return
+            if event.key() == Qt.Key.Key_Left:
+                self.view_levelc._step_carousel(1 if self.lang == "ar" else -1)
                 return
         super().keyPressEvent(event)
 

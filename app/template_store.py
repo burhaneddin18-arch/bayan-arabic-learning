@@ -22,6 +22,7 @@ DEFAULT_TEMPLATE_PATH = DATA_DIR / "arabic_level1_template.json"
 LEVEL2_STORIES_PATH = DATA_DIR / "arabic_level2_stories.json"
 LEVELB_NASREDDIN_PATH = DATA_DIR / "arabic_levelb_nasreddin.json"
 LEVELC_IBNAQIL_PATH = DATA_DIR / "arabic_levelc_ibn_aqil.json"
+LEVELC_EDITS_PATH = DATA_DIR / "levelc_custom_edits.json"
 PROGRESS_PATH = DATA_DIR / "progress.json"
 CUSTOM_TEMPLATES_DIR = DATA_DIR / "custom_templates"
 
@@ -45,6 +46,7 @@ class TemplateStore:
         self._data: dict[str, Any] = self._load_from_disk()
         self._level2: dict[str, Any] = self._load_level2_from_disk()
         self._levelb: dict[str, Any] = self._load_levelb_from_disk()
+        self._levelc_edits: dict[str, Any] = self._load_levelc_edits_from_disk()
         self._levelc: dict[str, Any] = self._load_levelc_from_disk()
         self._progress: dict[str, Any] = self._load_progress()
 
@@ -59,7 +61,7 @@ class TemplateStore:
                 return json.loads(LEVEL2_STORIES_PATH.read_text(encoding="utf-8"))
             except Exception:
                 pass
-        return {"id": "arabic-level-2-comics-100", "version": "7.0.0", "themes": [], "stories": []}
+        return {"id": "arabic-level-2-comics-100", "version": "9.0.0", "themes": [], "stories": []}
 
     def _load_levelb_from_disk(self) -> dict[str, Any]:
         if LEVELB_NASREDDIN_PATH.exists():
@@ -67,20 +69,129 @@ class TemplateStore:
                 return json.loads(LEVELB_NASREDDIN_PATH.read_text(encoding="utf-8"))
             except Exception:
                 pass
-        return {"id": "arabic-level-b-nasreddin-30", "version": "7.0.0", "units": [], "anecdotes": []}
+        return {"id": "arabic-level-b-nasreddin-30", "version": "9.0.0", "units": [], "anecdotes": []}
+
+    def _load_levelc_edits_from_disk(self) -> dict[str, Any]:
+        if LEVELC_EDITS_PATH.exists():
+            try:
+                data = json.loads(LEVELC_EDITS_PATH.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return data
+            except Exception:
+                pass
+        return {}
+
+    def _apply_levelc_edits(self, data: dict[str, Any]) -> dict[str, Any]:
+        """Overlay user's live edits onto base Sharḥ Ibn ʿAqīl dataset non-destructively."""
+        if not self._levelc_edits:
+            return data
+        for ch in data.get("chapters", []):
+            ed = self._levelc_edits.get(ch.get("id"))
+            if not isinstance(ed, dict):
+                continue
+            # Verse translations & transliterations
+            v_edits = ed.get("verses") or {}
+            for idx_str, v_patch in v_edits.items():
+                try:
+                    v_idx = int(idx_str)
+                except ValueError:
+                    continue
+                if 0 <= v_idx < len(ch.get("verses", [])) and isinstance(v_patch, dict):
+                    if "de" in v_patch:
+                        ch["verses"][v_idx]["de"] = str(v_patch["de"])
+                    if "latin" in v_patch:
+                        ch["verses"][v_idx]["latin"] = str(v_patch["latin"])
+            # Sharḥ interpretation fields
+            sh_patch = ed.get("sharh") or {}
+            if isinstance(sh_patch, dict):
+                sh = ch.setdefault("sharh", {})
+                for key in (
+                    "summary_de",
+                    "summary_ar",
+                    "key_rule_de",
+                    "key_rule_ar",
+                    "deep_logic_de",
+                    "pitfall_de",
+                    "reading_tip_de",
+                ):
+                    if key in sh_patch:
+                        sh[key] = str(sh_patch[key])
+                vc_list = sh_patch.get("verse_commentaries_de")
+                if isinstance(vc_list, list):
+                    for i, txt in enumerate(vc_list):
+                        if i < len(sh.get("verse_commentary", [])):
+                            sh["verse_commentary"][i]["explain_de"] = str(txt)
+                # Keep Mindmap rule node synced with live edited key rule
+                mm = ch.get("mindmap") or {}
+                for br in mm.get("branches", []):
+                    if br.get("id") == "rules" and br.get("nodes"):
+                        if "key_rule_de" in sh_patch:
+                            br["nodes"][0]["detail_de"] = str(sh_patch["key_rule_de"])
+                        if "key_rule_ar" in sh_patch:
+                            br["nodes"][0]["detail_ar"] = str(sh_patch["key_rule_ar"])
+        return data
 
     def _load_levelc_from_disk(self) -> dict[str, Any]:
         if LEVELC_IBNAQIL_PATH.exists():
             try:
-                return json.loads(LEVELC_IBNAQIL_PATH.read_text(encoding="utf-8"))
+                raw = json.loads(LEVELC_IBNAQIL_PATH.read_text(encoding="utf-8"))
+                return self._apply_levelc_edits(raw)
             except Exception:
                 pass
-        return {"id": "arabic-level-c-ibn-aqil-alfiyya-68", "version": "7.0.0", "parts": [], "chapters": []}
+        return {"id": "arabic-level-c-ibn-aqil-alfiyya-68", "version": "9.0.0", "parts": [], "chapters": []}
+
+    def save_levelc_edits(
+        self,
+        chapter_id: str,
+        *,
+        verse_index: int | None = None,
+        verse_de: str | None = None,
+        verse_latin: str | None = None,
+        sharh_patch: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Persist live edits to Alfiyya translations and Ibn ʿAqīl Sharḥ commentary."""
+        entry = self._levelc_edits.setdefault(chapter_id, {})
+        if verse_index is not None:
+            v_map = entry.setdefault("verses", {})
+            vp = v_map.setdefault(str(verse_index), {})
+            if verse_de is not None:
+                vp["de"] = verse_de.strip()
+            if verse_latin is not None:
+                vp["latin"] = verse_latin.strip()
+        if sharh_patch:
+            s_map = entry.setdefault("sharh", {})
+            for k, val in sharh_patch.items():
+                if val is not None:
+                    s_map[k] = val
+        LEVELC_EDITS_PATH.write_text(
+            json.dumps(self._levelc_edits, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        self._levelc = self._load_levelc_from_disk()
+        return next((c for c in self._levelc.get("chapters", []) if c["id"] == chapter_id), {})
+
+    def reset_levelc_chapter_edits(self, chapter_id: str) -> dict[str, Any]:
+        """Restore original scholarly translations & Ibn ʿAqīl commentary for a chapter."""
+        if chapter_id in self._levelc_edits:
+            del self._levelc_edits[chapter_id]
+            if self._levelc_edits:
+                LEVELC_EDITS_PATH.write_text(
+                    json.dumps(self._levelc_edits, ensure_ascii=False, indent=2),
+                    encoding="utf-8",
+                )
+            elif LEVELC_EDITS_PATH.exists():
+                LEVELC_EDITS_PATH.unlink(missing_ok=True)
+        self._levelc = self._load_levelc_from_disk()
+        return next((c for c in self._levelc.get("chapters", []) if c["id"] == chapter_id), {})
+
+    def has_levelc_custom_edits(self, chapter_id: str) -> bool:
+        return chapter_id in self._levelc_edits
 
     def reload(self) -> None:
         self._data = self._load_from_disk()
         self._level2 = self._load_level2_from_disk()
         self._levelb = self._load_levelb_from_disk()
+        self._levelc_edits = self._load_levelc_edits_from_disk()
         self._levelc = self._load_levelc_from_disk()
         self._progress = self._load_progress()
 
@@ -91,6 +202,7 @@ class TemplateStore:
                 data.setdefault("completed_stories", [])
                 data.setdefault("completed_nasreddin", [])
                 data.setdefault("completed_ibnaqil", [])
+                data.setdefault("trained_alfiyya_verses", [])
                 return data
             except Exception:
                 pass
@@ -100,6 +212,7 @@ class TemplateStore:
             "completed_stories": [],
             "completed_nasreddin": [],
             "completed_ibnaqil": [],
+            "trained_alfiyya_verses": [],
             "quiz_correct": 0,
             "quiz_total": 0,
         }
@@ -108,6 +221,7 @@ class TemplateStore:
         self._progress.setdefault("completed_stories", [])
         self._progress.setdefault("completed_nasreddin", [])
         self._progress.setdefault("completed_ibnaqil", [])
+        self._progress.setdefault("trained_alfiyya_verses", [])
         return self._progress
 
     def save_progress(self, req: ProgressUpdateRequest) -> dict[str, Any]:
@@ -126,12 +240,18 @@ class TemplateStore:
             if req.completed_ibnaqil is not None
             else sorted(set(self._progress.get("completed_ibnaqil", [])))
         )
+        verses = (
+            sorted(set(req.trained_alfiyya_verses))
+            if req.trained_alfiyya_verses is not None
+            else sorted(set(self._progress.get("trained_alfiyya_verses", [])))
+        )
         self._progress = {
             "mastered_letters": sorted(set(req.mastered_letters)),
             "mastered_words": sorted(set(req.mastered_words)),
             "completed_stories": stories,
             "completed_nasreddin": nasreddin,
             "completed_ibnaqil": ibnaqil,
+            "trained_alfiyya_verses": verses,
             "quiz_correct": max(0, req.quiz_correct),
             "quiz_total": max(0, req.quiz_total),
         }

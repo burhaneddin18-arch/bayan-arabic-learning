@@ -67,8 +67,24 @@ class ProgressUpdateRequest(BaseModel):
     completed_stories: list[str] | None = None
     completed_nasreddin: list[str] | None = None
     completed_ibnaqil: list[str] | None = None
+    trained_alfiyya_verses: list[str] | None = None
     quiz_correct: int = 0
     quiz_total: int = 0
+
+
+class LevelCEditRequest(BaseModel):
+    chapter_id: str = Field(..., min_length=1)
+    verse_index: int | None = None
+    verse_de: str | None = None
+    verse_latin: str | None = None
+    summary_de: str | None = None
+    summary_ar: str | None = None
+    key_rule_de: str | None = None
+    key_rule_ar: str | None = None
+    deep_logic_de: str | None = None
+    pitfall_de: str | None = None
+    reading_tip_de: str | None = None
+    verse_commentaries_de: list[str] | None = None
 
 
 class ZipUrlUpdateRequest(BaseModel):

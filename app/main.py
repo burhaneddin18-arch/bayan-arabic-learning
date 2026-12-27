@@ -21,6 +21,7 @@ from app.media_service import (
 )
 from app.models import (
     CarouselFilterRequest,
+    LevelCEditRequest,
     MediaUrlFetchRequest,
     ProgressUpdateRequest,
     TtsGenerateRequest,
@@ -106,6 +107,38 @@ async def get_levelb_nasreddin() -> dict[str, Any]:
 @app.get("/api/levelc/ibnaqil")
 async def get_levelc_ibnaqil() -> dict[str, Any]:
     return store.get_levelc_ibnaqil()
+
+
+@app.post("/api/levelc/edits")
+async def save_levelc_edits(req: LevelCEditRequest) -> dict[str, Any]:
+    sharh_patch = {
+        k: getattr(req, k)
+        for k in (
+            "summary_de",
+            "summary_ar",
+            "key_rule_de",
+            "key_rule_ar",
+            "deep_logic_de",
+            "pitfall_de",
+            "reading_tip_de",
+            "verse_commentaries_de",
+        )
+        if getattr(req, k) is not None
+    }
+    ch = store.save_levelc_edits(
+        req.chapter_id,
+        verse_index=req.verse_index,
+        verse_de=req.verse_de,
+        verse_latin=req.verse_latin,
+        sharh_patch=sharh_patch or None,
+    )
+    return {"status": "saved", "chapter": ch}
+
+
+@app.delete("/api/levelc/edits/{chapter_id}")
+async def reset_levelc_edits(chapter_id: str) -> dict[str, Any]:
+    ch = store.reset_levelc_chapter_edits(chapter_id)
+    return {"status": "reset", "chapter": ch}
 
 
 @app.get("/api/progress")

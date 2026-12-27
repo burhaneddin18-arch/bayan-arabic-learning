@@ -52,6 +52,7 @@ ALLOWED_TOP_LEVEL = {
 PRESERVED_PATHS = {
     "app/data/progress.json",
     "app/data/settings.json",
+    "app/data/levelc_custom_edits.json",
 }
 PRESERVED_PREFIXES = (
     "app/data/custom_templates/",
