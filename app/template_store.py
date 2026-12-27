@@ -464,17 +464,22 @@ class TemplateStore:
             pos_set = set(filters.positions)
             vowel_set = set(filters.vowel_types)
 
+            pos_rank = {"initial": 0, "medial": 1, "final": 2}
             for letter in self._data.get("letters", []):
                 if letter_set and letter["id"] not in letter_set:
                     continue
                 if zone_set and letter["zone"] not in zone_set:
                     continue
-                for word in letter.get("words", []):
+                ordered_words = sorted(
+                    letter.get("words", []),
+                    key=lambda w: (0 if w.get("vowel_type") == "kurz" else 1, pos_rank.get(w.get("position", ""), 9)),
+                )
+                for word in ordered_words:
                     if pos_set and word["position"] not in pos_set:
                         continue
                     if vowel_set and word["vowel_type"] not in vowel_set:
                         continue
-                    if filters.only_illustrated and word.get("image_kind") != "watercolor":
+                    if filters.only_illustrated and word.get("image_kind") not in ("watercolor", "photo"):
                         continue
                     card = copy.deepcopy(word)
                     card["card_type"] = "word"
@@ -483,6 +488,7 @@ class TemplateStore:
                     card["ipa"] = letter.get("ipa", "")
                     card["zone"] = letter["zone"]
                     card["forms"] = letter["forms"]
+                    card["letter_vowels"] = letter.get("vowels", {})
                     card["articulation_point_de"] = letter["articulation"]["point_de"]
                     card["articulation_point_ar"] = letter["articulation"]["point_ar"]
                     card["how_to_de"] = letter["articulation"]["how_to_de"]

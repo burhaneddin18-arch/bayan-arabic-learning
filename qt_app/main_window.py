@@ -189,6 +189,7 @@ class BayanMainWindow(QMainWindow):
         self.view_art.open_letter_in_carousel.connect(self._open_letter_in_carousel)
         self.view_art.progress_changed.connect(self._update_progress_pill)
         self.view_carousel.jump_to_articulation.connect(self._jump_to_articulation)
+        self.view_carousel.back_to_tableau.connect(self._back_to_letter_tableau)
         self.view_carousel.progress_changed.connect(self._update_progress_pill)
         self.view_pairs.launch_carousel.connect(self._launch_custom_carousel)
         self.view_quiz.progress_changed.connect(self._update_progress_pill)
@@ -199,6 +200,7 @@ class BayanMainWindow(QMainWindow):
         self.view_levelc.open_recitation_studio.connect(self.open_recitation_studio)
 
         self._apply_language()
+        self.view_art.set_dark_mode(self.theme_name == "dark")
         self.view_levelb.set_dark_mode(self.theme_name == "dark")
         self.view_levelc.set_dark_mode(self.theme_name == "dark")
         self._on_network_toggled(self.network_enabled)
@@ -379,6 +381,8 @@ class BayanMainWindow(QMainWindow):
         self.theme_name = theme_name
         self.setStyleSheet(get_stylesheet(theme_name))
         is_dark = (theme_name == "dark")
+        if hasattr(self, "view_art"):
+            self.view_art.set_dark_mode(is_dark)
         if hasattr(self, "view_levelb"):
             self.view_levelb.set_dark_mode(is_dark)
         if hasattr(self, "view_levelc"):
@@ -516,15 +520,23 @@ class BayanMainWindow(QMainWindow):
         self.lbl_progress.setText(f"{m}/28 · {s}/100 · {b}/30 · {c}/68 ✓")
 
     def _open_letter_in_carousel(self, letter_id: str, word_id: str) -> None:
-        self.view_carousel.load_deck(CarouselFilterRequest(letter_ids=[letter_id]), jump_word_id=word_id)
+        self.view_carousel.load_deck(
+            CarouselFilterRequest(letter_ids=[letter_id]),
+            jump_word_id=word_id,
+            auto_play=True,
+        )
         self.switch_tab(1)
 
     def _jump_to_articulation(self, letter_id: str) -> None:
-        self.view_art.select_letter(letter_id)
+        self.view_art.select_letter(letter_id, show_anatomy=True)
+        self.switch_tab(0)
+
+    def _back_to_letter_tableau(self) -> None:
+        self.view_art.set_mode(0)
         self.switch_tab(0)
 
     def _launch_custom_carousel(self, req: CarouselFilterRequest) -> None:
-        self.view_carousel.load_deck(req)
+        self.view_carousel.load_deck(req, auto_play=True)
         self.switch_tab(1)
 
     def _on_template_updated(self) -> None:

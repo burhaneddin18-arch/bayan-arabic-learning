@@ -447,6 +447,33 @@ QPushButton[class="vowelTile"]:hover {{
     border-color: {p['teal']};
 }}
 
+QFrame[class="bigLetterTile"] {{
+    background-color: {p['surface']};
+    border: 1.5px solid {p['border']};
+    border-radius: 18px;
+}}
+QFrame[class="bigLetterTile"][hovered="true"] {{
+    background-color: {p['indigo_soft']};
+    border: 2px solid {p['indigo']};
+}}
+QFrame[class="bigLetterTile"][active="true"] {{
+    background-color: {p['primary_soft']};
+    border: 2px solid {p['primary']};
+}}
+QFrame[class="bigLetterTile"][mastered="true"] {{
+    border: 2px solid {p['teal']};
+}}
+
+QFrame[class="filmCard"] {{
+    background-color: {p['surface']};
+    border: 1px solid {p['border']};
+    border-radius: 12px;
+}}
+QFrame[class="filmCard"][active="true"] {{
+    background-color: {p['primary_soft']};
+    border: 2px solid {p['primary']};
+}}
+
 QPushButton[class="quizOption"] {{
     background-color: {p['soft']};
     border: 1.5px solid {p['border']};
