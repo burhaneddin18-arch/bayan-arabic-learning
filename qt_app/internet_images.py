@@ -14,7 +14,11 @@ import urllib.request
 from pathlib import Path
 from typing import Iterable
 
-from PIL import Image, ImageOps
+try:
+    from PIL import Image, ImageOps
+except ImportError:  # Optional: falls back to saving raw downloaded image bytes
+    Image = None  # type: ignore[assignment]
+    ImageOps = None  # type: ignore[assignment]
 
 USER_AGENT = (
     "BayanArabicLearning/10.0 "
@@ -169,19 +173,22 @@ def fetch_matching_photo_to_file(
             raw = _http_get_bytes(img_url)
             if len(raw) < 4000:
                 continue
-            with Image.open(io.BytesIO(raw)) as im:
-                im = ImageOps.exif_transpose(im)
-                if im.mode in ("RGBA", "LA", "P"):
-                    bg = Image.new("RGB", im.size, (248, 246, 242))
-                    if im.mode == "P":
-                        im = im.convert("RGBA")
-                    bg.paste(im, mask=im.split()[-1] if im.mode in ("RGBA", "LA") else None)
-                    im = bg
-                elif im.mode != "RGB":
-                    im = im.convert("RGB")
-                fitted = ImageOps.fit(im, target_size, method=Image.Resampling.LANCZOS, centering=(0.5, 0.45))
-                dest_path.parent.mkdir(parents=True, exist_ok=True)
-                fitted.save(dest_path, format="JPEG", quality=84, optimize=True)
+            dest_path.parent.mkdir(parents=True, exist_ok=True)
+            if Image is not None and ImageOps is not None:
+                with Image.open(io.BytesIO(raw)) as im:
+                    im = ImageOps.exif_transpose(im)
+                    if im.mode in ("RGBA", "LA", "P"):
+                        bg = Image.new("RGB", im.size, (248, 246, 242))
+                        if im.mode == "P":
+                            im = im.convert("RGBA")
+                        bg.paste(im, mask=im.split()[-1] if im.mode in ("RGBA", "LA") else None)
+                        im = bg
+                    elif im.mode != "RGB":
+                        im = im.convert("RGB")
+                    fitted = ImageOps.fit(im, target_size, method=Image.Resampling.LANCZOS, centering=(0.5, 0.45))
+                    fitted.save(dest_path, format="JPEG", quality=84, optimize=True)
+            else:
+                dest_path.write_bytes(raw)
             return {"path": str(dest_path), "source_url": img_url}
         except Exception:
             continue
