@@ -68,6 +68,7 @@ class ProgressUpdateRequest(BaseModel):
     completed_nasreddin: list[str] | None = None
     completed_ibnaqil: list[str] | None = None
     trained_alfiyya_verses: list[str] | None = None
+    completed_quran_stories: list[str] | None = None
     quiz_correct: int = 0
     quiz_total: int = 0
 

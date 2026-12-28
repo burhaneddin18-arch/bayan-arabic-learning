@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bayan-arabic"
-version = "10.0.0"
-description = "Bayan (بيان) — Figma-UI 100 % Offline-First Python Qt6 Arabisch-Lernprogramm (Stufe 1 Großes Buchstaben-Tablo + Kreis-Hover-Vorschau + 91 echte Fotos + Kurz->Lang Auto-Sound-Karussell · Stufe 2 · Stufe B · Stufe C Ibn ʿAqīl)"
+version = "11.0.0"
+description = "Bayan (بيان) — Figma-UI 100 % Offline-First Python Qt6 Arabisch-Lernprogramm (Stufe 1–C + 25 Koran-Geschichten mit Comics, Audio-Highlighter & Gelehrten-Wortanalyse nach Ibn ʿAqīl, al-Chalīl & as-Suyūṭī)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

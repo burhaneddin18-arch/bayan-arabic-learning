@@ -23,6 +23,7 @@ LEVEL2_STORIES_PATH = DATA_DIR / "arabic_level2_stories.json"
 LEVELB_NASREDDIN_PATH = DATA_DIR / "arabic_levelb_nasreddin.json"
 LEVELC_IBNAQIL_PATH = DATA_DIR / "arabic_levelc_ibn_aqil.json"
 LEVELC_EDITS_PATH = DATA_DIR / "levelc_custom_edits.json"
+QURAN_STORIES_PATH = DATA_DIR / "arabic_quran_stories.json"
 PROGRESS_PATH = DATA_DIR / "progress.json"
 CUSTOM_TEMPLATES_DIR = DATA_DIR / "custom_templates"
 
@@ -48,6 +49,7 @@ class TemplateStore:
         self._levelb: dict[str, Any] = self._load_levelb_from_disk()
         self._levelc_edits: dict[str, Any] = self._load_levelc_edits_from_disk()
         self._levelc: dict[str, Any] = self._load_levelc_from_disk()
+        self._quran_stories: dict[str, Any] = self._load_quran_stories_from_disk()
         self._progress: dict[str, Any] = self._load_progress()
 
     def _load_from_disk(self) -> dict[str, Any]:
@@ -187,12 +189,21 @@ class TemplateStore:
     def has_levelc_custom_edits(self, chapter_id: str) -> bool:
         return chapter_id in self._levelc_edits
 
+    def _load_quran_stories_from_disk(self) -> dict[str, Any]:
+        if QURAN_STORIES_PATH.exists():
+            try:
+                return json.loads(QURAN_STORIES_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        return {"id": "arabic-quran-stories-comics-25", "version": "11.0.0", "stories": []}
+
     def reload(self) -> None:
         self._data = self._load_from_disk()
         self._level2 = self._load_level2_from_disk()
         self._levelb = self._load_levelb_from_disk()
         self._levelc_edits = self._load_levelc_edits_from_disk()
         self._levelc = self._load_levelc_from_disk()
+        self._quran_stories = self._load_quran_stories_from_disk()
         self._progress = self._load_progress()
 
     def _load_progress(self) -> dict[str, Any]:
@@ -203,6 +214,7 @@ class TemplateStore:
                 data.setdefault("completed_nasreddin", [])
                 data.setdefault("completed_ibnaqil", [])
                 data.setdefault("trained_alfiyya_verses", [])
+                data.setdefault("completed_quran_stories", [])
                 return data
             except Exception:
                 pass
@@ -213,6 +225,7 @@ class TemplateStore:
             "completed_nasreddin": [],
             "completed_ibnaqil": [],
             "trained_alfiyya_verses": [],
+            "completed_quran_stories": [],
             "quiz_correct": 0,
             "quiz_total": 0,
         }
@@ -222,6 +235,7 @@ class TemplateStore:
         self._progress.setdefault("completed_nasreddin", [])
         self._progress.setdefault("completed_ibnaqil", [])
         self._progress.setdefault("trained_alfiyya_verses", [])
+        self._progress.setdefault("completed_quran_stories", [])
         return self._progress
 
     def save_progress(self, req: ProgressUpdateRequest) -> dict[str, Any]:
@@ -245,6 +259,11 @@ class TemplateStore:
             if req.trained_alfiyya_verses is not None
             else sorted(set(self._progress.get("trained_alfiyya_verses", [])))
         )
+        quran = (
+            sorted(set(req.completed_quran_stories))
+            if req.completed_quran_stories is not None
+            else sorted(set(self._progress.get("completed_quran_stories", [])))
+        )
         self._progress = {
             "mastered_letters": sorted(set(req.mastered_letters)),
             "mastered_words": sorted(set(req.mastered_words)),
@@ -252,6 +271,7 @@ class TemplateStore:
             "completed_nasreddin": nasreddin,
             "completed_ibnaqil": ibnaqil,
             "trained_alfiyya_verses": verses,
+            "completed_quran_stories": quran,
             "quiz_correct": max(0, req.quiz_correct),
             "quiz_total": max(0, req.quiz_total),
         }
@@ -278,6 +298,9 @@ class TemplateStore:
 
     def get_levelc_ibnaqil(self) -> dict[str, Any]:
         return self._levelc
+
+    def get_quran_stories(self) -> dict[str, Any]:
+        return self._quran_stories
 
     def list_templates(self) -> list[dict[str, str]]:
         templates = [
