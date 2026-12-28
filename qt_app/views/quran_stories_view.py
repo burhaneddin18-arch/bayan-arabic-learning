@@ -1,16 +1,16 @@
 """
-Tab 9: Quranic Stories (قِصَصُ القُرْآنِ الكَرِيمِ) — Bayan v11.0.0.
+Tab 9: Visual-Novel Cinema for ALL 30 Full Quranic Stories (قِصَصُ القُرْآنِ الكَرِيمِ) — Bayan v12.0.0.
 
-Features:
-- 25 complete Quranic stories told in simple, clear Arabic + German narration (4 comic scenes each)
-- Animated 4-panel respectful Islamic Comic Stage (QuranComicStageWidget) synced to narration
-- 100 % local human neural audio narration (ar-SA-HamedNeural) with LIVE word-by-word Highlighter
-- Live Mouse-Hover tracking on EVERY Arabic word showing an instant floating Scholarly Popover
-  (QuranWordHoverPopover) + docked inspector with:
-    * German meaning & Arabic root (الجذر)
-    * Syntactic analysis (Naḥw / Iʿrāb) citing Ibn ʿAqīl, Sībawaih, Ibn Hischām
-    * Semantic & lexical analysis (Dilāla / Balāgha) citing al-Chalīl ibn Aḥmad, as-Suyūṭī,
-      ar-Rāghib al-Iṣfahānī, al-Dschurdschānī & Ibn Manẓūr
+Distinct Visual-Novel Storybook UI format inspired by illustrated cinematic storytellers:
+- Full-bleed animated canvas (QuranVisualNovelCanvas) with 16 handcrafted worlds,
+  volumetric sunbeams, drifting particles, smooth scene transitions & animated Hakawātī guide
+- Floating Top-Right Discovery Toasts ('Neue Notiz', 'Neues Wort entdeckt', 'Gelehrten-Notiz')
+- Translucent dark velvet bottom storytelling bar with glowing moon-wreath emblem,
+  live Arabic word-by-word Audio Highlighter, instant Mouse-Hover Scholarly Word Popover
+  (Ibn ʿAqīl, al-Chalīl, as-Suyūṭī, ar-Rāghib, Sībawaih, Ibn Hischām), German narration
+  and golden filigree MENU bar!
+- Glassmorphic slide-over drawers for browsing all 30 full 8-scene stories (240 scenes)
+  or reading the complete 8-scene chapter text & collected scholarly notes at once.
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QFont, QMouseEvent
+from PySide6.QtGui import QColor, QFont, QMouseEvent
 from PySide6.QtWidgets import (
-    QCheckBox,
     QComboBox,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
     QLayout,
@@ -39,14 +39,14 @@ from PySide6.QtWidgets import (
 from app.models import ProgressUpdateRequest
 from app.template_store import TemplateStore
 from qt_app.audio_engine import OfflineAudioEngine
-from qt_app.quran_comic_stage import QuranComicStageWidget
+from qt_app.quran_visual_novel_stage import QuranVisualNovelCanvas
 from qt_app.quran_word_popover import QuranWordHoverPopover
 
 
 class RTLFlowLayout(QLayout):
     """Right-to-left wrapping FlowLayout so vocalized Arabic words read naturally right-to-left."""
 
-    def __init__(self, parent: QWidget | None = None, margin: int = 2, h_spacing: int = 6, v_spacing: int = 6) -> None:
+    def __init__(self, parent: QWidget | None = None, margin: int = 2, h_spacing: int = 6, v_spacing: int = 5) -> None:
         super().__init__(parent)
         self._items: list[Any] = []
         self._h_space = h_spacing
@@ -60,14 +60,10 @@ class RTLFlowLayout(QLayout):
         return len(self._items)
 
     def itemAt(self, index: int):
-        if 0 <= index < len(self._items):
-            return self._items[index]
-        return None
+        return self._items[index] if 0 <= index < len(self._items) else None
 
     def takeAt(self, index: int):
-        if 0 <= index < len(self._items):
-            return self._items.pop(index)
-        return None
+        return self._items.pop(index) if 0 <= index < len(self._items) else None
 
     def expandingDirections(self) -> Qt.Orientation:
         return Qt.Orientation(0)
@@ -96,11 +92,10 @@ class RTLFlowLayout(QLayout):
     def _do_layout(self, rect: QRect, test_only: bool) -> int:
         m = self.contentsMargins()
         eff = rect.adjusted(m.left(), m.top(), -m.right(), -m.bottom())
-        # Group items into lines first, then lay each line RIGHT-TO-LEFT!
         lines: list[list[tuple[Any, QSize]]] = []
         cur_line: list[tuple[Any, QSize]] = []
         cur_w = 0
-        avail_w = max(120, eff.width())
+        avail_w = max(140, eff.width())
 
         for item in self._items:
             sz = item.sizeHint()
@@ -128,26 +123,21 @@ class RTLFlowLayout(QLayout):
         return (y - self._v_space - rect.top()) + m.bottom()
 
 
-class HoverableQuranWord(QLabel):
-    """Interactive Arabic word chip with live audio-highlight & mouse-hover scholarly tracking."""
+class CinemaWordChip(QLabel):
+    """Luminous ivory-gold Arabic word chip overlaid inside the Visual-Novel cinema dialogue bar."""
 
-    hovered = Signal(object, dict)   # (word_widget, word_data)
+    hovered = Signal(object, dict)
     unhovered = Signal()
-    clicked = Signal(dict)           # word_data
+    clicked = Signal(dict)
 
-    def __init__(self, word_data: dict[str, Any], *, dark: bool = False, parent: QWidget | None = None) -> None:
+    def __init__(self, word_data: dict[str, Any], parent: QWidget | None = None) -> None:
         super().__init__(str(word_data.get("ar", "")), parent)
         self.word_data = word_data
-        self._dark = dark
         self._spoken = False
         self._hovered = False
-        self.setFont(QFont("Amiri", 21, QFont.Weight.Bold))
+        self.setFont(QFont("Amiri", 22, QFont.Weight.Bold))
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setMouseTracking(True)
-        self._apply_style()
-
-    def set_dark_mode(self, dark: bool) -> None:
-        self._dark = dark
         self._apply_style()
 
     def set_spoken(self, spoken: bool) -> None:
@@ -157,34 +147,20 @@ class HoverableQuranWord(QLabel):
 
     def _apply_style(self) -> None:
         if self._spoken:
-            # Active Audio Highlighter glow (Amber/Gold)
             self.setStyleSheet(
-                "QLabel { background-color: #FEF3C7; color: #92400E; "
-                "border: 2px solid #F59E0B; border-radius: 10px; padding: 2px 9px; }"
+                "QLabel { background-color: rgba(245, 158, 11, 225); color: #0F172A; "
+                "border: 2px solid #FEF08A; border-radius: 10px; padding: 1px 10px; }"
             )
         elif self._hovered:
-            # Active Mouse-Hover Highlighter glow (Indigo/Teal)
-            if self._dark:
-                self.setStyleSheet(
-                    "QLabel { background-color: #1E1F3B; color: #FDE68A; "
-                    "border: 2px solid #818CF8; border-radius: 10px; padding: 2px 9px; }"
-                )
-            else:
-                self.setStyleSheet(
-                    "QLabel { background-color: #EEF2FF; color: #3730A3; "
-                    "border: 2px solid #4F46E5; border-radius: 10px; padding: 2px 9px; }"
-                )
+            self.setStyleSheet(
+                "QLabel { background-color: rgba(99, 102, 241, 215); color: #FFFFFF; "
+                "border: 2px solid #C7D2FE; border-radius: 10px; padding: 1px 10px; }"
+            )
         else:
-            if self._dark:
-                self.setStyleSheet(
-                    "QLabel { background-color: rgba(30,41,59,0.55); color: #F1F5F9; "
-                    "border: 1px solid #334155; border-radius: 10px; padding: 2px 9px; }"
-                )
-            else:
-                self.setStyleSheet(
-                    "QLabel { background-color: #FAF9F6; color: #0F172A; "
-                    "border: 1px solid #E7E5E4; border-radius: 10px; padding: 2px 9px; }"
-                )
+            self.setStyleSheet(
+                "QLabel { background-color: rgba(255, 255, 255, 18); color: #FEF9C3; "
+                "border: 1px solid rgba(253, 230, 138, 55); border-radius: 10px; padding: 1px 10px; }"
+            )
 
     def enterEvent(self, event) -> None:  # noqa: N802
         self._hovered = True
@@ -207,7 +183,7 @@ class HoverableQuranWord(QLabel):
 
 
 class QuranStoriesView(QWidget):
-    """Module 9: All 25 Quranic Stories with Comics, Audio, Live Word Highlighter & Scholarly Hover Analysis."""
+    """Module 9: Visual-Novel Cinema for ALL 30 Complete 8-Scene Quranic Stories (240 Scenes)."""
 
     progress_changed = Signal()
 
@@ -216,233 +192,413 @@ class QuranStoriesView(QWidget):
         self.store = store
         self.audio = audio
         self.lang = "de"
-        self._dark = False
+        self._dark = True  # Cinema popover uses sleek dark velvet theme to match cinema stage!
 
         self._data: dict[str, Any] = self.store.get_quran_stories()
         self._stories: list[dict[str, Any]] = self._data.get("stories", [])
         self._filtered: list[dict[str, Any]] = list(self._stories)
         self._current: dict[str, Any] | None = self._stories[0] if self._stories else None
-        self._active_scene_idx: int = 0
-        self._show_latin: bool = True
-        self._show_de: bool = True
+        self._scene_idx: int = 0
+        self._show_narrator: bool = True
 
-        # Interactive word chips grouped by scene_idx for synchronized audio highlighting
-        self._scene_frames: list[QFrame] = []
-        self._scene_word_widgets: list[list[HoverableQuranWord]] = []
+        self._word_chips: list[CinemaWordChip] = []
+        self._scene_dots: list[QPushButton] = []
 
-        # Floating Scholarly Word Popover
+        # Floating Scholarly Popover (always sleek dark-gold over cinema!)
         self.word_popover = QuranWordHoverPopover()
+        self.word_popover.set_dark_mode(True)
         self._hide_pop_timer = QTimer(self)
         self._hide_pop_timer.setSingleShot(True)
         self._hide_pop_timer.setInterval(95)
         self._hide_pop_timer.timeout.connect(self.word_popover.hide)
 
-        # Synchronized Audio + Live Word Highlighter timers
+        # Synchronized Audio + Live Word-by-Word Highlighter + Auto-Movie Chaining
         self._hl_timer = QTimer(self)
-        self._hl_timer.setInterval(440)
-        self._hl_timer.timeout.connect(self._tick_word_highlighter)
-        self._hl_scene_idx: int = 0
+        self._hl_timer.setInterval(430)
+        self._hl_timer.timeout.connect(self._tick_highlighter)
         self._hl_word_idx: int = -1
-        self._hl_auto_chain: bool = False
+        self._auto_movie: bool = False
 
         self._build_ui()
         self._populate_categories()
-        self._refresh_list()
+        self._refresh_story_list()
         if self._current:
-            self.select_story(self._current["id"])
+            self.select_story(self._current["id"], close_drawer=True)
 
-    # ------------------------------------------------------------------ UI Build
+    # ------------------------------------------------------------------ Cinema UI Build
     def _build_ui(self) -> None:
-        root = QHBoxLayout(self)
-        root.setContentsMargins(16, 12, 16, 12)
-        root.setSpacing(14)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(14, 10, 14, 12)
+        outer.setSpacing(0)
 
-        # ==================== LEFT SIDEBAR (25 STORIES) ====================
-        sidebar = QFrame()
-        sidebar.setProperty("class", "card")
-        sidebar.setFixedWidth(318)
-        sb = QVBoxLayout(sidebar)
-        sb.setContentsMargins(12, 12, 12, 12)
-        sb.setSpacing(8)
+        # Layered Cinema Container (GridLayout stacks full-bleed Canvas + transparent HUD cleanly!)
+        cinema_host = QWidget()
+        grid = QGridLayout(cinema_host)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(0)
 
-        sb_hdr = QHBoxLayout()
-        self.lbl_sb_title = QLabel("Koran-Geschichten (25)")
-        self.lbl_sb_title.setProperty("class", "h3")
-        self.lbl_sb_prog = QLabel("0 / 25 ✓")
-        self.lbl_sb_prog.setProperty("class", "badgeTeal")
-        sb_hdr.addWidget(self.lbl_sb_title)
-        sb_hdr.addStretch(1)
-        sb_hdr.addWidget(self.lbl_sb_prog)
-        sb.addLayout(sb_hdr)
+        # LAYER 0: Full-Bleed Animated Visual-Novel Canvas
+        self.vn_canvas = QuranVisualNovelCanvas()
+        grid.addWidget(self.vn_canvas, 0, 0)
+
+        # LAYER 1: Transparent Cinema HUD Overlay
+        hud = QWidget()
+        hud.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        hud.setStyleSheet("background: transparent;")
+        hud_lay = QVBoxLayout(hud)
+        hud_lay.setContentsMargins(18, 14, 18, 10)
+        hud_lay.setSpacing(8)
+
+        # ==================== TOP FLOATING HUD: STORY SELECTOR + DISCOVERY TOASTS ====================
+        top_hud = QHBoxLayout()
+        top_hud.setAlignment(Qt.AlignmentFlag.AlignTop)
+        top_hud.setSpacing(12)
+
+        # Top-Left: Drawer button + Cinematic Story Title Plate
+        tl_box = QVBoxLayout()
+        tl_box.setSpacing(6)
+        tl_btn_row = QHBoxLayout()
+        tl_btn_row.setSpacing(8)
+
+        self.btn_drawer = QPushButton("📚 Geschichten (30)")
+        self.btn_drawer.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_drawer.setStyleSheet(
+            "QPushButton { background: rgba(15, 23, 42, 215); color: #FEF08A; border: 1.5px solid rgba(253,230,138,140); "
+            "border-radius: 12px; padding: 6px 14px; font-weight: 800; font-size: 12px; }"
+            "QPushButton:hover { background: rgba(245, 158, 11, 220); color: #0F172A; }"
+        )
+        self.btn_drawer.clicked.connect(self._toggle_story_drawer)
+
+        self.btn_codex = QPushButton("📖 Voller Text && Notizen")
+        self.btn_codex.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_codex.setStyleSheet(
+            "QPushButton { background: rgba(15, 23, 42, 200); color: #E2E8F0; border: 1px solid rgba(148,163,184,120); "
+            "border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 12px; }"
+            "QPushButton:hover { background: rgba(79, 70, 229, 215); color: #FFFFFF; }"
+        )
+        self.btn_codex.clicked.connect(self._toggle_codex_drawer)
+
+        self.lbl_prog_pill = QLabel("0 / 30 ✓")
+        self.lbl_prog_pill.setFixedHeight(30)
+        self.lbl_prog_pill.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_prog_pill.setStyleSheet(
+            "background: rgba(13, 148, 136, 215); color: #FFFFFF; border-radius: 10px; "
+            "padding: 3px 11px; font-weight: 800; font-size: 11px;"
+        )
+
+        tl_btn_row.addWidget(self.btn_drawer)
+        tl_btn_row.addWidget(self.btn_codex)
+        tl_btn_row.addWidget(self.lbl_prog_pill)
+        tl_btn_row.addStretch(1)
+        tl_box.addLayout(tl_btn_row)
+
+        # Translucent Story Title Plate (compact floating glass plate so the animated sky stays wide open!)
+        title_plate = QFrame()
+        title_plate.setMaximumWidth(560)
+        title_plate.setStyleSheet(
+            "QFrame { background: rgba(10, 14, 24, 182); border: 1px solid rgba(253, 230, 138, 95); border-radius: 14px; }"
+        )
+        tpl = QVBoxLayout(title_plate)
+        tpl.setContentsMargins(14, 7, 16, 7)
+        tpl.setSpacing(2)
+        self.lbl_story_title = QLabel()
+        self.lbl_story_title.setStyleSheet("color: #FEF9C3; font-size: 15px; font-weight: 800; background: transparent; border: none;")
+        self.lbl_story_sub = QLabel()
+        self.lbl_story_sub.setStyleSheet("color: #CBD5E1; font-size: 11px; font-weight: 600; background: transparent; border: none;")
+        tpl.addWidget(self.lbl_story_title)
+        tpl.addWidget(self.lbl_story_sub)
+        tl_box.addWidget(title_plate)
+        top_hud.addLayout(tl_box, 1)
+
+        # Top-Right: Floating Visual-Novel Discovery Toasts (just like 'New item found' / 'New note' in reference image!)
+        toast_panel = QFrame()
+        toast_panel.setFixedWidth(320)
+        toast_panel.setStyleSheet(
+            "QFrame { background: rgba(15, 19, 30, 196); border: 1px solid rgba(253, 230, 138, 100); border-radius: 14px; }"
+        )
+        t_lay = QVBoxLayout(toast_panel)
+        t_lay.setContentsMargins(12, 9, 12, 9)
+        t_lay.setSpacing(6)
+
+        self.lbl_toast_scene = QLabel()
+        self.lbl_toast_scene.setWordWrap(True)
+        self.lbl_toast_scene.setStyleSheet("color: #FDE68A; font-size: 12px; font-weight: 800; background: transparent; border: none;")
+
+        self.lbl_toast_word = QLabel()
+        self.lbl_toast_word.setWordWrap(True)
+        self.lbl_toast_word.setStyleSheet("color: #E2E8F0; font-size: 11px; font-weight: 700; background: transparent; border: none;")
+
+        self.lbl_toast_scholar = QLabel()
+        self.lbl_toast_scholar.setWordWrap(True)
+        self.lbl_toast_scholar.setStyleSheet("color: #99F6E4; font-size: 11px; font-weight: 600; background: transparent; border: none;")
+
+        t_lay.addWidget(self.lbl_toast_scene)
+        t_lay.addWidget(self.lbl_toast_word)
+        t_lay.addWidget(self.lbl_toast_scholar)
+        top_hud.addWidget(toast_panel, 0, Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
+
+        hud_lay.addLayout(top_hud)
+
+        # ==================== MIDDLE OPEN CINEMA VIEWPORT + SLIDE-OVER DRAWERS ====================
+        mid_row = QHBoxLayout()
+        mid_row.setSpacing(12)
+
+        # Glassmorphic Left Drawer: All 30 Quranic Stories (toggled via '📚 Geschichten (30)')
+        self.story_drawer = QFrame()
+        self.story_drawer.setObjectName("VnStoryDrawer")
+        self.story_drawer.setFixedWidth(360)
+        self.story_drawer.setStyleSheet(
+            "QFrame#VnStoryDrawer { background: rgba(11, 15, 26, 240); border: 1.5px solid rgba(253, 230, 138, 135); border-radius: 16px; }"
+            "QLabel { color: #FEF9C3; background: transparent; border: none; }"
+            "QComboBox, QLineEdit { background: rgba(30, 41, 59, 230); color: #F8FAFC; border: 1px solid #475569; border-radius: 10px; padding: 5px 9px; }"
+            "QListWidget#VnStoryList { background: transparent; border: none; color: #F8FAFC; outline: none; }"
+            "QListWidget#VnStoryList::item { color: #F1F5F9; background: rgba(30, 41, 59, 145); border: 1px solid rgba(71, 85, 105, 110); padding: 7px 9px; border-radius: 10px; margin: 3px 2px; }"
+            "QListWidget#VnStoryList::item:selected { background: #F59E0B; color: #0F172A; border: 1px solid #FEF08A; font-weight: 800; }"
+            "QListWidget#VnStoryList::item:hover { background: rgba(99, 102, 241, 175); color: #FFFFFF; }"
+        )
+        sd_lay = QVBoxLayout(self.story_drawer)
+        sd_lay.setContentsMargins(12, 10, 12, 10)
+        sd_lay.setSpacing(7)
+
+        sd_hdr = QHBoxLayout()
+        lbl_sd = QLabel("📚 Alle 30 Koran-Geschichten (Vollversion)")
+        lbl_sd.setStyleSheet("font-weight: 800; font-size: 13px; color: #FDE68A;")
+        btn_close_sd = QPushButton("✕")
+        btn_close_sd.setFixedSize(26, 24)
+        btn_close_sd.setStyleSheet("background: rgba(51,65,85,180); color: #F8FAFC; border: none; border-radius: 8px; font-weight: 800;")
+        btn_close_sd.clicked.connect(lambda: self.story_drawer.setVisible(False))
+        sd_hdr.addWidget(lbl_sd, 1)
+        sd_hdr.addWidget(btn_close_sd)
+        sd_lay.addLayout(sd_hdr)
 
         self.cmb_cat = QComboBox()
-        self.cmb_cat.currentIndexChanged.connect(self._refresh_list)
-        sb.addWidget(self.cmb_cat)
+        self.cmb_cat.currentIndexChanged.connect(self._refresh_story_list)
+        sd_lay.addWidget(self.cmb_cat)
 
         self.inp_search = QLineEdit()
         self.inp_search.setPlaceholderText("Prophet, Geschichte oder Sura suchen…")
-        self.inp_search.textChanged.connect(self._refresh_list)
-        sb.addWidget(self.inp_search)
+        self.inp_search.textChanged.connect(self._refresh_story_list)
+        sd_lay.addWidget(self.inp_search)
 
         self.lst_stories = QListWidget()
+        self.lst_stories.setObjectName("VnStoryList")
+        self.lst_stories.setWordWrap(True)
+        self.lst_stories.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.lst_stories.itemClicked.connect(self._on_list_clicked)
-        sb.addWidget(self.lst_stories, 1)
-        root.addWidget(sidebar)
+        sd_lay.addWidget(self.lst_stories, 1)
+        self.story_drawer.setVisible(False)
+        mid_row.addWidget(self.story_drawer)
 
-        # ==================== RIGHT STAGE ====================
-        right = QVBoxLayout()
-        right.setSpacing(10)
+        mid_row.addStretch(1)
 
-        # Header Bar
-        top_row = QHBoxLayout()
-        top_row.setSpacing(8)
-        self.lbl_story_badge = QLabel("#01 · Sura al-Baqara")
-        self.lbl_story_badge.setProperty("class", "badgeCedar")
-        self.lbl_story_title = QLabel()
-        self.lbl_story_title.setProperty("class", "h2")
-        self.btn_mark_read = QPushButton("✓ Als gelernt markieren")
-        self.btn_mark_read.setProperty("class", "secondaryBtn")
-        self.btn_mark_read.clicked.connect(self._toggle_mark_read)
-        self.btn_prev = QPushButton("← Zurück")
-        self.btn_prev.setProperty("class", "secondaryBtn")
-        self.btn_prev.clicked.connect(lambda: self._step_story(-1))
-        self.btn_next = QPushButton("Weiter →")
-        self.btn_next.setProperty("class", "secondaryBtn")
-        self.btn_next.clicked.connect(lambda: self._step_story(1))
+        # Glassmorphic Right Drawer: Complete 8-Scene Story Text & Scholarly Codex
+        self.codex_drawer = QFrame()
+        self.codex_drawer.setObjectName("VnCodexDrawer")
+        self.codex_drawer.setFixedWidth(480)
+        self.codex_drawer.setStyleSheet(
+            "QFrame#VnCodexDrawer { background: rgba(11, 15, 26, 240); border: 1.5px solid rgba(129, 140, 248, 150); border-radius: 16px; }"
+            "QLabel { color: #F1F5F9; background: transparent; border: none; }"
+            "QScrollArea { background: transparent; border: none; }"
+        )
+        cd_lay = QVBoxLayout(self.codex_drawer)
+        cd_lay.setContentsMargins(14, 10, 14, 10)
+        cd_lay.setSpacing(6)
+        cd_hdr = QHBoxLayout()
+        self.lbl_codex_hdr = QLabel("📖 Komplette Geschichte (8 Szenen) & Lehre")
+        self.lbl_codex_hdr.setWordWrap(True)
+        self.lbl_codex_hdr.setStyleSheet("color: #A5B4FC; font-weight: 800; font-size: 13px;")
+        btn_close_cd = QPushButton("✕")
+        btn_close_cd.setFixedSize(26, 24)
+        btn_close_cd.setStyleSheet("background: rgba(51,65,85,180); color: #F8FAFC; border: none; border-radius: 8px; font-weight: 800;")
+        btn_close_cd.clicked.connect(lambda: self.codex_drawer.setVisible(False))
+        cd_hdr.addWidget(self.lbl_codex_hdr, 1)
+        cd_hdr.addWidget(btn_close_cd)
+        cd_lay.addLayout(cd_hdr)
 
-        top_row.addWidget(self.lbl_story_badge)
-        top_row.addWidget(self.lbl_story_title, 1)
-        top_row.addWidget(self.btn_mark_read)
-        top_row.addWidget(self.btn_prev)
-        top_row.addWidget(self.btn_next)
-        right.addLayout(top_row)
+        self.codex_scroll = QScrollArea()
+        self.codex_scroll.setWidgetResizable(True)
+        self.codex_body = QWidget()
+        self.codex_body.setStyleSheet("background: transparent;")
+        self.codex_list_lay = QVBoxLayout(self.codex_body)
+        self.codex_list_lay.setContentsMargins(0, 0, 4, 0)
+        self.codex_list_lay.setSpacing(8)
+        self.codex_scroll.setWidget(self.codex_body)
+        cd_lay.addWidget(self.codex_scroll, 1)
+        self.codex_drawer.setVisible(False)
+        mid_row.addWidget(self.codex_drawer)
 
-        # 4-Panel Illustrated Comic Stage
-        self.comic_stage = QuranComicStageWidget()
-        self.comic_stage.panel_clicked.connect(self._on_comic_panel_clicked)
-        right.addWidget(self.comic_stage)
+        hud_lay.addLayout(mid_row, 1)
 
-        # Audio & Live-Highlighter Controls
-        ctrl = QFrame()
-        ctrl.setProperty("class", "card")
-        cl = QHBoxLayout(ctrl)
-        cl.setContentsMargins(12, 8, 12, 8)
-        cl.setSpacing(8)
+        # ==================== BOTTOM VISUAL-NOVEL STORYTELLING DIALOGUE BAR ====================
+        dlg_wrap = QVBoxLayout()
+        dlg_wrap.setContentsMargins(84, 0, 24, 0)  # Leaves clean room for bottom-left Moon-Wreath Medallion!
+        dlg_wrap.setSpacing(5)
 
-        self.btn_play_all = QPushButton("▶ Ganze Geschichte (Audio + Highlighter)")
-        self.btn_play_all.setProperty("class", "primaryBtn")
-        self.btn_play_all.clicked.connect(self.play_full_story)
+        # Scene Caption + Live Scholar Hint micro-row
+        sc_meta_row = QHBoxLayout()
+        sc_meta_row.setSpacing(10)
+        self.lbl_scene_pill = QLabel("Szene 1 / 8")
+        self.lbl_scene_pill.setStyleSheet(
+            "background: rgba(245, 158, 11, 215); color: #0F172A; border-radius: 9px; "
+            "padding: 2px 10px; font-size: 11px; font-weight: 800;"
+        )
+        self.lbl_hover_hint = QLabel("✨ Maus über jedes arabische Wort → Bedeutung + Ibn ʿAqīl · al-Chalīl · as-Suyūṭī Analyse")
+        self.lbl_hover_hint.setStyleSheet("color: #CBD5E1; font-size: 11px; font-weight: 600;")
+        sc_meta_row.addWidget(self.lbl_scene_pill)
+        sc_meta_row.addWidget(self.lbl_hover_hint, 1)
+        dlg_wrap.addLayout(sc_meta_row)
 
-        self.btn_play_scene = QPushButton("🔊 Aktuelle Szene")
-        self.btn_play_scene.setProperty("class", "indigoBtn")
-        self.btn_play_scene.clicked.connect(lambda: self.play_scene(self._active_scene_idx, auto_chain=False))
+        # Interactive RTL Arabic Word Flow (Highlighter + Mouse-Hover Scholarly Popover!)
+        self.word_flow_host = QWidget()
+        self.word_flow_host.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        self.word_flow = RTLFlowLayout(self.word_flow_host, margin=2, h_spacing=7, v_spacing=5)
+        dlg_wrap.addWidget(self.word_flow_host)
 
-        self.btn_stop = QPushButton("⏹ Stopp")
-        self.btn_stop.setProperty("class", "secondaryBtn")
+        # German Narration + Transliteration (crisp cinematic typography)
+        self.lbl_scene_de = QLabel()
+        self.lbl_scene_de.setWordWrap(True)
+        self.lbl_scene_de.setStyleSheet("color: #F8FAFC; font-size: 15px; font-weight: 600; line-height: 1.35;")
+        dlg_wrap.addWidget(self.lbl_scene_de)
+
+        self.lbl_scene_lat = QLabel()
+        self.lbl_scene_lat.setWordWrap(True)
+        self.lbl_scene_lat.setStyleSheet("color: #94A3B8; font-size: 12px; font-style: italic;")
+        dlg_wrap.addWidget(self.lbl_scene_lat)
+
+        # Subtle Live Scholarly One-Liner Bar (always shows hovered/spoken word even when mouse moves!)
+        self.lbl_scholar_strip = QLabel()
+        self.lbl_scholar_strip.setWordWrap(True)
+        self.lbl_scholar_strip.setStyleSheet("color: #A5B4FC; font-size: 11px; font-weight: 600;")
+        dlg_wrap.addWidget(self.lbl_scholar_strip)
+
+        hud_lay.addLayout(dlg_wrap)
+
+        # Clean breathing space for centered golden filigree diamond line drawn on canvas
+        hud_lay.addSpacing(22)
+
+        # ==================== BOTTOM CENTER CINEMA 'MENU' CONTROLS ====================
+        menu_bar = QHBoxLayout()
+        menu_bar.setSpacing(7)
+
+        def _vn_btn(txt: str, accent: bool = False) -> QPushButton:
+            b = QPushButton(txt)
+            b.setCursor(Qt.CursorShape.PointingHandCursor)
+            if accent:
+                b.setStyleSheet(
+                    "QPushButton { background: rgba(245, 158, 11, 230); color: #0F172A; border: 1px solid #FEF08A; "
+                    "border-radius: 10px; padding: 5px 13px; font-weight: 800; font-size: 12px; }"
+                    "QPushButton:hover { background: #FDE047; }"
+                )
+            else:
+                b.setStyleSheet(
+                    "QPushButton { background: rgba(15, 23, 42, 195); color: #E2E8F0; border: 1px solid rgba(148,163,184,95); "
+                    "border-radius: 10px; padding: 5px 10px; font-weight: 700; font-size: 11px; }"
+                    "QPushButton:hover { background: rgba(99, 102, 241, 200); color: #FFFFFF; }"
+                )
+            return b
+
+        self.btn_prev_scene = _vn_btn("◀ Szene")
+        self.btn_prev_scene.clicked.connect(lambda: self.step_scene(-1))
+
+        self.btn_auto_movie = _vn_btn("▶ Auto-Film (Audio + Animation)", accent=True)
+        self.btn_auto_movie.clicked.connect(self.play_auto_movie)
+
+        self.btn_play_scene = _vn_btn("🔊 Szene hören")
+        self.btn_play_scene.clicked.connect(lambda: self.play_current_scene(auto_movie=False))
+
+        self.btn_stop = _vn_btn("⏹ Stopp")
         self.btn_stop.clicked.connect(self.stop_narration)
 
-        self.btn_play_moral = QPushButton("★ Lehre hören")
-        self.btn_play_moral.setProperty("class", "tealBtn")
-        self.btn_play_moral.clicked.connect(self._play_moral)
+        self.btn_next_scene = _vn_btn("Szene ▶")
+        self.btn_next_scene.clicked.connect(lambda: self.step_scene(1))
 
-        self.chk_latin = QCheckBox("Umschrift")
-        self.chk_latin.setChecked(True)
-        self.chk_latin.toggled.connect(self._on_display_toggle)
+        # Scene 1..8 progress dots
+        self.dots_row = QHBoxLayout()
+        self.dots_row.setSpacing(4)
 
-        self.chk_de = QCheckBox("Deutsch")
-        self.chk_de.setChecked(True)
-        self.chk_de.toggled.connect(self._on_display_toggle)
+        self.btn_narrator = _vn_btn("👤 Erzähler")
+        self.btn_narrator.clicked.connect(self._toggle_narrator)
 
-        cl.addWidget(self.btn_play_all)
-        cl.addWidget(self.btn_play_scene)
-        cl.addWidget(self.btn_stop)
-        cl.addWidget(self.btn_play_moral)
-        cl.addStretch(1)
-        cl.addWidget(self.chk_latin)
-        cl.addWidget(self.chk_de)
-        right.addWidget(ctrl)
+        self.btn_next_story = _vn_btn("Nächste Geschichte ⏭")
+        self.btn_next_story.clicked.connect(lambda: self._step_story(1))
 
-        # Scrollable Story Text Area (4 Interactive Word-Flow Comic Scenes + Moral)
-        self.scroll = QScrollArea()
-        self.scroll.setWidgetResizable(True)
-        self.scroll_body = QWidget()
-        self.scroll_lay = QVBoxLayout(self.scroll_body)
-        self.scroll_lay.setContentsMargins(2, 2, 6, 8)
-        self.scroll_lay.setSpacing(10)
-        self.scroll.setWidget(self.scroll_body)
-        right.addWidget(self.scroll, 1)
+        self.btn_mark_read = _vn_btn("○ Gelernt")
+        self.btn_mark_read.clicked.connect(self._toggle_mark_read)
 
-        # Docked Live Scholarly Inspector Strip (always shows hovered/clicked word's Ibn ʿAqīl + al-Chalīl / as-Suyūṭī analysis!)
-        self.inspector_card = QFrame()
-        self.inspector_card.setProperty("class", "editBox")
-        il = QVBoxLayout(self.inspector_card)
-        il.setContentsMargins(14, 9, 14, 9)
-        il.setSpacing(4)
+        menu_bar.addStretch(1)
+        menu_bar.addWidget(self.btn_prev_scene)
+        menu_bar.addWidget(self.btn_auto_movie)
+        menu_bar.addWidget(self.btn_play_scene)
+        menu_bar.addWidget(self.btn_stop)
+        menu_bar.addWidget(self.btn_next_scene)
+        menu_bar.addSpacing(8)
+        menu_bar.addLayout(self.dots_row)
+        menu_bar.addSpacing(8)
+        menu_bar.addWidget(self.btn_narrator)
+        menu_bar.addWidget(self.btn_next_story)
+        menu_bar.addWidget(self.btn_mark_read)
+        menu_bar.addStretch(1)
+        hud_lay.addLayout(menu_bar)
 
-        in_top = QHBoxLayout()
-        in_top.setSpacing(10)
-        self.lbl_ins_word = QLabel("✨ Fahre mit der Maus über ein arabisches Wort")
-        self.lbl_ins_word.setStyleSheet("font-size: 14px; font-weight: 800; background: transparent;")
-        self.lbl_ins_meta = QLabel("Syntaktisch (Ibn ʿAqīl · Sībawaih · Ibn Hischām) & Semantisch (al-Chalīl · as-Suyūṭī · ar-Rāghib)")
-        self.lbl_ins_meta.setProperty("class", "badgeIndigo")
-        in_top.addWidget(self.lbl_ins_word, 1)
-        in_top.addWidget(self.lbl_ins_meta)
-        il.addLayout(in_top)
+        grid.addWidget(hud, 0, 0)
+        outer.addWidget(cinema_host, 1)
 
-        in_cols = QHBoxLayout()
-        in_cols.setSpacing(14)
-        self.lbl_ins_syn = QLabel("📘 Syntaktische Analyse (Naḥw / Iʿrāb): Bewege die Maus über ein beliebiges Wort oben.")
-        self.lbl_ins_syn.setWordWrap(True)
-        self.lbl_ins_syn.setStyleSheet("font-size: 12px; background: transparent;")
-        self.lbl_ins_sem = QLabel("📗 Semantische Analyse (Dilāla / Muʿdscham): Bedeutung, Wurzel & klassische Gelehrten-Quellen.")
-        self.lbl_ins_sem.setWordWrap(True)
-        self.lbl_ins_sem.setStyleSheet("font-size: 12px; background: transparent;")
-        in_cols.addWidget(self.lbl_ins_syn, 1)
-        in_cols.addWidget(self.lbl_ins_sem, 1)
-        il.addLayout(in_cols)
-        right.addWidget(self.inspector_card)
-
-        root.addLayout(right, 1)
-
-    # ------------------------------------------------------------------ Lifecycle & Theme
-    def set_dark_mode(self, dark: bool) -> None:
-        self._dark = dark
-        self.comic_stage.set_dark_mode(dark)
-        self.word_popover.set_dark_mode(dark)
-        for words in self._scene_word_widgets:
-            for ww in words:
-                ww.set_dark_mode(dark)
+    # ------------------------------------------------------------------ Lifecycle & Language
+    def set_dark_mode(self, _dark: bool) -> None:
+        # Cinema stage is always atmospheric midnight-velvet; keep popover dark-gold for seamless contrast!
+        self.word_popover.set_dark_mode(True)
 
     def set_language(self, lang: str) -> None:
         self.lang = lang
         is_ar = lang == "ar"
-        self.comic_stage.set_language(lang)
-        self.lbl_sb_title.setText("قِصَصُ القُرْآنِ (٢٥)" if is_ar else "Koran-Geschichten (25)")
-        self.inp_search.setPlaceholderText("ابحث عن نبي أو قصة أو سورة…" if is_ar else "Prophet, Geschichte oder Sura suchen…")
-        self.btn_play_all.setText("▶ استمع للقصة كاملةً (صوت + تظليل)" if is_ar else "▶ Ganze Geschichte (Audio + Highlighter)")
-        self.btn_play_scene.setText("🔊 المشهد الحالي" if is_ar else "🔊 Aktuelle Szene")
+        self.btn_drawer.setText("📚 القِصَصُ (٣٠)" if is_ar else "📚 Geschichten (30)")
+        self.btn_codex.setText("📖 القِصَّةُ كَامِلَةً" if is_ar else "📖 Voller Text && Notizen")
+        self.btn_auto_movie.setText("▶ عَرْضٌ تِلْقَائِيّ (صوت + رسوم)" if is_ar else "▶ Auto-Film (Audio + Animation)")
+        self.btn_play_scene.setText("🔊 المَشْهَد" if is_ar else "🔊 Szene hören")
         self.btn_stop.setText("⏹ إيقاف" if is_ar else "⏹ Stopp")
-        self.btn_play_moral.setText("★ استمع للعبرة" if is_ar else "★ Lehre hören")
-        self.btn_prev.setText("السابق →" if is_ar else "← Zurück")
-        self.btn_next.setText("← التالي" if is_ar else "Weiter →")
+        self.btn_prev_scene.setText("السابق ▶" if is_ar else "◀ Szene")
+        self.btn_next_scene.setText("◀ التالي" if is_ar else "Szene ▶")
+        self.btn_narrator.setText("👤 الرَّاوِي" if is_ar else "👤 Erzähler")
+        self.btn_next_story.setText("القصة التالية ⏭" if is_ar else "Nächste Geschichte ⏭")
         self._populate_categories()
-        self._refresh_list()
+        self._refresh_story_list()
         if self._current:
-            self._render_story()
+            self._render_current_scene()
 
     def hideEvent(self, event) -> None:  # noqa: N802
-        self.word_popover.hide()
-        self.stop_narration()
+        try:
+            if self.word_popover is not None:
+                self.word_popover.hide()
+            self.stop_narration()
+        except RuntimeError:
+            pass
         super().hideEvent(event)
 
     def refresh(self) -> None:
         self._data = self.store.get_quran_stories()
         self._stories = self._data.get("stories", [])
-        self._refresh_list()
+        self._refresh_story_list()
         if self._current:
-            self.select_story(self._current["id"])
+            self.select_story(self._current["id"], close_drawer=False)
 
-    # ------------------------------------------------------------------ Sidebar & Filtering
+    # ------------------------------------------------------------------ Drawers & Story Selection
+    def _toggle_story_drawer(self) -> None:
+        want = not self.story_drawer.isVisible()
+        self.story_drawer.setVisible(want)
+        if want:
+            self.codex_drawer.setVisible(False)
+
+    def _toggle_codex_drawer(self) -> None:
+        want = not self.codex_drawer.isVisible()
+        if want:
+            self._populate_codex()
+            self.story_drawer.setVisible(False)
+        self.codex_drawer.setVisible(want)
+
+    def _toggle_narrator(self) -> None:
+        self._show_narrator = not self._show_narrator
+        self.vn_canvas.set_show_narrator(self._show_narrator)
+
     def _completed_set(self) -> set[str]:
         return set(self.store.get_progress().get("completed_quran_stories", []))
 
@@ -450,7 +606,7 @@ class QuranStoriesView(QWidget):
         self.cmb_cat.blockSignals(True)
         self.cmb_cat.clear()
         is_ar = self.lang == "ar"
-        self.cmb_cat.addItem("جميع القصص (٢٥)" if is_ar else "Alle 25 Koran-Geschichten", "")
+        self.cmb_cat.addItem("جميع القصص (٣٠ قصة كاملة)" if is_ar else "Alle 30 Koran-Geschichten (Vollversion)", "")
         seen: set[str] = set()
         for st in self._stories:
             key = st["category_de"]
@@ -459,11 +615,11 @@ class QuranStoriesView(QWidget):
                 self.cmb_cat.addItem(st["category_ar"] if is_ar else key, key)
         self.cmb_cat.blockSignals(False)
 
-    def _refresh_list(self) -> None:
+    def _refresh_story_list(self) -> None:
         q = self.inp_search.text().strip().lower()
         cat = self.cmb_cat.currentData() or ""
         done = self._completed_set()
-        self.lbl_sb_prog.setText(f"{len(done)} / {len(self._stories)} ✓")
+        self.lbl_prog_pill.setText(f"{len(done)} / {len(self._stories)} ✓")
 
         self._filtered = []
         self.lst_stories.clear()
@@ -478,12 +634,13 @@ class QuranStoriesView(QWidget):
             self._filtered.append(st)
             mark = "✓" if st["id"] in done else "○"
             label = (
-                f"{mark} #{st['number']:02d} · {st['title_ar']}\n    {st['surah_ref']}"
+                f"{mark} #{st['number']:02d} · {st['title_ar']}\n    {st['surah_ref']} (٨ مشاهد)"
                 if is_ar
-                else f"{mark} #{st['number']:02d} · {st['title_de']}\n    {st['title_ar']}"
+                else f"{mark} #{st['number']:02d} · {st['title_de']}\n    {st['title_ar']} · 8 Szenen"
             )
             it = QListWidgetItem(label)
             it.setData(Qt.ItemDataRole.UserRole, st["id"])
+            it.setForeground(QColor("#F1F5F9"))
             self.lst_stories.addItem(it)
             if self._current and st["id"] == self._current["id"]:
                 self.lst_stories.setCurrentItem(it)
@@ -491,31 +648,287 @@ class QuranStoriesView(QWidget):
     def _on_list_clicked(self, item: QListWidgetItem) -> None:
         sid = item.data(Qt.ItemDataRole.UserRole)
         if sid:
-            self.select_story(sid)
+            self.select_story(sid, close_drawer=True)
 
     def _step_story(self, delta: int) -> None:
         if not self._filtered or not self._current:
             return
         ids = [s["id"] for s in self._filtered]
         idx = ids.index(self._current["id"]) if self._current["id"] in ids else 0
-        self.select_story(ids[(idx + delta) % len(ids)])
+        self.select_story(ids[(idx + delta) % len(ids)], close_drawer=True)
 
-    def select_story(self, story_id: str) -> None:
+    def select_story(self, story_id: str, *, close_drawer: bool = True) -> None:
         self.stop_narration()
         self.word_popover.hide()
         found = next((s for s in self._stories if s["id"] == story_id), None)
         if not found:
             return
         self._current = found
-        self._active_scene_idx = 0
-        self._render_story()
-        # Sync list selection
+        self._scene_idx = 0
+        if close_drawer:
+            self.story_drawer.setVisible(False)
+            self.codex_drawer.setVisible(False)
+        self._rebuild_scene_dots()
+        self._render_current_scene()
+        self._update_read_button()
         for i in range(self.lst_stories.count()):
             it = self.lst_stories.item(i)
             if it.data(Qt.ItemDataRole.UserRole) == story_id:
                 self.lst_stories.setCurrentRow(i)
                 break
 
+    def step_scene(self, delta: int) -> None:
+        if not self._current:
+            return
+        scenes = self._current.get("scenes", [])
+        if not scenes:
+            return
+        self.stop_narration()
+        self._scene_idx = (self._scene_idx + delta) % len(scenes)
+        self._render_current_scene()
+
+    def jump_to_scene(self, idx: int, *, auto_play: bool = False) -> None:
+        if not self._current:
+            return
+        scenes = self._current.get("scenes", [])
+        if 0 <= idx < len(scenes):
+            self.stop_narration()
+            self._scene_idx = idx
+            self._render_current_scene()
+            if auto_play:
+                self.play_current_scene(auto_movie=False)
+
+    # ------------------------------------------------------------------ Scene Rendering
+    def _clear_layout(self, layout) -> None:
+        while layout.count():
+            item = layout.takeAt(0)
+            w = item.widget()
+            if w:
+                w.hide()
+                w.setParent(None)
+                w.deleteLater()
+
+    def _rebuild_scene_dots(self) -> None:
+        self._clear_layout(self.dots_row)
+        self._scene_dots = []
+        scenes = (self._current or {}).get("scenes", [])
+        for i in range(len(scenes)):
+            b = QPushButton(str(i + 1))
+            b.setFixedSize(24, 24)
+            b.setCursor(Qt.CursorShape.PointingHandCursor)
+            b.clicked.connect(lambda _=False, idx=i: self.jump_to_scene(idx, auto_play=True))
+            self.dots_row.addWidget(b)
+            self._scene_dots.append(b)
+
+    def _update_dots_style(self) -> None:
+        for i, b in enumerate(self._scene_dots):
+            if i == self._scene_idx:
+                b.setStyleSheet(
+                    "background: #F59E0B; color: #0F172A; border: 1.5px solid #FEF08A; border-radius: 12px; font-weight: 800; font-size: 11px;"
+                )
+            elif i < self._scene_idx:
+                b.setStyleSheet(
+                    "background: rgba(13, 148, 136, 180); color: #FFFFFF; border: none; border-radius: 12px; font-weight: 700; font-size: 10px;"
+                )
+            else:
+                b.setStyleSheet(
+                    "background: rgba(30, 41, 59, 185); color: #CBD5E1; border: 1px solid #475569; border-radius: 12px; font-weight: 600; font-size: 10px;"
+                )
+
+    def _render_current_scene(self) -> None:
+        st = self._current
+        if not st:
+            return
+        scenes = st.get("scenes", [])
+        if not scenes:
+            return
+        self._scene_idx = max(0, min(self._scene_idx, len(scenes) - 1))
+        sc = scenes[self._scene_idx]
+
+        # Update Animated Visual-Novel Backdrop!
+        self.vn_canvas.set_scene(
+            sc.get("backdrop", "garden_palace"),
+            sc.get("ambient_fx", "sunbeams"),
+            self._scene_idx,
+            len(scenes),
+        )
+
+        # Top-Left Title Plate
+        self.lbl_story_title.setText(
+            f"#{st['number']:02d} · {st['title_ar']}" if self.lang == "ar" else f"#{st['number']:02d} · {st['title_de']}"
+        )
+        self.lbl_story_sub.setText(f"{st['title_ar']}  ·  {st['surah_ref']}")
+
+        # Top-Right Visual-Novel Discovery Toasts!
+        self.lbl_toast_scene.setText(f"📜 Neue Notiz · {sc.get('panel_caption_de', '')}")
+        self.lbl_toast_word.setText(
+            f"✨ Schlüsselwort: {sc.get('discovery_word', '')}  (Wurzel {sc.get('discovery_root', '—')})"
+        )
+        self.lbl_toast_scholar.setText(f"🏛 Quelle: {sc.get('discovery_scholar', 'Ibn ʿAqīl · as-Suyūṭī')}")
+
+        # Bottom Cinema Dialogue Box
+        self.lbl_scene_pill.setText(f"Szene {self._scene_idx + 1} / {len(scenes)} · {sc.get('panel_caption_de', '')}")
+        self.lbl_scene_de.setText(sc.get("de", ""))
+        self.lbl_scene_lat.setText(sc.get("latin", ""))
+
+        # Rebuild Interactive RTL Arabic Word Chips!
+        self._clear_layout(self.word_flow)
+        self._word_chips = []
+        for wd in sc.get("words", []):
+            chip = CinemaWordChip(wd)
+            chip.hovered.connect(self._on_word_hovered)
+            chip.unhovered.connect(self._on_word_unhovered)
+            chip.clicked.connect(self._on_word_clicked)
+            self.word_flow.addWidget(chip)
+            self._word_chips.append(chip)
+
+        avail_w = max(720, self.width() - 160)
+        flow_h = max(46, self.word_flow.heightForWidth(avail_w) + 6)
+        self.word_flow_host.setMinimumHeight(flow_h)
+        self.word_flow_host.updateGeometry()
+
+        if sc.get("words"):
+            self._update_scholar_strip(sc["words"][0])
+        self._update_dots_style()
+
+    def _populate_codex(self) -> None:
+        self._clear_layout(self.codex_list_lay)
+        st = self._current
+        if not st:
+            return
+        self.lbl_codex_hdr.setText(f"📖 #{st['number']:02d} {st['title_de']} (Alle 8 Szenen)")
+        total_h = 20
+        for i, sc in enumerate(st.get("scenes", [])):
+            card = QFrame()
+            card.setStyleSheet(
+                "QFrame { background: rgba(30, 41, 59, 185); border: 1px solid #475569; border-radius: 12px; }"
+            )
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(10, 8, 10, 8)
+            cl.setSpacing(3)
+            cap_txt = str(sc.get("panel_caption_de", "")).replace("&", "&&")
+            btn_j = QPushButton(f"▶ {cap_txt}")
+            btn_j.setStyleSheet(
+                "QPushButton { background: transparent; color: #FDE68A; border: none; text-align: left; font-weight: 800; font-size: 12px; }"
+                "QPushButton:hover { color: #FFFFFF; }"
+            )
+            btn_j.clicked.connect(lambda _=False, idx=i: self._jump_from_codex(idx))
+            ar_l = QLabel(sc["ar"])
+            ar_l.setFont(QFont("Amiri", 16, QFont.Weight.Bold))
+            ar_l.setAlignment(Qt.AlignmentFlag.AlignRight)
+            ar_l.setWordWrap(True)
+            de_l = QLabel(sc["de"])
+            de_l.setWordWrap(True)
+            de_l.setStyleSheet("color: #CBD5E1; font-size: 12px;")
+            cl.addWidget(btn_j)
+            cl.addWidget(ar_l)
+            cl.addWidget(de_l)
+            card.setMinimumHeight(112)
+            total_h += 120
+            self.codex_list_lay.addWidget(card)
+
+        # Moral at bottom of Codex
+        m_card = QFrame()
+        m_card.setStyleSheet("QFrame { background: rgba(13, 148, 136, 70); border: 1px solid #14B8A6; border-radius: 12px; }")
+        ml = QVBoxLayout(m_card)
+        ml.setContentsMargins(10, 8, 10, 8)
+        m1 = QLabel(f"★ Lehre: {st.get('moral_ar', '')}")
+        m1.setFont(QFont("Amiri", 15, QFont.Weight.Bold))
+        m1.setWordWrap(True)
+        m2 = QLabel(st.get("moral_de", ""))
+        m2.setWordWrap(True)
+        m2.setStyleSheet("color: #CCFBF1; font-size: 12px; font-weight: 700;")
+        ml.addWidget(m1)
+        ml.addWidget(m2)
+        m_card.setMinimumHeight(92)
+        total_h += 110
+        self.codex_list_lay.addWidget(m_card)
+        self.codex_list_lay.addStretch(1)
+        self.codex_body.setMinimumHeight(total_h)
+        self.codex_body.updateGeometry()
+
+    def _jump_from_codex(self, idx: int) -> None:
+        self.codex_drawer.setVisible(False)
+        self.jump_to_scene(idx, auto_play=True)
+
+    # ------------------------------------------------------------------ Scholarly Word Hover & Click
+    def _on_word_hovered(self, widget: CinemaWordChip, word_data: dict[str, Any]) -> None:
+        self._hide_pop_timer.stop()
+        self.word_popover.show_for_word(widget, word_data, dark=True)
+        self._update_scholar_strip(word_data)
+
+    def _on_word_unhovered(self) -> None:
+        self._hide_pop_timer.start()
+
+    def _on_word_clicked(self, word_data: dict[str, Any]) -> None:
+        self._update_scholar_strip(word_data)
+        ar = str(word_data.get("ar", "")).strip()
+        if ar and ar != "ﷺ":
+            self.audio.play_arabic(ar)
+
+    def _update_scholar_strip(self, wd: dict[str, Any]) -> None:
+        self.lbl_scholar_strip.setText(
+            f"🏛 {wd.get('ar', '')} = {wd.get('de', '')} (Wurzel {wd.get('root', '—')})  ·  "
+            f"📘 {wd.get('syntax_source', 'Ibn ʿAqīl')}  ·  📗 {wd.get('semantic_source', 'al-Chalīl / as-Suyūṭī')}"
+        )
+
+    # ------------------------------------------------------------------ Audio + Live Word Highlighter + Auto-Movie
+    def play_auto_movie(self) -> None:
+        """Start full animated Visual-Novel playback from current scene through Scene 8 with live highlighter!"""
+        self.play_current_scene(auto_movie=True)
+
+    def play_current_scene(self, *, auto_movie: bool = False) -> None:
+        st = self._current
+        if not st:
+            return
+        scenes = st.get("scenes", [])
+        if not (0 <= self._scene_idx < len(scenes)):
+            return
+        self.stop_narration()
+        self._auto_movie = auto_movie
+        self._hl_word_idx = -1
+        sc = scenes[self._scene_idx]
+
+        self.vn_canvas.set_speaking(True)
+        ms_per_word = 540 if self.audio.slow_mode else 430
+        self._hl_timer.setInterval(ms_per_word)
+        self.audio.play_arabic(sc["ar"])
+        self._tick_highlighter()
+        self._hl_timer.start()
+
+    def _tick_highlighter(self) -> None:
+        for chip in self._word_chips:
+            chip.set_spoken(False)
+
+        self._hl_word_idx += 1
+        if self._hl_word_idx < len(self._word_chips):
+            cur = self._word_chips[self._hl_word_idx]
+            cur.set_spoken(True)
+            self._update_scholar_strip(cur.word_data)
+            return
+
+        # Finished current scene!
+        self._hl_timer.stop()
+        self.vn_canvas.set_speaking(False)
+        if self._auto_movie and self._current and (self._scene_idx + 1) < len(self._current.get("scenes", [])):
+            QTimer.singleShot(520, self._advance_auto_movie)
+
+    def _advance_auto_movie(self) -> None:
+        if not self._auto_movie or not self._current:
+            return
+        if self._scene_idx + 1 < len(self._current.get("scenes", [])):
+            self._scene_idx += 1
+            self._render_current_scene()
+            self.play_current_scene(auto_movie=True)
+
+    def stop_narration(self) -> None:
+        self._hl_timer.stop()
+        self._auto_movie = False
+        self.vn_canvas.set_speaking(False)
+        for chip in self._word_chips:
+            chip.set_spoken(False)
+
+    # ------------------------------------------------------------------ Progress
     def _toggle_mark_read(self) -> None:
         if not self._current:
             return
@@ -536,7 +949,7 @@ class QuranStoriesView(QWidget):
             )
         )
         self._update_read_button()
-        self._refresh_list()
+        self._refresh_story_list()
         self.progress_changed.emit()
 
     def _update_read_button(self) -> None:
@@ -546,233 +959,14 @@ class QuranStoriesView(QWidget):
         if self.lang == "ar":
             self.btn_mark_read.setText("✓ تمّت القراءة" if is_done else "○ تحديد كمقروءة")
         else:
-            self.btn_mark_read.setText("✓ Gelernt" if is_done else "○ Als gelernt markieren")
-        self.btn_mark_read.setProperty("class", "tealBtn" if is_done else "secondaryBtn")
-        self.btn_mark_read.style().unpolish(self.btn_mark_read)
-        self.btn_mark_read.style().polish(self.btn_mark_read)
-
-    # ------------------------------------------------------------------ Rendering Interactive Story Text
-    def _clear_layout(self, layout) -> None:
-        while layout.count():
-            item = layout.takeAt(0)
-            w = item.widget()
-            if w:
-                w.hide()
-                w.setParent(None)
-                w.deleteLater()
-
-    def _on_display_toggle(self) -> None:
-        self._show_latin = self.chk_latin.isChecked()
-        self._show_de = self.chk_de.isChecked()
-        if self._current:
-            self._render_story()
-
-    def _render_story(self) -> None:
-        st = self._current
-        if not st:
-            return
-
-        self.lbl_story_badge.setText(f"#{st['number']:02d} · {st['surah_ref']}")
-        self.lbl_story_title.setText(st["title_ar"] if self.lang == "ar" else f"{st['title_de']}  —  {st['title_ar']}")
-        self._update_read_button()
-        self.comic_stage.set_story(st, active_panel=self._active_scene_idx)
-
-        self._clear_layout(self.scroll_lay)
-        self._scene_frames = []
-        self._scene_word_widgets = []
-
-        avail_w = max(720, self.scroll.viewport().width() - 56)
-        total_h = 20
-
-        for s_idx, sc in enumerate(st.get("scenes", [])):
-            box = QFrame()
-            box.setProperty("class", "carouselHero" if s_idx == self._active_scene_idx else "card")
-            bl = QVBoxLayout(box)
-            bl.setContentsMargins(14, 10, 14, 12)
-            bl.setSpacing(6)
-
-            # Scene header + quick play button
-            sh = QHBoxLayout()
-            sh.setSpacing(8)
-            badge = QLabel(sc["panel_caption_de"])
-            badge.setProperty("class", "badgeCedar" if s_idx == self._active_scene_idx else "badgeNeutral")
-            btn_sc_play = QPushButton("🔊 استماع + تظليل" if self.lang == "ar" else "🔊 Anhören + Highlighter")
-            btn_sc_play.setProperty("class", "secondaryBtn")
-            btn_sc_play.clicked.connect(lambda _=False, i=s_idx: self.play_scene(i, auto_chain=False))
-            sh.addWidget(badge)
-            sh.addStretch(1)
-            sh.addWidget(btn_sc_play)
-            bl.addLayout(sh)
-
-            # Interactive RTL Arabic Word Flow (every word hoverable & highlighted!)
-            flow_host = QWidget()
-            flow_host.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-            flow = RTLFlowLayout(flow_host, margin=2, h_spacing=6, v_spacing=6)
-            w_list: list[HoverableQuranWord] = []
-            for wd in sc.get("words", []):
-                w_lbl = HoverableQuranWord(wd, dark=self._dark)
-                w_lbl.hovered.connect(self._on_word_hovered)
-                w_lbl.unhovered.connect(self._on_word_unhovered)
-                w_lbl.clicked.connect(self._on_word_clicked)
-                flow.addWidget(w_lbl)
-                w_list.append(w_lbl)
-            flow_h = max(48, flow.heightForWidth(avail_w) + 6)
-            flow_host.setMinimumHeight(flow_h)
-            bl.addWidget(flow_host)
-
-            extra_h = 62
-            if self._show_latin:
-                lat = QLabel(sc.get("latin", ""))
-                lat.setProperty("class", "muted")
-                lat.setWordWrap(True)
-                lat.setStyleSheet("font-size: 12px; font-style: italic;")
-                bl.addWidget(lat)
-                extra_h += 24
-
-            if self._show_de:
-                de = QLabel(sc.get("de", ""))
-                de.setWordWrap(True)
-                de.setStyleSheet("font-size: 14px; font-weight: 600;")
-                bl.addWidget(de)
-                extra_h += 28
-
-            card_h = flow_h + extra_h
-            box.setMinimumHeight(card_h)
-            total_h += card_h + 12
-
-            self.scroll_lay.addWidget(box)
-            self._scene_frames.append(box)
-            self._scene_word_widgets.append(w_list)
-
-        # Moral / Simple Lesson Card at bottom
-        moral_box = QFrame()
-        moral_box.setProperty("class", "hintBox")
-        moral_box.setMinimumHeight(104)
-        ml = QVBoxLayout(moral_box)
-        ml.setContentsMargins(14, 10, 14, 10)
-        ml.setSpacing(4)
-        mh = QHBoxLayout()
-        m_tag = QLabel("★ العِبْرَةُ وَالدَّرْسُ" if self.lang == "ar" else "★ Einfache Erklärung & Lehre der Geschichte")
-        m_tag.setProperty("class", "badgeTeal")
-        mh.addWidget(m_tag)
-        mh.addStretch(1)
-        ml.addLayout(mh)
-
-        m_ar = QLabel(st.get("moral_ar", ""))
-        m_ar.setFont(QFont("Amiri", 18, QFont.Weight.Bold))
-        m_ar.setAlignment(Qt.AlignmentFlag.AlignRight)
-        m_ar.setWordWrap(True)
-        m_de = QLabel(st.get("moral_de", ""))
-        m_de.setWordWrap(True)
-        m_de.setStyleSheet("font-size: 13px; font-weight: 600;")
-        ml.addWidget(m_ar)
-        ml.addWidget(m_de)
-        self.scroll_lay.addWidget(moral_box)
-        self.scroll_lay.addStretch(1)
-
-        total_h += 126
-        self.scroll_body.setMinimumHeight(total_h)
-        self.scroll_body.updateGeometry()
-        self.scroll.verticalScrollBar().setValue(0)
-
-        # Pre-populate docked inspector with first key word of Scene 1
-        if st.get("scenes") and st["scenes"][0].get("words"):
-            self._update_inspector(st["scenes"][0]["words"][0])
-
-    # ------------------------------------------------------------------ Hover & Click Scholarly Analysis
-    def _on_word_hovered(self, widget: HoverableQuranWord, word_data: dict[str, Any]) -> None:
-        self._hide_pop_timer.stop()
-        self.word_popover.show_for_word(widget, word_data, dark=self._dark)
-        self._update_inspector(word_data)
-
-    def _on_word_unhovered(self) -> None:
-        self._hide_pop_timer.start()
-
-    def _on_word_clicked(self, word_data: dict[str, Any]) -> None:
-        self._update_inspector(word_data)
-        ar = str(word_data.get("ar", "")).strip()
-        if ar and ar != "ﷺ":
-            self.audio.play_arabic(ar)
-
-    def _update_inspector(self, wd: dict[str, Any]) -> None:
-        self.lbl_ins_word.setText(f"{wd.get('ar', '')}  =  {wd.get('de', '')}")
-        self.lbl_ins_meta.setText(f"Wurzel: {wd.get('root', '—')}  ·  {wd.get('pos', '—')}")
-        self.lbl_ins_syn.setText(
-            f"📘 <b>Syntaktisch ({wd.get('syntax_source', 'Ibn ʿAqīl')}):</b> {wd.get('syntax_de', '')}"
-        )
-        self.lbl_ins_sem.setText(
-            f"📗 <b>Semantisch ({wd.get('semantic_source', 'al-Chalīl / as-Suyūṭī')}):</b> {wd.get('semantic_de', '')}"
-        )
-
-    # ------------------------------------------------------------------ Audio + Live Word Highlighter
-    def _on_comic_panel_clicked(self, scene_idx: int) -> None:
-        self.play_scene(scene_idx, auto_chain=False)
-
-    def play_full_story(self) -> None:
-        self.play_scene(0, auto_chain=True)
-
-    def play_scene(self, scene_idx: int, *, auto_chain: bool = False) -> None:
-        st = self._current
-        if not st or not (0 <= scene_idx < len(st.get("scenes", []))):
-            return
-        self.stop_narration()
-        self._active_scene_idx = scene_idx
-        self._hl_scene_idx = scene_idx
-        self._hl_word_idx = -1
-        self._hl_auto_chain = auto_chain
-        self.comic_stage.set_active_panel(scene_idx)
-        self._highlight_active_scene_frame()
-
-        sc = st["scenes"][scene_idx]
-        words_cnt = max(1, len(sc.get("words", [])))
-        # Calibrate word-by-word highlighter speed to match natural neural Arabic cadence (~430ms/word)
-        ms_per_word = 540 if self.audio.slow_mode else 430
-        self._hl_timer.setInterval(ms_per_word)
-
-        self.audio.play_arabic(sc["ar"])
-        self._tick_word_highlighter()
-        self._hl_timer.start()
-
-    def _tick_word_highlighter(self) -> None:
-        # Clear previous highlight
-        for w_list in self._scene_word_widgets:
-            for ww in w_list:
-                ww.set_spoken(False)
-
-        if not (0 <= self._hl_scene_idx < len(self._scene_word_widgets)):
-            self._hl_timer.stop()
-            return
-
-        w_list = self._scene_word_widgets[self._hl_scene_idx]
-        self._hl_word_idx += 1
-        if self._hl_word_idx < len(w_list):
-            cur_w = w_list[self._hl_word_idx]
-            cur_w.set_spoken(True)
-            self._update_inspector(cur_w.word_data)
-            return
-
-        # Finished current scene!
-        self._hl_timer.stop()
-        if self._hl_auto_chain and self._current and (self._hl_scene_idx + 1) < len(self._current.get("scenes", [])):
-            QTimer.singleShot(450, lambda nxt=self._hl_scene_idx + 1: self.play_scene(nxt, auto_chain=True))
-
-    def stop_narration(self) -> None:
-        self._hl_timer.stop()
-        self._hl_auto_chain = False
-        for w_list in self._scene_word_widgets:
-            for ww in w_list:
-                ww.set_spoken(False)
-
-    def _play_moral(self) -> None:
-        if self._current and self._current.get("moral_ar"):
-            self.audio.play_arabic(self._current["moral_ar"])
-
-    def _highlight_active_scene_frame(self) -> None:
-        for idx, fr in enumerate(self._scene_frames):
-            want = "carouselHero" if idx == self._active_scene_idx else "card"
-            if fr.property("class") != want:
-                fr.setProperty("class", want)
-                fr.style().unpolish(fr)
-                fr.style().polish(fr)
-        if 0 <= self._active_scene_idx < len(self._scene_frames):
-            self.scroll.ensureWidgetVisible(self._scene_frames[self._active_scene_idx])
+            self.btn_mark_read.setText("✓ Gelernt" if is_done else "○ Gelernt")
+        if is_done:
+            self.btn_mark_read.setStyleSheet(
+                "QPushButton { background: rgba(13, 148, 136, 225); color: #FFFFFF; border: 1px solid #5EEAD4; "
+                "border-radius: 10px; padding: 5px 10px; font-weight: 800; font-size: 11px; }"
+            )
+        else:
+            self.btn_mark_read.setStyleSheet(
+                "QPushButton { background: rgba(15, 23, 42, 195); color: #E2E8F0; border: 1px solid rgba(148,163,184,95); "
+                "border-radius: 10px; padding: 5px 10px; font-weight: 700; font-size: 11px; }"
+            )

@@ -301,7 +301,7 @@ class BayanMainWindow(QMainWindow):
             "6 · Stufe 2 (100 Comics && Sprüche)",
             "7 · Stufe B (Grammatik && 30 Nasreddin-Anekdoten)",
             "8 · Stufe C (Sharḥ Ibn ʿAqīl · Lyrik-Karussell · 68 Kapitel)",
-            "9 · Koran-Geschichten (25 Comics · Audio-Highlighter · Gelehrten-Analyse)",
+            "9 · Koran-Geschichten (30 Vollversionen · Visual-Novel-Kino · Gelehrten-Analyse)",
         ]):
             act = QAction(label, self)
             act.triggered.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -448,7 +448,7 @@ class BayanMainWindow(QMainWindow):
             "• <b>Stufe 2</b>: 100 animierte Comic-Dialoge, 100 berühmte Sprüche, Schreiben, Lückentext & 100-%-Check<br>"
             "• <b>Stufe B</b>: 6 langsame Grammatik-Lektionen, Mindmaps & 30 animierte Mullah-Nasreddin-Anekdoten (جُحَا)<br>"
             "• <b>Stufe C</b>: Komplettes Werk <i>Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik</i> (12 Teile · 68 Kapitel · 134 Verse · Themen-Lyrik-Karussell · Live-Editor · Mindmaps)<br>"
-            "• <b>Koran-Geschichten</b>: 25 koranische Geschichten als Comics mit Audio-Highlighter & Wort-Hover-Analyse (Ibn ʿAqīl · al-Chalīl · as-Suyūṭī · ar-Rāghib · Sībawaih · Ibn Hischām)<br>"
+            "• <b>Koran-Geschichten</b>: 30 vollständige koranische Geschichten (240 animierte Szenen im Visual-Novel-Kino) mit Audio-Highlighter, Auto-Film & Gelehrten-Wort-Hover (Ibn ʿAqīl · al-Chalīl · as-Suyūṭī · ar-Rāghib · Sībawaih · Ibn Hischām)<br>"
             "• <b>Rezitations- & Auto-Tipp-Studio</b>: Menüfenster (<code>Ctrl+R</code>) mit langsamem Computer-Auto-Tippen & leuchtender Arabisch-Tastatur<br>"
             f"• <b>Menschenähnliche Neural-Stimme (100 % lokal)</b>: {d['bundled_count']} vorinstallierte MP3-Aussprachen ({d['bundled_mb']} MB)",
         )
@@ -527,7 +527,7 @@ class BayanMainWindow(QMainWindow):
         b = len(prog.get("completed_nasreddin", []))
         c = len(prog.get("completed_ibnaqil", []))
         q = len(prog.get("completed_quran_stories", []))
-        self.lbl_progress.setText(f"{m}/28 · {s}/100 · {b}/30 · {c}/68 · {q}/25 ✓")
+        self.lbl_progress.setText(f"{m}/28 · {s}/100 · {b}/30 · {c}/68 · {q}/30 ✓")
 
     def _open_letter_in_carousel(self, letter_id: str, word_id: str) -> None:
         self.view_carousel.load_deck(
@@ -585,6 +585,16 @@ class BayanMainWindow(QMainWindow):
                 return
             if event.key() == Qt.Key.Key_Left:
                 self.view_levelc._step_carousel(1 if self.lang == "ar" else -1)
+                return
+        elif not in_editor and self.stack.currentIndex() == 8:
+            if event.key() == Qt.Key.Key_Right:
+                self.view_quran.step_scene(-1 if self.lang == "ar" else 1)
+                return
+            if event.key() == Qt.Key.Key_Left:
+                self.view_quran.step_scene(1 if self.lang == "ar" else -1)
+                return
+            if event.key() == Qt.Key.Key_Space:
+                self.view_quran.play_current_scene(auto_movie=False)
                 return
         super().keyPressEvent(event)
 

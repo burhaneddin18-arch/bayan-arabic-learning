@@ -4,10 +4,10 @@
   "voice": "ar-SA-HamedNeural",
   "voice_label_de": "Menschliche Neural-Stimme (ar-SA-HamedNeural · 100 % Lokal)",
   "voice_label_ar": "صوت بشري عصبي طبيعي (ar-SA-HamedNeural · محلي ١٠٠٪)",
-  "count": 3289,
+  "count": 3450,
   "neural_count": 3150,
   "fallback_count": 0,
-  "total_mb": 36.1,
+  "total_mb": 39.28,
   "neural_keys": [
     "000f56ea601f",
     "001c8c72a568",
