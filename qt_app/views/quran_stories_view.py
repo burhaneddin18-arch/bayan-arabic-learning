@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.learning import Timings
 from app.models import ProgressUpdateRequest
 from app.template_store import TemplateStore
 from qt_app.audio_engine import OfflineAudioEngine
@@ -214,7 +215,7 @@ class QuranStoriesView(QWidget):
 
         # Synchronized Audio + Live Word-by-Word Highlighter + Auto-Movie Chaining
         self._hl_timer = QTimer(self)
-        self._hl_timer.setInterval(430)
+        self._hl_timer.setInterval(40)
         self._hl_timer.timeout.connect(self._tick_highlighter)
         self._hl_word_idx: int = -1
         self._auto_movie: bool = False
@@ -864,7 +865,11 @@ class QuranStoriesView(QWidget):
         self._update_scholar_strip(word_data)
         ar = str(word_data.get("ar", "")).strip()
         if ar and ar != "ﷺ":
-            self.audio.play_arabic(ar)
+            sentence = self._current["scenes"][self._scene_idx]["ar"] if self._current else ""
+            chip = self.sender()
+            index = self._word_chips.index(chip) if chip in self._word_chips else -1
+            self.stop_narration()
+            self.audio.play_word(ar, sentence=sentence, index=index)
 
     def _update_scholar_strip(self, wd: dict[str, Any]) -> None:
         self.lbl_scholar_strip.setText(
@@ -890,26 +895,28 @@ class QuranStoriesView(QWidget):
         sc = scenes[self._scene_idx]
 
         self.vn_canvas.set_speaking(True)
-        ms_per_word = 540 if self.audio.slow_mode else 430
-        self._hl_timer.setInterval(ms_per_word)
         self.audio.play_arabic(sc["ar"])
         self._tick_highlighter()
         self._hl_timer.start()
 
     def _tick_highlighter(self) -> None:
-        for chip in self._word_chips:
-            chip.set_spoken(False)
-
-        self._hl_word_idx += 1
-        if self._hl_word_idx < len(self._word_chips):
-            cur = self._word_chips[self._hl_word_idx]
-            cur.set_spoken(True)
-            self._update_scholar_strip(cur.word_data)
+        """Mark the word that is being spoken right now; move on only when the voice has finished."""
+        if self.audio.is_speaking():
+            entry = self.audio.current_timing(self._current["scenes"][self._scene_idx]["ar"]) if self._current else None
+            idx = Timings.word_at(entry, self.audio.position_ms()) if entry else -1
+            if idx != self._hl_word_idx:
+                self._hl_word_idx = idx
+                for i, chip in enumerate(self._word_chips):
+                    chip.set_spoken(i == idx)
+                if 0 <= idx < len(self._word_chips):
+                    self._update_scholar_strip(self._word_chips[idx].word_data)
             return
 
         # Finished current scene!
         self._hl_timer.stop()
         self.vn_canvas.set_speaking(False)
+        for chip in self._word_chips:
+            chip.set_spoken(False)
         if self._auto_movie and self._current and (self._scene_idx + 1) < len(self._current.get("scenes", [])):
             QTimer.singleShot(520, self._advance_auto_movie)
 
@@ -923,6 +930,7 @@ class QuranStoriesView(QWidget):
 
     def stop_narration(self) -> None:
         self._hl_timer.stop()
+        self.audio.stop_speaking()
         self._auto_movie = False
         self.vn_canvas.set_speaking(False)
         for chip in self._word_chips:

@@ -154,6 +154,14 @@ def collect_all_arabic_texts() -> list[str]:
                 if cl.get("answer"):
                     texts.add(str(cl["answer"]))
 
+    # 5. Quran stories (scenes and morals)
+    q_path = DATA_DIR / "arabic_quran_stories.json"
+    if q_path.exists():
+        for st in json.loads(q_path.read_text(encoding="utf-8")).get("stories", []):
+            texts.update(str(sc["ar"]) for sc in st.get("scenes", []) if sc.get("ar"))
+            if st.get("moral_ar"):
+                texts.add(str(st["moral_ar"]))
+
     by_key: dict[str, str] = {}
     for t in texts:
         clean = " ".join(t.strip().split())
@@ -172,7 +180,7 @@ def _fallback_espeak(text: str, out_mp3: Path, espeak_bin: str | None, ffmpeg_bi
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
         )
         subprocess.run(
-            [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(wav_p), "-ar", "22050", "-ac", "1", "-b:a", "24k", str(out_mp3)],
+            [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(wav_p), "-ar", "24000", "-ac", "1", "-b:a", "64k", str(out_mp3)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
         )
         return True
@@ -207,12 +215,12 @@ async def synth_one_neural(
                 comm = edge_tts.Communicate(spoken, NEURAL_VOICE, rate=NEURAL_RATE)
                 await comm.save(str(raw_mp3))
                 if raw_mp3.exists() and raw_mp3.stat().st_size > 200:
-                    # Trim trailing/leading silence gently & encode crisp 22.05 kHz 24 kbps mono MP3
+                    # Trim leading silence gently; keep the full sample rate of the voice
                     proc = await asyncio.create_subprocess_exec(
                         ffmpeg_bin, "-y", "-loglevel", "error",
                         "-i", str(raw_mp3),
                         "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB",
-                        "-ar", "22050", "-ac", "1", "-b:a", "24k",
+                        "-ar", "24000", "-ac", "1", "-b:a", "64k",
                         str(out_mp3),
                         stdout=asyncio.subprocess.DEVNULL,
                         stderr=asyncio.subprocess.DEVNULL,

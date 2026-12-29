@@ -41,6 +41,7 @@ from qt_app.audio_engine import OfflineAudioEngine
 from qt_app.grammar_mindmap import GrammarMindmapWidget
 from qt_app.i18n import tr
 from qt_app.ibn_aqil_animation import IRAB_COLORS, IbnAqilAnimationWidget
+from qt_app.narration import SpeechPacer
 
 DIACRITIC_STRIP_RE = re.compile(r"[\u064B-\u065F\u0670\u0640\s.,!?؟،:؛\"'()«»—\-]+")
 
@@ -85,8 +86,7 @@ class LevelCView(QWidget):
         self._tw_target: str = ""
         self._tw_pos: int = 0
 
-        self._seq_timer = QTimer(self)
-        self._seq_timer.setInterval(5200)
+        self._seq_timer = SpeechPacer(self.audio, self)
         self._seq_timer.timeout.connect(self._play_next_verse)
         self._play_queue: list[tuple[str, str]] = []
 

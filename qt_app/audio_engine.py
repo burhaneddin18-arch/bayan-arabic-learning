@@ -30,7 +30,7 @@ import wave
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QObject, QThread, QUrl, Signal
+from PySide6.QtCore import QElapsedTimer, QObject, QThread, QTimer, QUrl, Signal
 from PySide6.QtMultimedia import (
     QAudioInput,
     QAudioOutput,
@@ -39,6 +39,7 @@ from PySide6.QtMultimedia import (
     QMediaRecorder,
 )
 
+from app.learning import Timings
 from app.settings_store import load_settings
 from qt_app.i18n import resolve_media_path
 
@@ -54,6 +55,18 @@ _HF_LOCAL_CACHE: dict[str, tuple[Any, Any]] = {}
 def bundled_audio_key(text: str) -> str:
     norm = " ".join((text or "").strip().split())
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:12]
+
+
+def _mp3_kbits(head: bytes) -> int:
+    """Bit rate from the first MP3 frame header (constant bit rate files)."""
+    mpeg1 = (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0)
+    mpeg2 = (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0)
+    for i in range(len(head) - 3):
+        if head[i] == 0xFF and head[i + 1] & 0xE6 == 0xE2 and (head[i + 2] >> 2) & 3 != 3:
+            table = mpeg1 if (head[i + 1] >> 3) & 3 == 3 else mpeg2
+            if rate := table[head[i + 2] >> 4]:
+                return rate
+    return 24
 
 
 def find_bundled_audio(text: str) -> Path | None:
@@ -432,7 +445,25 @@ class OfflineAudioEngine(QObject):
         self.espeak_bin: str | None = find_espeak_binary()
 
         self._active_worker: _TtsWorker | None = None
+        self._worker_busy: bool = False
+        self._workers: set[_TtsWorker] = set()
         self._last_played_file: Path | None = None
+
+        # Clock of the current utterance: drives word highlighting and chaining of sentences
+        self.timings = Timings()
+        self._clock = QElapsedTimer()
+        self._clock_base: float = 0.0
+        self._clock_last: int = -1
+        self._length_ms: float = 0.0
+        self._seek_to: int = 0
+        self._segment_end: int = 0
+        self._segment_timer = QTimer(self)
+        self._segment_timer.setInterval(15)
+        self._segment_timer.timeout.connect(self._check_segment_end)
+        self._sequence: list[str] = []
+        self._sequence_timer = QTimer(self)
+        self._sequence_timer.setInterval(60)
+        self._sequence_timer.timeout.connect(self._advance_sequence)
 
         # QtMultimedia playback
         self.audio_output = QAudioOutput(self)
@@ -440,6 +471,7 @@ class OfflineAudioEngine(QObject):
         self.player = QMediaPlayer(self)
         self.player.setAudioOutput(self.audio_output)
         self.player.errorOccurred.connect(self._on_media_error)
+        self.player.mediaStatusChanged.connect(self._on_media_status)
 
         # QtMultimedia microphone recording (100% offline)
         self.capture_session = QMediaCaptureSession(self)
@@ -540,22 +572,148 @@ class OfflineAudioEngine(QObject):
             return False
         return False
 
-    def play_file(self, path: Path, *, slow: bool | None = None, rate: float | None = None) -> None:
+    def play_file(
+        self,
+        path: Path,
+        *,
+        slow: bool | None = None,
+        rate: float | None = None,
+        segment: tuple[int, int] | None = None,
+    ) -> None:
+        """Play a file, or with segment=(start, end) in ms only that part of it."""
         use_slow = self.slow_mode if slow is None else slow
         play_rate = rate if rate is not None else (0.68 if use_slow else self.speech_rate)
         self._last_played_file = path
+        self._segment_timer.stop()
         self.player.stop()
+        self._seek_to, self._segment_end = segment or (0, 0)
+        self._length_ms = (segment[1] - segment[0]) if segment else self.file_length_ms(path)
+        self._clock_base, self._clock_last = float(self._seek_to), -1
+        self._clock.start()
+        self.player.setSource(QUrl())  # the same file again must load again, otherwise no seek happens
         self.player.setSource(QUrl.fromLocalFile(str(path.resolve())))
         self.audio_output.setVolume(self.volume)
         self.player.setPlaybackRate(play_rate)
         self.player.play()
+        if segment:
+            self._segment_timer.start()
+
+    def _on_media_status(self, status: QMediaPlayer.MediaStatus) -> None:
+        loaded = (QMediaPlayer.MediaStatus.LoadedMedia, QMediaPlayer.MediaStatus.BufferedMedia)
+        if status in loaded and self._seek_to:
+            start, self._seek_to = self._seek_to, 0
+            self.player.setPosition(start)
+
+    def _check_segment_end(self) -> None:
+        if not self.player.isPlaying() and self._clock.elapsed() > 1500:
+            self._segment_timer.stop()
+        elif not self._seek_to and self.player.position() > 0 and self.position_ms() >= self._segment_end:
+            self._segment_timer.stop()
+            self.player.stop()
+
+    # ------------------------------------------------------------------ Clock of the current utterance
+    def file_length_ms(self, path: Path) -> float:
+        entry = self.timings.get(path.stem.removeprefix("ar_"))
+        if entry:
+            return float(entry["ms"])
+        try:
+            if path.suffix.lower() == ".wav":
+                with wave.open(str(path)) as w:
+                    return w.getnframes() * 1000.0 / w.getframerate()
+            with path.open("rb") as f:
+                return path.stat().st_size * 8 / _mp3_kbits(f.read(8192))
+        except (OSError, EOFError, wave.Error):
+            return 0.0
+
+    def position_ms(self) -> float:
+        """Position in the audio. The player reports it only now and then; in between our own clock counts.
+
+        It may run ahead of a playing player by a moment only, because sound devices can start late.
+        """
+        rate = self.player.playbackRate() or 1.0
+        playing = self.player.isPlaying()
+        now = self.player.position() if playing else 0
+        if now > 0 and now != self._clock_last:
+            self._clock_last, self._clock_base = now, float(now)
+            self._clock.restart()
+        ahead = self._clock.elapsed()
+        return self._clock_base + (min(ahead, 300) if playing else ahead) * rate
+
+    def is_speaking(self) -> bool:
+        """True until the utterance is really over, also when no sound device is available."""
+        if self._active_worker is not None and self._worker_busy:
+            return True
+        if not self._clock.isValid():
+            return False
+        if self.player.isPlaying():
+            self.position_ms()  # notices progress
+            return self._clock.elapsed() < 5000  # a sound device that hangs must not block the lesson
+        start = self._segment_end - self._length_ms if self._segment_end else 0
+        return self._length_ms > 0 and self.position_ms() - start < self._length_ms
+
+    def current_timing(self, text: str) -> dict[str, Any] | None:
+        """Word times for the text, if its bundled recording is the one being played."""
+        key = bundled_audio_key(text)
+        if self._last_played_file is not None and self._last_played_file.stem == f"ar_{key}":
+            return self.timings.get(key)
+        return None
+
+    def stop_speaking(self) -> None:
+        self._sequence.clear()
+        self._sequence_timer.stop()
+        self._segment_timer.stop()
+        self._worker_busy = False
+        self._clock.invalidate()
+        self.player.stop()
+
+    def play_sequence(self, texts: list[str]) -> None:
+        """Speak several texts, each one after the previous has really ended."""
+        self.stop_speaking()
+        if not texts:
+            return
+        self._speak(texts[0])
+        self._sequence = list(texts[1:])
+        if self._sequence:
+            self._sequence_timer.start()
+
+    def _advance_sequence(self) -> None:
+        if self.is_speaking():
+            return
+        if self._sequence:
+            self._speak(self._sequence.pop(0))
+        if not self._sequence:
+            self._sequence_timer.stop()
+
+    def word_segment(self, sentence: str, index: int) -> tuple[Path, tuple[int, int]] | None:
+        """Where a word is spoken inside the bundled recording of its sentence."""
+        path = find_bundled_audio(sentence)
+        entry = self.timings.get(bundled_audio_key(sentence))
+        segment = Timings.segment(entry, index) if entry else None
+        return (path, segment) if path and segment else None
+
+    def play_word(self, text: str, audio_url: str = "", sentence: str = "", index: int = -1) -> None:
+        """Speak one word: own recording, bundled word, or cut out of its sentence in the same voice."""
+        found = None
+        if not resolve_media_path(audio_url) and not find_bundled_audio(text) and sentence:
+            found = self.word_segment(sentence, index)
+        if found:
+            self.stop_speaking()
+            self.play_file(found[0], segment=found[1])
+        else:
+            self.play_arabic(text, audio_url)
 
     def play_arabic(self, text: str, audio_url: str = "", *, slow: bool | None = None) -> None:
         """Play pre-bundled 100% local Arabic audio first, or fall back to local TTS / optional HF."""
+        self._sequence.clear()
+        self._sequence_timer.stop()
+        self._speak(text, audio_url, slow=slow)
+
+    def _speak(self, text: str, audio_url: str = "", *, slow: bool | None = None) -> None:
         clean_text = (text or "").strip()
         if not clean_text:
             return
         use_slow = self.slow_mode if slow is None else slow
+        self._worker_busy = False
 
         # 1. Custom/saved per-word audio file always wins (instant & 100% offline)
         local_audio = resolve_media_path(audio_url)
@@ -572,10 +730,6 @@ class OfflineAudioEngine(QObject):
                 self.status_changed.emit("Natürliche Neural-Stimme (ar-SA-HamedNeural · 100 % Lokal)")
                 return
 
-        # Cancel previous in-flight worker cleanly
-        if self._active_worker and self._active_worker.isRunning():
-            self._active_worker.quit()
-
         self.status_changed.emit("Erzeuge arabische Aussprache…")
         worker = _TtsWorker(
             text=clean_text,
@@ -589,17 +743,30 @@ class OfflineAudioEngine(QObject):
         )
         worker.ready.connect(self._on_worker_ready)
         worker.failed.connect(self._on_worker_failed)
-        worker.finished.connect(worker.deleteLater)
+        worker.finished.connect(self._forget_worker)
+        self._workers.add(worker)  # a running thread must not be destroyed, also when a newer request replaces it
         self._active_worker = worker
+        self._worker_busy = True
+        self.player.stop()
+        self._last_played_file = None
         worker.start()
 
+    def _forget_worker(self) -> None:
+        self._workers.discard(self.sender())
+
     def _on_worker_ready(self, file_path: str, status_msg: str, rate: float) -> None:
+        if self.sender() is not self._active_worker or not self._worker_busy:
+            return  # an older request; something else is being spoken by now
+        self._worker_busy = False
         p = Path(file_path)
         if p.exists():
             self.play_file(p, slow=False, rate=rate)
             self.status_changed.emit(status_msg)
 
     def _on_worker_failed(self, err_msg: str) -> None:
+        if self.sender() is not self._active_worker or not self._worker_busy:
+            return
+        self._worker_busy = False
         self.status_changed.emit(err_msg)
         self.playback_error.emit(err_msg)
 

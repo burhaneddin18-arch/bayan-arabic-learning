@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -283,5 +283,4 @@ class PairsView(QScrollArea):
             self.selected_pairs.discard(pid)
 
     def _compare(self, a: str, b: str) -> None:
-        self.audio.play_arabic(a)
-        QTimer.singleShot(1100, lambda: self.audio.play_arabic(b))
+        self.audio.play_sequence([a, b])

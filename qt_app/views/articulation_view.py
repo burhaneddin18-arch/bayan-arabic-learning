@@ -21,8 +21,9 @@ from PySide6.QtWidgets import (
 
 from qt_app.i18n import highlight_arabic_html, tr
 from qt_app.letter_hover_circle import LetterHoverCircleOverlay
+from qt_app.trainer_widgets import WritingPad
 from qt_app.vocal_tract import build_vocal_tract_svg
-from qt_app.widgets import MediaImageWidget, TraceCanvasWidget
+from qt_app.widgets import MediaImageWidget
 
 
 class BigLetterTile(QFrame):
@@ -51,7 +52,7 @@ class BigLetterTile(QFrame):
         self.setProperty("hovered", "false")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setMouseTracking(True)
-        self.setMinimumHeight(108)
+        self.setMinimumHeight(128)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
         is_ar = lang == "ar"
@@ -88,7 +89,8 @@ class BigLetterTile(QFrame):
         lbl_glyph = QLabel(letter_data["letter"])
         lbl_glyph.setFont(QFont("Amiri", 38, QFont.Weight.Bold))
         lbl_glyph.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        lbl_glyph.setStyleSheet("background: transparent; margin-top: -8px; margin-bottom: -4px;")
+        lbl_glyph.setStyleSheet("background: transparent;")
+        lbl_glyph.setMinimumHeight(64)  # room for descenders such as in ج and ص
         lay.addWidget(lbl_glyph)
 
         # Letter name
@@ -354,13 +356,27 @@ class ArticulationView(QScrollArea):
         self.lbl_write_title.setProperty("class", "h3")
         self.btn_clear_canvas = QPushButton()
         self.btn_clear_canvas.setProperty("class", "secondaryBtn")
-        self.trace_canvas = TraceCanvasWidget()
+        self.trace_canvas = WritingPad()
         self.btn_clear_canvas.clicked.connect(self.trace_canvas.clear_canvas)
         w_head.addWidget(self.lbl_write_title)
         w_head.addStretch()
+        self.btn_demo_canvas = QPushButton("▶")
+        self.btn_demo_canvas.setProperty("class", "secondaryBtn")
+        self.btn_demo_canvas.clicked.connect(self.trace_canvas.demonstrate)
+        self.btn_check_canvas = QPushButton("✓")
+        self.btn_check_canvas.setProperty("class", "primaryBtn")
+        self.btn_check_canvas.clicked.connect(
+            lambda: self.lbl_write_result.setText(self.trace_canvas.verdict(self.lang))
+        )
+        self.trace_canvas.changed.connect(lambda: self.lbl_write_result.setText(""))
+        w_head.addWidget(self.btn_demo_canvas)
+        w_head.addWidget(self.btn_check_canvas)
         w_head.addWidget(self.btn_clear_canvas)
         write_lay.addLayout(w_head)
         write_lay.addWidget(self.trace_canvas)
+        self.lbl_write_result = QLabel()
+        self.lbl_write_result.setProperty("class", "h3")
+        write_lay.addWidget(self.lbl_write_result)
         left_col.addWidget(write_card)
         left_col.addStretch()
 
@@ -763,5 +779,4 @@ class ArticulationView(QScrollArea):
     def _play_all_vowels(self) -> None:
         l = self._current_letter()
         seq = [v["ar"] for v in l["vowels"]["short"][:3]] + [v["ar"] for v in l["vowels"]["long"]]
-        for idx, txt in enumerate(seq):
-            QTimer.singleShot(idx * 900, lambda s=txt: self.audio.play_arabic(s))
+        self.audio.play_sequence(seq)
