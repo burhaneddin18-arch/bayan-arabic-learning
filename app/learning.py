@@ -72,6 +72,7 @@ class Topic:
     de: str
     ar: str
     words: list[Word] = field(default_factory=list)
+    sentences: list[tuple[str, str]] = field(default_factory=list)  # Arabic, German
 
 
 def _add(topic: Topic, word: Word) -> None:
@@ -104,6 +105,7 @@ def build_topics(level1: dict[str, Any], level2: dict[str, Any], quran: dict[str
     for story in quran.get("stories", []):
         t = Topic(f"q:{story['id']}", f"Koran · {story['title_de'].split('—')[0].strip()}", f"القرآن · {story['title_ar']}")
         for scene in story.get("scenes", []):
+            t.sentences.append((scene["ar"], scene["de"]))
             for i, w in enumerate(scene.get("words", [])):
                 ar = w["ar"].strip(_EDGE)
                 if len(letters(ar)) >= 3 and plain(ar) not in _PARTICLES and "الله" not in plain(ar):

@@ -1,4 +1,4 @@
-# Bayan (بَيَان) v13.0.0 · Wörter-Training mit Wiederholung, 30 Vollständige Koran-Geschichten im Visual-Novel-Kino, Großes Buchstaben-Tablo & Figma-UI
+# Bayan (بَيَان) v13.1.0 · Wörter-Training mit Wiederholung, 30 Vollständige Koran-Geschichten im Visual-Novel-Kino, Großes Buchstaben-Tablo & Figma-UI
 
 Ein modernes, im **Figma-UI-Design** gestaltetes **Python-Qt6-Desktop-Programm (PySide6)** zum **Arabischlernen (Stufe 1 · Stufe 2 · Stufe B · Stufe C · Koran-Geschichten)** mit **3.450 vorinstallierten menschlich klingenden neuronalen arabischen MP3-Aussprachen (`ar-SA-HamedNeural`)** und **91 echten passenden Internet-Fotos**!
 
@@ -30,12 +30,13 @@ python3 run.py --web          # Optionaler Web-Server (Port 8000)
 6. **Stufe 2 — 100 animierte Comic-Dialoge & 100 berühmte Sprüche**: 6-Satz-Dialoge, Schreiben, Lückentext & 100-%-Check.
 7. **Stufe B — Langsame Grammatik mit Mindmap & 30 Mullah-Nasreddin-Anekdoten (`جُحَا`)**: Animierte Bühne, 6 Grammatik-Lektionen mit Mindmap & 30 Anekdoten.
 8. **Stufe C — *Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik***: Themen-Lyrik-Karussell (134 Verse trainierbar), Live-Editor, 68 Kapitel-Mindmaps + Gesamt-Mindmap, Majlis- & *Iʿrāb*-Animationen.
-9. **Koran-Geschichten (`9 Koran` — Komplett neu im Visual-Novel-Kino in v12.0.0)**:
-   - **Alle 30 vollständigen koranischen Geschichten (Vollversionen · je 8 Szenen = 240 animierte Szenen · 2.497 analysierte arabische Wörter)**: Alle 25 koranischen Propheten (Ādam bis ʿĪsā, inkl. Dhū l-Kifl) sowie 5 große koranische Gleichnisse & Erzählungen (Gefährten der Höhle, Dhū l-Qarnain, Luqmān, Leute des Elefanten, Zwei Gärten, Besitzer des Gartens, ʿUzair, Āsiya & der Gläubige aus Pharaos Haus).
-   - **Eigenes Visual-Novel-Kino-Format mit vielen Animationen**: Vollflächige animierte Bühne mit **16 handgezeichneten Welten** (Sonnen-Salon, Kaaba, Arche im Sturm, geteiltes Meer, Tiefsee, kühlendes Feuer, Höhle, Ägypten-Palast, Kristall-Thronsaal u. v. m.), volumetrische Sonnenstrahlen, Partikel-Systeme (Lichtstaub, Regen, Wellen, Glühwürmchen, Sterne, Blasen, Vögel), animierter Erzähler (*Hakawātī* — respektvolle islamische Bildsprache ohne Prophetengesichter), schwebende **Entdeckungs-Notizen** oben rechts, leuchtendes Mond-Medaillon (`1/8`), goldene Filigran-Zierleiste und glasmorphe Slide-Over-Schubladen (`📚 Geschichten (30)` & `📖 Voller Text & Notizen`).
-   - **Auto-Film & Live-Audio-Highlighter**: Vorlesen mit 100 % lokaler Neural-Stimme (`ar-SA-HamedNeural`) über alle 240 Szenen + 30 Lehren, während der goldene Highlighter Wort für Wort mitläuft (`▶ Auto-Film` spielt alle 8 Szenen automatisch nacheinander ab; Pfeiltasten `←`/`→` & `Leertaste`).
-   - **Wort-Hover-Analyse aus klassischen Gelehrtenwerken**: Beim Darüberfahren mit der Maus über **jedes der 2.497 arabischen Wörter** erscheinen sofort Bedeutung, Wurzel (`الجذر`), **syntaktische Analyse (*Naḥw / Iʿrāb*)** (*Ibn ʿAqīl · Sharḥ al-Alfiyya*, *Sībawaih · al-Kitāb*, *Ibn Hischām · Mughnī al-Labīb*) und **semantische Analyse (*Dilāla / Balāgha*)** (*al-Chalīl ibn Aḥmad · Kitāb al-ʿAin*, *as-Suyūṭī · al-Itqān / al-Muzhir*, *ar-Rāghib al-Iṣfahānī · al-Mufradāt*, *al-Dschurdschānī*, *Ibn Manẓūr*).
-10. **Wörter-Training (`10 Training` — neu in v13.0.0)**: Wörter aus Stufe 1, Stufe 2 und den Koran-Geschichten sowie eigene Wörter, mit neun Übungsarten:
+9. **Koran-Geschichten (`9 Koran`, neu in v13.1.0)**: 30 nacherzählte Geschichten mit je 8 Szenen, nicht der Wortlaut des Korans.
+   - **Karussell**: Geschichte mit Pfeilen, Mausrad oder Klick auswählen, nach Thema filtern oder suchen.
+   - **Vorlesen**: links die Animation, rechts der Text. Er erscheint mit der Stimme Buchstabe für Buchstabe, das gesprochene Wort ist markiert, darunter steht die Umschrift. Tempo: Wort für Wort, Langsam oder Normal.
+   - **Wortfenster**: Maus auf ein Wort zeigt Silben, Bedeutung, Wurzel, Wortart und die Aufgabe im Satz. Klick spricht es langsam vor.
+   - **Üben**: die Wörter der Geschichte mit allen Methoden aus dem Wörter-Training, dazu „Satz ordnen“.
+   - Die Wortanalysen stehen in `scripts/data/quran_words.txt`. `python3 scripts/build_quran_analysis.py` prüft sie gegen die Fallendungen und schreibt sie in die App-Daten.
+10. **Wörter-Training (`10 Training` — neu in v13.0.0)**: Wörter aus Stufe 1, Stufe 2 und den Koran-Geschichten sowie eigene Wörter, mit neun Übungsarten (bei den Koran-Geschichten zehn):
    - **Karten, Liste** (zum Abfragen verdeckbar), **Umdrehen, Paare**, **Buchstabieren** und **Diktat** mit langsam mitgeschriebenem Wort, **Schreiben** mit Prüfung (auch vergessene Punkte fallen auf), **Sprechen** mit Aufnahme und Tonkurven im Vergleich, gemischte **Übung**.
    - **Heute wiederholen**: Jede Antwort plant die nächste Wiederholung nach 1, 3, 7, 16, 35 und 90 Tagen. Falsche Wörter kommen am nächsten Tag wieder, unsichere öfter.
    - **Eigene Wörter**: TXT als UTF-8, ein Wort je Zeile: `قَلَم | qalam | Stift | stift.jpg | stift.mp3`. Bild und Ton sind freiwillig und liegen neben der Datei.
@@ -43,8 +44,8 @@ python3 run.py --web          # Optionaler Web-Server (Port 8000)
 
 ## ZIP-Update & Release-Paket (CLI)
 ```bash
-python3 scripts/build_release_zip.py --version 13.0.0
-python3 update_from_zip.py dist/bayan-arabic-v13.0.0.zip
+python3 scripts/build_release_zip.py --version 13.1.0
+python3 update_from_zip.py dist/bayan-arabic-v13.1.0.zip
 ```
 
 ## Vorlesen im Takt der Stimme

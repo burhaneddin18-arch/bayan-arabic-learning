@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.arabic import phrase_latin
 from app.models import ProgressUpdateRequest
 from app.template_store import TemplateStore
 from qt_app.audio_engine import OfflineAudioEngine
@@ -1648,6 +1649,9 @@ class LevelCView(QWidget):
                 wa = QLabel(item["ar"])
                 wa.setFont(QFont("Amiri", 14, QFont.Weight.Bold))
                 wa.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                wl = QLabel(phrase_latin(item["ar"]))
+                wl.setProperty("class", "muted")
+                wl.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 wd = QLabel(item["de"])
                 wd.setProperty("class", "badgeTeal")
                 wd.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -1656,6 +1660,7 @@ class LevelCView(QWidget):
                 wn.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 wn.setWordWrap(True)
                 bl.addWidget(wa)
+                bl.addWidget(wl)
                 bl.addWidget(wd)
                 bl.addWidget(wn)
                 row.addWidget(box, 1)

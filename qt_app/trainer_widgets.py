@@ -26,15 +26,12 @@ def _fit(r: QRectF, target: QRectF) -> QTransform:
     return t
 
 
-def word_path(word: str, target: QRectF) -> tuple[QPainterPath, list[tuple[float, float]]]:
-    """Outline of a word and for every character its horizontal range in it."""
+def _outline(word: str) -> tuple[QPainterPath, list[float]]:
+    """Outline of a word at 200 px with its baseline at 0, and the x position of every character edge."""
     font = _font()
     p = QPainterPath()
     p.addText(0, 0, font, word)
     p.setFillRule(Qt.FillRule.WindingFill)  # otherwise gaps where letters overlap
-    r = p.boundingRect()
-    if r.isEmpty():
-        return p, [(0.0, 0.0)] * len(word)
     lay = QTextLayout(word, font)
     lay.beginLayout()
     line = lay.createLine()
@@ -45,8 +42,11 @@ def word_path(word: str, target: QRectF) -> tuple[QPainterPath, list[tuple[float
         x = line.cursorToX(i)
         xs.append(x[0] if isinstance(x, tuple) else x)
     zero = min(xs)
-    t = _fit(r, target)
-    ranges = [sorted((t.map(QPointF(a - zero, 0)).x(), t.map(QPointF(b - zero, 0)).x())) for a, b in zip(xs, xs[1:])]
+    return p, [x - zero for x in xs]
+
+
+def _place(p: QPainterPath, xs: list[float], t: QTransform) -> tuple[QPainterPath, list[tuple[float, float]]]:
+    ranges = [sorted((t.map(QPointF(a, 0)).x(), t.map(QPointF(b, 0)).x())) for a, b in zip(xs, xs[1:])]
     shape = t.map(p)
     edge = shape.boundingRect()
     left, right = min(a for a, _ in ranges), max(b for _, b in ranges)
@@ -56,6 +56,25 @@ def word_path(word: str, target: QRectF) -> tuple[QPainterPath, list[tuple[float
         if rng[1] == right:
             rng[1] = max(right, edge.right()) + 2
     return shape, [(a, b) for a, b in ranges]
+
+
+def word_path(word: str, target: QRectF) -> tuple[QPainterPath, list[tuple[float, float]]]:
+    """Outline of a word fitted into target and for every character its horizontal range in it."""
+    p, xs = _outline(word)
+    r = p.boundingRect()
+    if r.isEmpty():
+        return p, [(0.0, 0.0)] * len(word)
+    return _place(p, xs, _fit(r, target))
+
+
+def text_path(word: str, px: float) -> tuple[QPainterPath, list[tuple[float, float]], float]:
+    """Outline at a fixed letter size, baseline and left edge at 0, with ranges and width."""
+    p, xs = _outline(word)
+    scale = px / 200
+    if p.isEmpty():
+        return p, [(0.0, 0.0)] * len(word), max(xs) * scale
+    shape, ranges = _place(p, xs, QTransform.fromScale(scale, scale))
+    return shape, ranges, max(xs) * scale
 
 
 def paint_written(p: QPainter, shape: QPainterPath, ranges, state: float, color: str) -> None:

@@ -1,4 +1,4 @@
-"""View 10: vocabulary trainer. One word pool, nine ways to practise it, spaced repetition for all of them."""
+"""View 10: vocabulary trainer. One word pool, ten ways to practise it, spaced repetition for all of them."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import hashlib
 import random
 from pathlib import Path
 
-from PySide6.QtCore import QSize, Qt, Signal
+from PySide6.QtCore import QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
@@ -44,6 +44,7 @@ METHODS = (
     ("dictation", "Diktat", "إملاء"),
     ("write", "Schreiben", "كتابة"),
     ("speak", "Sprechen", "نطق"),
+    ("order", "Satz ordnen", "رتّب الجملة"),
     ("quiz", "Übung", "تمرين"),
 )
 PROMPTS = {
@@ -106,7 +107,7 @@ class TrainingView(QWidget):
     progress_changed = Signal()
 
     def __init__(self, store, audio, parent: QWidget | None = None, *, learned: LearningStore | None = None,
-                 own: OwnWords | None = None) -> None:
+                 own: OwnWords | None = None, embedded: bool = False) -> None:
         super().__init__(parent)
         self.store, self.audio = store, audio
         self.learned = learned or LearningStore()
@@ -146,6 +147,7 @@ class TrainingView(QWidget):
         tabs = QHBoxLayout()
         tabs.setSpacing(6)
         self.method_buttons: dict[str, QPushButton] = {}
+        self.sentences: list[tuple[str, str]] = []
         for key, *_ in METHODS:
             b = button("", lambda k=key: self.show_method(k), "pillBtn")
             self.method_buttons[key] = b
@@ -157,6 +159,10 @@ class TrainingView(QWidget):
         self.scroll.setWidgetResizable(True)
         outer.addWidget(self.scroll, 1)
 
+        if embedded:  # the surrounding view chooses the topic
+            outer.setContentsMargins(0, 8, 0, 0)
+            for w in (self.lbl_title, self.btn_due, self.btn_import, self.cmb_topic):
+                w.hide()
         self.cmb_topic.currentIndexChanged.connect(self._topic_changed)
         self.refresh()
 
@@ -192,14 +198,29 @@ class TrainingView(QWidget):
         t = self.topic()
         self.reviewing = False
         self.words, self.pos = list(t.words) if t else [], 0
+        self._set_sentences(t.sentences if t else [])
         self.show_method(self.method, quiet=True)
+
+    def open_topic(self, topic_id: str) -> None:
+        self.cmb_topic.blockSignals(True)
+        self.cmb_topic.setCurrentIndex(max(0, self.cmb_topic.findData(topic_id)))
+        self.cmb_topic.blockSignals(False)
+        self.method = "cards"
+        self._topic_changed()
 
     def open_due(self) -> None:
         """All words that are due today, from every topic."""
         due = self.learned.due(self.all_words)
         if due:
             self.words, self.pos, self.reviewing = due[:20], 0, True
+            self._set_sentences([])
             self.show_method("flip")
+
+    def _set_sentences(self, sentences: list[tuple[str, str]]) -> None:
+        self.sentences, self.sentence_pos = sentences, 0
+        self.method_buttons["order"].setVisible(bool(sentences))
+        if not sentences and self.method == "order":
+            self.method = "cards"
 
     def set_language(self, lang: str) -> None:
         if lang != self.lang:
@@ -786,6 +807,68 @@ class TrainingView(QWidget):
     def _next_question(self) -> None:
         self.quiz_pos += 1
         self._ask()
+
+    # -------------------------------------------------- put a sentence in order
+    def _show_order(self) -> None:
+        clear(self.body)
+        if self.sentence_pos == len(self.sentences):
+            self.sentence_pos = 0
+            self.result(self.t("Alle Sätze geordnet", "رتّبت كلّ الجمل"), self._show_order, [])
+            return
+        ar, de = self.sentences[self.sentence_pos]
+        self.order_words, self.placed, self.slips = ar.split(), 0, 0
+        lay = self.card()
+        self._progress(lay, self.sentence_pos, len(self.sentences))
+        lay.addWidget(label(self.t("Klicke die Wörter in der richtigen Reihenfolge an.", "انقر على الكلمات بالترتيب الصحيح."), "muted", center=True))
+        lay.addWidget(label(de, "h2", center=True))
+        self.order_line = label("", "arabicWordBig", center=True)
+        self.order_line.setStyleSheet("font-size: 30px;")
+        self.order_line.setMinimumHeight(110)
+        lay.addWidget(self.order_line)
+        mixed = list(range(len(self.order_words)))
+        self.rng.shuffle(mixed)
+        grid = QGridLayout()
+        grid.setSpacing(8)
+        self.order_buttons: list[QPushButton] = []
+        for k, i in enumerate(mixed):
+            b = button(self.order_words[i].strip(".:،()"), None, "quizOption")
+            b.clicked.connect(lambda _=False, b=b, i=i: self.place_word(i, b))
+            b.setStyleSheet("font-family: Amiri; font-size: 23px;")
+            b.setMinimumHeight(56)
+            self.order_buttons.append(b)
+            grid.addWidget(b, k // 6, 5 - k % 6)
+        lay.addLayout(grid)
+        self.message = label("", "h3", center=True)
+        lay.addWidget(self.message)
+        self.btn_next = button(self.t("Weiter", "التالي"), self._next_sentence, "primaryBtn")
+        self.btn_next.hide()
+        self.centered(lay, button(self.t("🔊 Satz anhören", "🔊 استمع"), lambda: self.audio.play_arabic(ar)), self.btn_next)
+        self.body.addStretch()
+
+    def place_word(self, index: int, b: QPushButton) -> None:
+        if self.placed == len(self.order_words):
+            return
+        # The same word can occur twice; either button is right then.
+        if self.order_words[index] != self.order_words[self.placed]:
+            self.slips += 1
+            self._mark(b, "wrong")
+            QTimer.singleShot(500, lambda: isValid(b) and self._mark(b, ""))
+            return
+        b.setEnabled(False)
+        self._mark(b, "correct")
+        self.audio.play_word(self.order_words[self.placed].strip(".:،()"), sentence=self.sentences[self.sentence_pos][0], index=self.placed)
+        self.placed += 1
+        self.order_line.setText(" ".join(self.order_words[:self.placed]))
+        if self.placed == len(self.order_words):
+            self.message.setText(self.t("Richtig!" if not self.slips else f"Geschafft, mit {self.slips} Fehlversuchen.",
+                                        "صحيح!" if not self.slips else f"أحسنت. الأخطاء: {self.slips}"))
+            self.audio.play_arabic(self.sentences[self.sentence_pos][0])
+            self.btn_next.show()
+            self.btn_next.setFocus()
+
+    def _next_sentence(self) -> None:
+        self.sentence_pos += 1
+        self._show_order()
 
     # ----------------------------------------------------------------- import
     def _import(self) -> None:

@@ -50,7 +50,8 @@ def wait(condition, ms=4000):
 def test_auto_movie_waits_for_the_voice(window):
     v = window.view_quran
     window.switch_tab(8)
-    v.select_story(v._stories[0]["id"], close_drawer=True)
+    v.select_story(v._stories[0]["id"])
+    v.set_pace("normal")
     window.audio.speech_rate = 2.0  # quicker test
     length = window.audio.file_length_ms(find_bundled_audio(v._current["scenes"][0]["ar"])) / 2
     t = QElapsedTimer()
@@ -69,10 +70,67 @@ def test_quran_word_is_cut_from_its_scene(window):
     window.switch_tab(8)
     calls = []
     window.audio.play_file = lambda path, **kw: calls.append((path, kw.get("segment")))
-    v._word_chips[3].clicked.emit(v._word_chips[3].word_data)
+    v.text.clicked.emit(3)
     path, segment = calls[0]
     assert path == find_bundled_audio(v._current["scenes"][v._scene_idx]["ar"])
     assert segment[1] - segment[0] < 2500
+
+
+def test_story_writes_itself_letter_by_letter(window):
+    v = window.view_quran
+    window.switch_tab(8)
+    v.open_story()  # slow pace from the start
+    parts = set()
+    assert wait(lambda: parts.add((v._hl_word_idx, round(v.text.written[0], 1))) or v._hl_word_idx == 2)
+    assert len({w for i, w in parts if i == 0}) > 4
+    assert v.text.written[0] == len(v.text.words[0]["ar"]) and v.text.written[-1] == 0
+    v.toggle_reading()
+    assert not window.audio.is_speaking()
+    assert all(n == len(w["ar"]) for n, w in zip(v.text.written, v.text.words))
+
+
+def test_word_for_word_speaks_every_word_once(window):
+    v = window.view_quran
+    window.switch_tab(8)
+    calls = []
+    window.audio.play_word = lambda word, **kw: calls.append(kw["index"])
+    v.set_pace("words")
+    v.select_story(v._stories[11]["id"])
+    v.play_current_scene()
+    for _ in range(600):
+        v._tick()
+    assert calls == list(range(len(v.text.words)))
+
+
+def test_carousel_popover_and_practice(window):
+    v = window.view_quran
+    window.switch_tab(8)
+    v.choose()
+    v.step_scene(1)
+    assert v._current is v._stories[1]
+    v.select_story(v._stories[1]["id"])
+    v.text.hovered.emit(0)
+    pop = v.word_popover
+    assert pop.isVisible() and pop.lbl_de.text() == v.text.words[0]["de"]
+    assert "·" in pop.lbl_sound.text()
+    v.practise()
+    t = v.trainer
+    assert not pop.isVisible()
+    assert t.topic().id == f"q:{v._current['id']}"
+    for key in t.method_buttons:
+        t.show_method(key)
+    t.show_method("order")
+    by_word = {b.text(): b for b in t.order_buttons}
+    words = [w.strip(".:،()") for w in t.order_words]
+    by_word[words[1]].click()
+    assert (t.placed, t.slips) == (0, 1)
+    for w in words:
+        next(b for b in t.order_buttons if b.isEnabled() and b.text() == w).click()
+    assert t.placed == len(words) and not t.btn_next.isHidden()
+    v.choose()
+    v.inp_search.setText("gibt es nicht")
+    assert not v.btn_open.isEnabled()
+    v.open_story()  # nothing chosen: keeps the last story and does not fail
 
 
 def test_every_trainer_word_has_sound(window):

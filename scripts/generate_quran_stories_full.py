@@ -1,4 +1,6 @@
 """
+OUTDATED word analysis: run scripts/build_quran_analysis.py afterwards, it replaces the word cards.
+
 Generator for Bayan v12.0.0: ALL 30 Complete Quranic Stories — FULL 8-Scene Versions (240 Scenes).
 
 Covers ALL 25 Quranic Prophets + 5 classic Quranic narratives (30 complete stories total),

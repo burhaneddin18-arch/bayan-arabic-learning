@@ -167,8 +167,8 @@ class BayanMainWindow(QMainWindow):
         self.view_level2 = Level2View(self.store, self.audio)
         self.view_levelb = LevelBView(self.store, self.audio)
         self.view_levelc = LevelCView(self.store, self.audio)
-        self.view_quran = QuranStoriesView(self.store, self.audio)
         self.view_training = TrainingView(self.store, self.audio)
+        self.view_quran = QuranStoriesView(self.store, self.audio, learned=self.view_training.learned, own=self.view_training.own)
 
         for v in (
             self.view_art,
@@ -212,7 +212,7 @@ class BayanMainWindow(QMainWindow):
         self.view_art.set_dark_mode(self.theme_name == "dark")
         self.view_levelb.set_dark_mode(self.theme_name == "dark")
         self.view_levelc.set_dark_mode(self.theme_name == "dark")
-        self.view_quran.set_dark_mode(self.theme_name == "dark")
+        self.view_quran.set_theme(self.theme_name)
         self.view_training.set_theme(self.theme_name)
         self._on_network_toggled(self.network_enabled)
         self._update_progress_pill()
@@ -307,7 +307,7 @@ class BayanMainWindow(QMainWindow):
             "6 · Stufe 2 (100 Comics && Sprüche)",
             "7 · Stufe B (Grammatik && 30 Nasreddin-Anekdoten)",
             "8 · Stufe C (Sharḥ Ibn ʿAqīl · Lyrik-Karussell · 68 Kapitel)",
-            "9 · Koran-Geschichten (30 Vollversionen · Visual-Novel-Kino · Gelehrten-Analyse)",
+            "9 · Koran-Geschichten (Karussell · Vorlesen · Üben)",
             "10 · Wörter-Training (Karten, Diktat, Schreiben, Sprechen, Wiederholen)",
         ]):
             act = QAction(label, self)
@@ -401,7 +401,7 @@ class BayanMainWindow(QMainWindow):
         if hasattr(self, "view_levelc"):
             self.view_levelc.set_dark_mode(is_dark)
         if hasattr(self, "view_quran"):
-            self.view_quran.set_dark_mode(is_dark)
+            self.view_quran.set_theme(theme_name)
         if hasattr(self, "view_training"):
             self.view_training.set_theme(theme_name)
         if save:
@@ -457,7 +457,7 @@ class BayanMainWindow(QMainWindow):
             "• <b>Stufe 2</b>: 100 animierte Comic-Dialoge, 100 berühmte Sprüche, Schreiben, Lückentext & 100-%-Check<br>"
             "• <b>Stufe B</b>: 6 langsame Grammatik-Lektionen, Mindmaps & 30 animierte Mullah-Nasreddin-Anekdoten (جُحَا)<br>"
             "• <b>Stufe C</b>: Komplettes Werk <i>Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik</i> (12 Teile · 68 Kapitel · 134 Verse · Themen-Lyrik-Karussell · Live-Editor · Mindmaps)<br>"
-            "• <b>Koran-Geschichten</b>: 30 vollständige koranische Geschichten (240 animierte Szenen im Visual-Novel-Kino) mit Audio-Highlighter, Auto-Film & Gelehrten-Wort-Hover (Ibn ʿAqīl · al-Chalīl · as-Suyūṭī · ar-Rāghib · Sībawaih · Ibn Hischām)<br>"
+            "• <b>Koran-Geschichten</b>: 30 nacherzählte Geschichten im Karussell, mit mitgeschriebenem Text, Worterklärungen und Übungen<br>"
             "• <b>Rezitations- & Auto-Tipp-Studio</b>: Menüfenster (<code>Ctrl+R</code>) mit langsamem Computer-Auto-Tippen & leuchtender Arabisch-Tastatur<br>"
             f"• <b>Menschenähnliche Neural-Stimme (100 % lokal)</b>: {d['bundled_count']} vorinstallierte MP3-Aussprachen ({d['bundled_mb']} MB)",
         )
@@ -610,7 +610,7 @@ class BayanMainWindow(QMainWindow):
                 self.view_quran.step_scene(1 if self.lang == "ar" else -1)
                 return
             if event.key() == Qt.Key.Key_Space:
-                self.view_quran.play_current_scene(auto_movie=False)
+                self.view_quran.space_key()
                 return
         super().keyPressEvent(event)
 

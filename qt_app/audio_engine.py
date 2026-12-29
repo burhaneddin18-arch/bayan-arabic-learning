@@ -651,6 +651,13 @@ class OfflineAudioEngine(QObject):
         start = self._segment_end - self._length_ms if self._segment_end else 0
         return self._length_ms > 0 and self.position_ms() - start < self._length_ms
 
+    def progress(self) -> float:
+        """How much of the current utterance has been spoken, from 0 to 1."""
+        if not self.is_speaking() or self._length_ms <= 0:
+            return 0.0 if self.is_speaking() else 1.0
+        start = self._segment_end - self._length_ms if self._segment_end else 0
+        return max(0.0, min(1.0, (self.position_ms() - start) / self._length_ms))
+
     def current_timing(self, text: str) -> dict[str, Any] | None:
         """Word times for the text, if its bundled recording is the one being played."""
         key = bundled_audio_key(text)
@@ -691,16 +698,17 @@ class OfflineAudioEngine(QObject):
         segment = Timings.segment(entry, index) if entry else None
         return (path, segment) if path and segment else None
 
-    def play_word(self, text: str, audio_url: str = "", sentence: str = "", index: int = -1) -> None:
+    def play_word(self, text: str, audio_url: str = "", sentence: str = "", index: int = -1, *,
+                  slow: bool | None = None) -> None:
         """Speak one word: own recording, bundled word, or cut out of its sentence in the same voice."""
         found = None
         if not resolve_media_path(audio_url) and not find_bundled_audio(text) and sentence:
             found = self.word_segment(sentence, index)
         if found:
             self.stop_speaking()
-            self.play_file(found[0], segment=found[1])
+            self.play_file(found[0], segment=found[1], slow=slow)
         else:
-            self.play_arabic(text, audio_url)
+            self.play_arabic(text, audio_url, slow=slow)
 
     def play_arabic(self, text: str, audio_url: str = "", *, slow: bool | None = None) -> None:
         """Play pre-bundled 100% local Arabic audio first, or fall back to local TTS / optional HF."""

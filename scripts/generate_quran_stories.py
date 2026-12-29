@@ -1,4 +1,6 @@
 """
+OUTDATED word analysis: run scripts/build_quran_analysis.py afterwards, it replaces the word cards.
+
 Generator for Bayan v11.0.0: Complete Quranic Stories Curriculum (قِصَصُ القُرْآنِ الكَرِيمِ).
 
 Generates app/data/arabic_quran_stories.json with:

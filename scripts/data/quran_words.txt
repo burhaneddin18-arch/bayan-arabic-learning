@@ -1,0 +1,480 @@
+# 1.1
+kündigte an;خبر;v3ms|Gott;أله;e;s|den Engeln;ملك;np;o|dass Er;;pa+3ms|einsetzend, der einsetzt;جعل;ag;ix|in, auf;;p|der Erde;أرض;nf;p|einen Statthalter;خلف;n;o|der sie belebt;عمر;i3ms+3fs;r|mit dem Guten;خير;b.n
+# 1.2
+erschuf;خلق;v3ms|;s|Ādam;;e;o|aus, von;;p|Lehm;طين;n;p|und hauchte;نفخ;w.v3ms|in ihn;;p+3ms|;|Seinem Geist;روح;n+3ms;p|und ehrte ihn;كرم;w.v3ms+3ms|mit dem Verstand;عقل;b.n
+# 1.3
+lehrte;علم;v3ms|;s|;o|die Namen;سمو;np;o2|alle, ihre Gesamtheit;كلل;n+3fs;em|da zeigte;ظهر;f.v3ms|;s|den Vorzug;فضل;n;o|des Wissens;علم;n;g|vor;أمم;adv;t|;g
+# 1.4
+befahl;أمر;v3ms|;s|;o|die Niederwerfung;سجد;b.vn|aus Ehrung, um zu ehren;كرم;vn;mr|für Ādam;;l.e|da warfen sie sich nieder;سجد;f.v3mp|alle zusammen;جمع;n;h|außer;;pa|Iblīs;;e;ex|er war hochmütig;كبر;v3ms
+# 1.5
+wohnte;سكن;v3ms|;s|und seine Gattin;زوج;w.n+3ms;co|Hawwāʾ;;e;ap|;|dem Garten, dem Paradies;جنن;nf;p|weit;وسع;agf;a|mit Wonne;نعم;b.n|und Frieden;سلم;w.n;co|und Geborgenheit;طمن;w.nf;co
+# 1.6
+flüsterte ein;وسوس;v3ms|der Satan;شطن;n;s|ihnen beiden;;p+3md|da vergaßen beide;نسي;f.v3md|das Gebot;وصي;nf;o|und aßen beide;أكل;w.v3md|;|dem Baum;شجر;nf;p|verboten;منع;ptf;a
+# 1.7
+fühlte;شعر;v3ms|;s|und Hawwāʾ;;w.e;co|die Reue;ندم;b.n|da empfing;لقي;f.v3ms|;s|;|seinem Herrn;ربب;n+3ms;p|die Worte;كلم;np;o|der Reue, der Umkehr;توب;nf;g|aufrichtig;صدق;agf;a
+# 1.8
+nahm an;قبل;v3ms|;s|ihrer beider Reue;توب;nf+3md;o|und sandte beide hinab;هبط;w.v3ms+3md|zu, nach;;p|der Erde;أرض;nf;p|mit der Barmherzigkeit;رحم;b.nf|damit beginnt;بدأ;l.i3fs;sj|die Reise;رحل;nf;s|des Menschen;أنس;n;g|und der Rechtleitung;هدي;w.nf;co
+# 2.1
+lebte;عيش;v3ms|die beiden Söhne;بني;nd;s|;g|Hābīl;;e;ap-2|und Qābīl;;w.e;co|;|der ersten;أول;n;p|Familie;أسر;nf;g|auf, über;;p|der Oberfläche;وجه;n;p|;g
+# 2.2
+brachte dar;قدم;v3ms|jeder;كلل;n;s|einzelne;وحد;ag;g|von ihnen beiden;;p+3md|eine Opfergabe;قرب;n;o|für Gott;أله;l.e|da machte aufrichtig;خلص;f.v3ms|;s|die Absicht;نوي;nf;o|und machte gut;حسن;w.v3ms|die Auswahl;خير;vn;o
+# 2.3
+nahm an;قبل;v3ms|;s|;|;p|weil;;l.pa|;is|nur;;pa|er nimmt an;قبل;i3ms|;|den Gottesfürchtigen;وقي;agp;p|aufrichtig;صدق;agp;a
+# 2.4
+füllte sich;ملأ;v3ms|das Herz;قلب;n;s|von Qābīl;;e;g|mit dem Neid;حسد;b.n|und dem Zorn;غضب;w.n;co|und bedrohte;هدد;w.v3ms|seinen Bruder;أخو;n+3ms;o|gütig, gut;طيب;a;a|ohne;دون;b.n|Schuld;ذنب;n;g
+# 2.5
+antwortete;جوب;v3ms|;s|mit Ruhe;هدأ;b.vn|und Mut;شجع;w.nf;co|wahrlich, ich;;pa+1s|ich fürchte;خوف;i1s;ix|;o|den Herrn;ربب;n;ap|der Welten;علم;np;g|und nicht;;w.neg|ich erwidere;ردد;i1s|die Kränkung;أذي;n;o
+# 2.6
+redete ein, machte gefügig;طوع;v3fs|dem Qābīl;;l.e|seine Seele;نفس;nf+3ms;s|das Unrecht;ظلم;n;o|da fiel er;وقع;f.v3ms|;|einen Fehler;خطأ;n;p|groß;كبر;a;a|und war ratlos;حير;w.v3ms|nach;بعد;adv;t|seiner Tat;فعل;nf+3ms;g
+# 2.7
+sandte;بعث;v3ms|;s|einen Raben;غرب;n;o|der scharrte;بحث;i3ms;r|;|;p|da lehrte er ihn;علم;f.v3ms+3ms|wie;كيف;int|er bedeckt;ستر;i3ms|;o|da weinte er;بكي;f.v3ms|reuig;ندم;ag;h
+# 2.8
+machte zu;جعل;v3ms|;s|die Geschichte;قصص;nf;o|einer Lehre;درس;n;o2|ewig;خلد;ag;a|dass;;pa|das Bewahren;حفظ;vn;is|des Lebens;حيي;nf;g|eines Menschen;أنس;n;g|wie das Beleben;حيي;k.vn|der Menschheit;بشر;nf;g|;h
+# 3.1
+erwählte;خير;v3ms|;s|Idrīs;;e;o|als Propheten;نبأ;n;h|wahrhaftig;صدق;a;a|der geht;سير;i3ms;r|;|dem Weg;نهج;n;p|der Wahrheit;حقق;n;g|und der Weisheit;حكم;w.nf;co
+# 3.2
+war, pflegte;كون;v3ms|;ks|er betrachtete;أمل;i3ms;kx|die Sterne;نجم;np;o|und die Himmelsbahnen;فلك;w.np;co|da wuchs;زيد;f.i3ms|sein Glaube;أمن;vn+3ms;s|an die Größe;عظم;b.nf|des Schöpfers;خلق;ag;g
+# 3.3
+;|der erste;أول;n;kx|der, wer;;rel;g|schrieb;خطط;v3ms|mit dem Schreibrohr;قلم;b.n|da lehrte er;علم;f.v3ms|die Menschen;نوس;np;o|das Schreiben;كتب;nf;o2|und das Bewahren;حفظ;w.vn;co|des Wissens;عرف;nf;g
+# 3.4
+;|sein Volk;قوم;n+3ms;o|das Rechnen;حسب;vn;o2|und das Schneidern;خيط;w.nf;co|und die Beherrschung;تقن;w.vn;co|der Handwerke;حرف;np;g|nützlich;نفع;agf;a|für das Leben;حيي;l.nf
+# 3.5
+rief, lud ein;دعو;v3ms|;o|mit Sanftmut;لطف;b.n|;|der Ehrlichkeit;صدق;n;p|und der Gerechtigkeit;عدل;w.n;co|und der Hilfe;سعد;w.nf;co|der Schwachen;ضعف;np;g
+# 3.6
+setzte fort;وصل;v3ms|;s|die Geduld;صبر;n;o|und den Gottesdienst;عبد;w.nf;co|und das Gedenken;ذكر;w.n;co|;g|;|jedem;كلل;n;p|Morgen;صبح;n;g|und Abend;مسو;w.n;co
+# 3.7
+ermahnte;وعظ;v3ms|;o|dass;;pa|sie danken;شكر;i3mp;sj|;o|;|Seine Gaben;نعم;np+3ms;p|und dass sie meiden;جنب;w.i3mp;sj|das Verderben;فسد;n;o
+# 3.8
+erhob ihn;رفع;v3ms+3ms|;s|an einen Ort;كون;n;t|hoch;علو;a;a|und verewigte;خلد;w.v3ms|sein Andenken;ذكر;n+3ms;o|zwischen, unter;بين;adv;t|den Geduldigen;صبر;agp;g|und den Wahrhaftigen;صدق;w.np;co
+# 4.1
+;|Nūḥ;;e;s|;o|neunhundert;تسع;num;t|und fünfzig;خمس;w.num;co|Jahre;عوم;n;tm|bei Nacht;ليل;n;t|und bei Tag;نهر;w.n;co|;|und Weisheit;حكم;w.nf;co
+# 4.2
+wandten sich ab;عرض;v3ms|die Hochmütigen;كبر;agp;s|und spotteten;سخر;w.v3mp|über;;p|den Schwachen;ضعف;np;p|die, welche;;rel;a|glaubten;أمن;v3mp|mit;مع;adv;t|;g
+# 4.3
+befahl;أمر;v3ms|;s|Nūḥ;;e;o|dass;;pa|er baut;صنع;i3ms;sj|das Schiff, die Arche;سفن;nf;o|groß;كبر;af;a|unter den Augen;عين;b.np|der Obhut;رعي;nf;g|göttlich;أله;af;a
+# 4.4
+;|die Spötter;سخر;agp;ks|sie lachten;ضحك;i3mp;kx|;|dem Bau;بني;vn;p|eines Schiffes;سفن;nf;g|;|dem Trockenen;يبس;nf;p|doch, aber;;w.pa|Nūḥ;;e;is|nicht;;neg|er hörte auf;وقف;i3ms;jj
+# 4.5
+strömte herab;همر;v3fs|der Himmel;سمو;nf;s|mit dem Regen;مطر;b.n|reichlich;غزر;a;a|und brach auf;فجر;w.v3fs|die Erde;أرض;nf;s|mit den Quellen;عين;b.np|und begann;بدأ;w.v3ms|die Flut;طوف;n;s
+# 4.6
+nahm an Bord, trug;حمل;v3ms|;s|;|der Arche;سفن;nf;p|;|;p|zwei Partnern, einem Paar;زوج;nd;g|zwei;ثني;num;a|und die Gläubigen;أمن;w.agp;co|im Namen;سمو;b.n|;g
+# 4.7
+segelte;بحر;v3fs|die Arche;سفن;nf;s|über;فوق;adv;t|Wellen;موج;np;g|wie den Bergen;جبل;k.np|und rief;ندو;w.v3ms|;s|seinen Sohn;بني;n+3ms;o|mit Barmherzigkeit;رحم;b.nf|steig ein!;ركب;c2ms|mit uns;مع;adv+1p;t
+# 4.8
+versiegte;غيض;v3ms|das Wasser;موه;n;s|und legte an;رسو;w.v3fs|die Arche;سفن;nf;s|;|dem Berg Dschūdī;;e;p|und stieg hinab;نزل;w.v3ms|;s|und wer;;w.rel;co|mit ihm war;مع;adv+3ms;t|mit Frieden;سلم;b.n|und Segen;برك;w.nf;co
+# 5.1
+;|das Volk;قوم;n;s|von ʿĀd;;e;g|;|der Stadt;مدن;nf;p|Iram;;e;ap|der mit, Besitzerin von;ذو;nf;a|den Säulen;عمد;np;g|und sie bauten;بني;w.v3mp|Paläste;قصر;np;o|hoch;علو;agf;a
+# 5.2
+gab ihnen;عطو;v3ms+3mp|;s|Körper;جسم;np;o2|stark;قوي;af;a|und Gärten;بستن;w.np;co|grün;خضر;af;a|und Quellen;عين;w.np;co|fließend;جري;agf;a
+# 5.3
+doch sie;;pa+3mp|sie vergaßen;نسي;v3mp;ix|den Dank;شكر;n;o|;g|und waren hochmütig;كبر;w.v3mp|gegenüber;;p|den Menschen;نوس;np;p|durch ihre Kraft;قوي;b.nf+3mp
+# 5.4
+sandte;رسل;v3ms|;s|ihren Bruder;أخو;n+3mp;o|Hūd;;e;ap|als Ratgeber;نصح;ag;h|vertrauenswürdig;أمن;a;a|der sie rief;دعو;i3ms+3mp;r|;|der Demut;وضع;vn;p|und dem Glauben an den Einen;وحد;w.vn;co
+# 5.5
+spottete;سخر;v3ms|;s|und sie sagten;قول;w.v3mp|mit Überheblichkeit;غرر;b.n|wer?;;int;m|stärker;شدد;el;x|als wir;;p+1p|an Kraft;قوي;nf;tm
+# 5.6
+sie sahen;رأي;v3mp|eine Wolke;سحب;nf;o|schwarz;سود;af;a|die sich näherte;قرب;i3fs;r|da hielten sie sie für;ظنن;f.v3mp+3fs|Regen;مطر;n;o2|für ihre Felder;زرع;l.np+3mp
+# 5.7
+wehte;هبب;v3fs|ein Wind;روح;nf;s|stürmisch;عصف;agf;a|sieben;سبع;num;t|Nächte;ليل;np;g|und acht;ثمن;w.num;co|Tage;يوم;np;g|da brach zusammen;هور;f.v3ms|der Hochmut;غرر;n;s
+# 5.8
+rettete;نجو;v3ms|;s|;o|und die Gläubigen;أمن;w.agp;co|durch Seine Barmherzigkeit;رحم;b.nf+3ms|da zogen sie;سير;f.v3mp|;|einem Land;أرض;nf;p|des Friedens;سلم;n;g
+# 6.1
+meißelte;نحت;v3ms|;s|von Thamūd;;e;g|Häuser;بيت;np;o|prächtig;فخر;agf;a|innerhalb;دخل;adv;t|der Berge;جبل;np;g|felsig;صخر;af;a|;|al-Ḥidschr;;e;p
+# 6.2
+kam zu ihnen;جيأ;v3ms+3mp|Ṣāliḥ;;e;s|;h|sanftmütig;رفق;a;a|;r|;|der Anbetung;عبد;nf;p|;g|und dem Dank an Ihn;شكر;w.n+3ms;co
+# 6.3
+verlangte;طلب;v3ms|das Volk;قوم;n;s|ein Zeichen;أيي;nf;o|wundersam;عجز;agf;a|das hervorkommt;خرج;i3fs;r|;|einem Felsen;صخر;nf;p|massiv;صمم;af;a|;t|ihren Augen;عين;np+3mp;g
+# 6.4
+spaltete sich;شقق;v3fs|der Felsen;صخر;nf;s|mit Erlaubnis;أذن;b.n|;g|und kam heraus;خرج;w.v3fs|eine Kamelstute;نوق;nf;s|schön;جمل;af;a|als Zeichen;أيي;nf;h|deutlich;وضح;agf;a
+# 6.5
+sagte;قول;v3ms|;s|für sie, ihr gehört;;p+3fs;x|das Trinkrecht;شرب;n;m|eines Tages;يوم;n;g|und für euch;;w.p+2mp;x|das Trinkrecht;شرب;n;m|;g|also nicht;;f.neg|berührt sie;مسس;i2mp+3fs;jj|mit Bösem;سوأ;b.n
+# 6.6
+missachtete;عصي;v3ms|die Unheilstifter;فسد;agp;s|den Befehl;أمر;n;o|und verletzten;أذي;w.v3mp|die Kamelstute;نوق;nf;o|unschuldig;برأ;af;a|aus Trotz;عند;vn;mr|und Unrecht;ظلم;w.n;co
+# 6.7
+warnte sie;حذر;v3ms+3mp|;s|;|drei;ثلث;num;t|Tage;يوم;np;g|vielleicht, damit sie;;pa+3mp|sie bereuen;توب;i3mp;ix|und umkehren;رجع;w.i3mp;co
+# 6.8
+;|;s|Ṣāliḥ;;e;o|und den, der;;w.rel;co|glaubte;أمن;v3ms|;t|und blieben;بقي;w.v3fs|die Wohnstätten;دور;np;s|von al-Ḥidschr;;e;g|als Mahnung;عبر;nf;h|für die Betrachter;نظر;l.agp
+# 7.1
+betrachtete;أمل;v3ms|Ibrāhīm;;e;s|den Himmel;سمو;nf;o|;t|da sah er;رأي;f.v3ms|einen Stern;كوكب;n;o|und einen Mond;قمر;w.n;co|und eine Sonne;شمس;w.nf;co|die untergeht;أفل;i3fs;r|und verschwindet;غيب;w.i3fs;co
+# 7.2
+erklärte;علن;v3ms|;s|mit Verstand;عقل;b.n|klar;وضح;ag;a|dass er;;pa+3ms|er dient, betet an;عبد;i3ms;ix|;o|den Schöpfer;خلق;ag;a|den Bleibenden;بقي;ag;a|der, welcher;;rel;a|nicht;;neg|er vergeht;غيب;i3ms
+# 7.3
+sprach mit;حور;v3ms|;o|;|;|die Götzenbilder;صنم;np;is|steinern;حجر;af;a|;|sie hören;سمع;i3fs;ix|;|sie nützen;نفع;i3fs;co|;|sie schaden;ضرر;i3fs;co
+# 7.4
+entfachte;شعل;v3ms|die Ungerechten;ظلم;agp;s|ein Feuer;نور;nf;o|gewaltig;عظم;af;a|und warfen;لقي;w.v3mp|in es hinein;;p+3fs|;o|da sagte er;قول;f.v3ms|unser Genügen, uns genügt;حسب;n+1p;x|;m
+# 7.5
+;|;s|dem Feuer;نور;nf;o|sagend, indem Er sprach;قول;ag;h|o;;voc|Feuer;نور;nf;voc|sei!;كون;c2fs|Kühle;برد;n;kx|und Frieden;سلم;w.n;co|für, auf;;p|;p|da verwandelte es sich;قلب;f.v3fs|in einen blühenden Garten;روض;nf;h
+# 7.6
+stritt mit;حجج;v3ms|;s|den König;ملك;n;o|ungerecht;ظلم;ag;a|mit dem Beweis;دلل;b.n|des Aufgangs;طلع;vn;g|der Sonne;شمس;nf;g|;|dem Osten;شرق;n;p|da war sprachlos;بهت;f.pv3ms|der König;ملك;n;ns
+# 7.7
+wanderte aus;هجر;v3ms|;s|;|dem Weg;سبل;n;p|;g|und er war;كون;w.v3ms|ein Vorbild;مثل;n;kx|für die Großzügigkeit;كرم;l.n|und das Ehren;كرم;w.vn;co|des Gastes;ضيف;n;g
+# 7.8
+errichtete, erhob;رفع;v3ms|;s|und Ismāʿīl;;w.e;co|die Grundmauern;قعد;np;o|der Kaaba;كعب;nf;g|;|Mekka;;e;p|und beide beteten;دعو;w.v3md|um den Frieden;سلم;b.n|und den Segen;برك;w.nf;co
+# 8.1
+siedelte an;سكن;v3ms|;s|Hādschar;;e;o|und ihr Kind;طفل;w.n+3fs;co|Ismāʿīl;;e;ap|;|einem Tal;ودي;n;p|ruhig;هدأ;ag;a|bei;عند;adv;t|dem Haus;بيت;n;g|heilig;حرم;a;a
+# 8.2
+fragte;سأل;v3fs|Hādschar;;e;s|mit Standhaftigkeit;ثبت;b.vn|hat Gott …?;أله;q.e;m|dir befohlen;أمر;v3ms+2ms;x|dies;;b.dem|da sagte sie;قول;f.v3fs|dann;;pa|;|er lässt uns zugrunde gehen;ضيع;i3ms+1p
+# 8.3
+eilte;سعي;v3fs|Hādschar;;e;s|;t|aṣ-Ṣafā;صفو;e;g|und al-Marwa;مرو;w.e;co|;t|Male;مرر;np;g|sie suchte;بحث;i3fs;hc|nach, von;;p|dem Wasser;موه;n;p|mit Entschlossenheit;عزم;b.nf
+# 8.4
+brach hervor;فجر;v3fs|der Brunnen;بأر;nf;s|Zamzam;;e;g|rein, klar;صفو;agf;a-2|unter;تحت;adv;t|den beiden Füßen;قدم;nd;g|des Kindes;طفل;n;g|;|;|;p
+# 8.5
+kamen heran;قبل;v3fs|die Vögel;طير;np;s|und die Karawanen;قفل;w.np;co|;|;p|da entstand;نشأ;f.v3fs|die Stadt;مدن;nf;s|;g|gesegnet;برك;ptf;a-2
+# 8.6
+wuchs heran;شبب;v3ms|;s|sanftmütig;حلم;a;h|treu, wahrhaftig;صدق;ag;h|im Versprechen;وعد;n;g|er lernte;علم;i3ms;hc|die Sprache;لغو;nf;o|und die Charakterzüge;خلق;w.np;co|edel;كرم;af;a
+# 8.7
+bestand;نجح;v3ms|;s|;co|;|der Prüfung;خبر;vn;p|groß;كبر;a;a|da sandte herab;نزل;f.v3ms|;s|die Auslösung;فدي;n;o|gewaltig;عظم;a;a
+# 8.8
+halfen einander;عون;v3ms|der Vater;أبو;n;s|und der Sohn;بني;w.n;co|;|;p|;g|da wurde sie;صبح;f.v3fs|eine Gebetsrichtung;قبل;nf;kx|des Friedens;سلم;n;g|und des Bittgebets;دعو;w.n;co
+# 9.1
+ging, zog;سير;v3ms|Lūṭ;;e;s|;|dem Pfad;درب;n;p|seines Onkels;عمم;n+3ms;g|;ap|und lebte;عيش;w.v3ms|als Rufer;دعو;ag;h|;|der Reinheit;نقي;n;p|und der Tugend;فضل;w.nf;co
+# 9.2
+;|;s|die Bewohner;أهل;n;o|seines Ortes;قري;nf+3ms;g|;|der Lauterkeit;طهر;n;p|;co|;a
+# 9.3
+ehrte;كرم;v3ms|;s|die Gäste;ضيف;np;o|edel;كرم;ap;a|und schützte sie;حمي;w.v3ms+3mp|mit Mut;شجع;b.nf|und Verlässlichkeit;أمن;w.nf;co|;t|seines Hauses;بيت;n+3ms;g
+# 9.4
+kam;جيأ;v3ms|Engel;ملك;np;s|edel;كرم;ap;a|;|dem Haus;بيت;n;p|;g|;|der Gestalt;صور;nf;p|von Gästen;ضيف;np;g
+# 9.5
+beruhigten;طمن;v3fs|die Engel;ملك;np;s|Lūṭ;;e;o|und berichteten ihm;خبر;w.v3fs+3ms|;|;is|er wird ihn retten;نجو;z.i3ms+3ms;ix|und seine Familie;أهل;w.n+3ms;co
+# 9.6
+;|;s|und seine Familie;أهل;w.n+3ms;co|;t|den Sternen;نجم;np;g|ruhig;هدأ;agf;a|vor;قبل;adv;t|dem Anbruch;بلج;vn;g|des Morgens;صبح;n;g
+# 9.7
+ging hinaus;خرج;v3ms|;s|;t|der Morgendämmerung;فجر;n;g|mit dem Licht;نور;b.n|der Unversehrtheit;سلم;nf;g|und blieb;بقي;w.v3fs|seine Geschichte;قصص;nf+3ms;s|;h
+# 9.8
+lehrt uns;علم;i3fs+1p|die Geschichte;قصص;nf;s|;g|;|das Festbleiben;ثبت;vn;is|;|den Charakterzügen;خلق;np;p|;a|ein Licht;نور;n;ix|;|es erlischt;طفأ;i3ms;r
+# 10.1
+segnete;برك;v3ms|;s|;|;p|;g|da setzte Er;جعل;f.v3ms|;|seine Nachkommenschaft;ذرر;nf+3ms;p|das Prophetentum;نبأ;nf;o|und die Schrift;كتب;w.n;co|und die Barmherzigkeit;رحم;w.nf;co
+# 10.2
+verkündeten froh;بشر;v3fs|;s|;o|und Sāra;;w.e;co|die Geburt;ولد;b.nf|von Isḥāq;;e;g|und von;;w.p|nach ihm;بعد;n+3ms;p|Yaʿqūb;;e;co
+# 10.3
+wuchs auf;نشأ;v3ms|Isḥāq;;e;s|und Yaʿqūb;;w.e;co|;|der Weisheit;حكم;nf;p|und der Demut;وضع;w.vn;co|und dem Speisen;طعم;w.vn;co|der Gäste;ضيف;np;g|und der Armen;سكن;w.np;co
+# 10.4
+;|Yaʿqūb;;e;ks|ein Vater;أبو;n;kx|barmherzig;رحم;a;a|der erzog;ربو;i3ms;r|seine Kinder;بني;np+3ms;o|;|dem Glauben;أمن;vn;p|und der Barmherzigkeit;رحم;w.nf;co
+# 10.5
+trauerte;حزن;v3ms|;s|wegen der Trennung;فرق;l.vn|von Yūsuf;;e;g|;|also Geduld;صبر;f.n;m|schön;جمل;a;a|;|verzweifelt;يأس;i2mp;jj|an;;p|dem Trost;روح;n;p|;g
+# 10.6
+roch;شمم;v3ms|;s|den Duft;روح;nf;o|des Hemdes;قمص;n;g|;g|;|weitem, der Ferne;بعد;a;p|da freute sich;بشر;f.v3ms|sein Herz;قلب;n+3ms;s|über die Nähe;قرب;b.n|der Begegnung;لقي;n;g
+# 10.7
+gab zurück;عود;v3ms|;s|dem Yaʿqūb;;l.e|sein Augenlicht;بصر;n+3ms;o|und vereinte;جمع;w.v3ms|die Einheit;شمل;n;o|seiner Familie;أسر;nf+3ms;g|;|Ägypten;مصر;e;p|mit Freude;فرح;b.n
+# 10.8
+versammelte sich;جمع;v3fs|die Familie;أسر;nf;s|;|Frieden;سلم;n;p|und sie dankten;شكر;w.v3mp|;o|der, welcher;;rel;a|er verwandelt;بدل;i3ms|die Trauer;حزن;n;o|in Freude;فرح;n;o2
+# 11.1
+sah;رأي;v3ms|Yūsuf;;e;s|;|dem Traum;نوم;n;p|elf (Einer);أحد;num;o|elf (Zehner);عشر;num|Sterne;كوكب;n;tm|und die Sonne;شمس;w.nf;co|und den Mond;قمر;w.n;co|sich niederwerfend;سجد;agp;h
+# 11.2
+riet;نصح;v3ms|;s|;o|Yūsuf;;e;ap|dass nicht;;pa|er erzählt;قصص;i3ms;sj|den Traum;رأي;nf;o|;|seinen Brüdern;أخو;np+3ms;p|aus Furcht;خوف;vn;mr|;|dem Neid;حسد;n;p
+# 11.3
+warfen ihn;لقي;v3ms+3ms|seine Brüder;أخو;np+3ms;s|;|dem Brunnen;بأر;nf;p|dann;;con|gelangte er;وصل;v3ms|;|;p|und beschützte ihn;حفظ;w.v3ms+3ms|;s
+# 11.4
+blieb keusch;عفف;v3ms|;s|und blieb fest;ثبت;w.v3ms|;|der Vertrauenswürdigkeit;أمن;nf;p|und der Ehre;شرف;w.n;co|bis;;con|er trat ein;دخل;v3ms|in das Gefängnis;سجن;n;o|ungerecht behandelt;ظلم;pt;h|geduldig;صبر;ag;h
+# 11.5
+deutete;فسر;v3ms|;s|den Traum;رأي;nf;o|des Königs;ملك;n;g|mit Weisheit;حكم;b.nf|da wurde er;صبح;f.v3ms|ein treuer Verwalter;أمن;n;kx|;|den Vorratskammern;خزن;np;p|;g
+# 11.6
+;|;s|;o|von sieben;سبع;b.num|Jahren;سنو;np;g|an;;p|der Fruchtbarkeit;خصب;n;p|denen folgen;ولي;i3fs+3fs;r|sieben;سبع;num;s|;g|;|der Dürre;جفف;n;p
+# 11.7
+verzieh;عفو;v3ms|;s|(verzieh) von, ab;;p|;p|und sagte;قول;w.v3ms|kein;;neg|Vorwurf;ثرب;vn;nj|gegen euch;;p+2mp;x|heute;يوم;n;t
+# 11.8
+erhob;رفع;v3ms|;s|seine Eltern;أبو;nd+3ms;o|;|den Thron;عرش;n;p|und dankte;شكر;w.v3ms|;o|;|das Wahrwerden;حقق;vn;p|des Traumes;رأي;nf;g|schön;جمل;af;a
+# 12.1
+<T>|von Ayyūb;;e;g|auf ihm sei;;p+3ms;x|der Friede;سلم;n;m|<R>
+# 12.2
+;|Ayyūb;;e;ks|reich;غني;a;kx|dankbar;شكر;ag;kx|er half;سعد;i3ms;hc|den Bedürftigen;فقر;np;o|und ehrte;كرم;w.i3ms;co|;o
+# 12.3
+trat entgegen;وجه;v3ms|die Rechtschaffenen;صلح;agp;s|der Prüfung;خبر;vn;o|;|und Vertrauen;وثق;w.nf;co|groß;كبر;af;a|;|der Barmherzigkeit;رحم;nf;p|;g
+# 12.4
+wurde geprüft;بلو;pv3ms|;ns|mit der Krankheit;مرض;b.n|und dem Verlust;فقد;w.vn;co|des Vermögens;مول;n;g|da blieb er;بقي;f.v3ms|geduldig;صبر;ag;h|lobend;حمد;ag;h|;
+# 12.5
+rief an;ندو;v3ms|;s|seinen Herrn;ربب;n+3ms;o|mit Anstand;أدب;b.n|dass ich;;pa+1s|hat mich getroffen;مسس;v3ms+1s;ix|das Leid;ضرر;n;s|und Du bist;;w.pro;m|der Barmherzigste;رحم;el;x|der Barmherzigen;رحم;agp;g
+# 12.6
+zeigte sich;ظهر;v3fs|die Weisheit;حكم;nf;s|;g|gewaltig, groß;عظم;af;a-2|;|dem Augenblick;لحظ;nf;p|entscheidend;حسم;agf;a|da fanden Ruhe;طمن;f.v3fs|die Herzen;قلب;np;s
+# 12.7
+ließ hervorkommen;خرج;v3ms|;s|für ihn;;p+3ms|eine Quelle;عين;nf;o|Wasser;موه;n;g|kühl;برد;ag;a|da wurde er geheilt;شفي;f.pv3ms|und kehrten zurück;عود;w.v3fs|zu ihm;;p+3ms|die Gaben;نعم;np;s
+# 12.8
+<U>|nach;بعد;adv;x|;g|Enge, Not;ضيق;n;g|Erleichterung;فرج;n;m|und nach;بعد;w.adv;x|der Geduld;صبر;n;g|Heilung;شفي;n;m|und Segen;برك;w.nf;co
+# 13.1
+<T>|von Schuʿaib;;e;g|;x|;m|und der Bewohner;أهل;w.n;co|von Madyan;;e;g|<R>
+# 13.2
+;|die Bewohner;أهل;n;ks|;g|Händler;تجر;np;kx|;|sie waren;كون;v3mp;ix|sie verkürzten;نقص;i3mp;kx|das Hohlmaß;كيل;n;o|und die Waage;وزن;w.n;co
+# 13.3
+=12.3
+# 13.4
+;|;s|Schuʿaib;;e;o|den Redner;خطب;n;ap|weise;حكم;a;a|damit er sie lehrt;علم;l.i3ms+3mp;sj|die Gerechtigkeit;عدل;n;o2|und die Ehrlichkeit;أمن;w.nf;co
+# 13.5
+;|Schuʿaib;;e;s|erfüllt, gebt voll!;وفي;c2mp|das Maß;كيل;n;o|;|schmälert;بخس;i2mp;jj|;o|ihre Dinge;شيأ;np+3mp;o2
+# 13.6
+=12.6
+# 13.7
+rettete;نجو;v3ms|;s|;o|und die Ehrlichen;صدق;w.agp;co|und blieb;بقي;w.v3ms|sein Ruf;ندو;n+3ms;s|als Regel;قعد;nf;h|für die Ehrlichkeit;أمن;l.nf
+# 13.8
+<U>|die Ehrlichkeit;أمن;nf;m|;|der Waage;وزن;n;p|und der Arbeit;عمل;w.n;co|sie bringt;جلب;i3fs;x|den Segen;برك;nf;o|der Gemeinschaft;جمع;l.n
+# 14.1
+beschützte;حفظ;v3ms|;s|das Kind;طفل;n;o|Mūsā;;e;ap|;|dem Kasten;تبت;n;p|;|dem Wasser;موه;n;p|des Nils;;e;g|;|er kehrte zurück;عود;v3ms|;|seiner Mutter;أمم;nf+3ms;p
+# 14.2
+;|;s|;|dem Palast;قصر;n;p|von Pharao;;e;g|;|er ging hinaus;خرج;v3ms|;|Madyan;;e;p|und tränkte (das Vieh);سقي;w.v3ms|für die zwei Töchter;بني;l.nd|;g|mit Edelmut;مرأ;b.nf
+# 14.3
+sprach zu;كلم;v3ms|;s|;o|;t|dem Tal;ودي;n;g|geheiligt;قدس;pt;a|und sandte;رسل;w.v3ms|;t|;o|Hārūn;;e;ap
+# 14.4
+gab;عطو;v3ms|;s|;o|das Wunder;عجز;nf;o2|des Stabes;عصو;nf;g|und der Hand;يدي;w.nf;co|weiß;بيض;af;a|damit beide sind;كون;l.i3md;sj|ein Beweis;برهن;n;kx|deutlich;وضح;ag;a
+# 14.5
+;|;s|und Hārūn;;w.e;co|Pharao;;e;o|mit Worten;قول;b.n|sanft;لين;a;a|;|der Freiheit;حرر;nf;p|und der Wahrheit;حقق;w.n;co
+# 14.6
+;|;s|mit seinem Volk;قوم;b.n+3ms|;t|;|sie blieben stehen;وقف;v3mp|;t|dem Meer;بحر;n;g|;|keineswegs!;;pa|wahrlich;;pa|mit mir ist;مع;adv+1s;ix|mein Herr;ربب;n+1s;is|Er wird mich leiten;هدي;z.i3ms+1s
+# 14.7
+schlug;ضرب;v3ms|;s|das Meer;بحر;n;o|mit seinem Stab;عصو;b.nf+3ms|da spaltete es sich;فلق;f.v3ms|zu einem Weg;طرق;n;h|trocken;يبس;a;a|und wurden gerettet;نجو;w.v3ms|die Gläubigen;أمن;agp;s
+# 14.8
+dankte für;شكر;v3ms|;s|die Gabe;نعم;nf;o|der Freiheit;حرر;nf;g|und begann;بدأ;w.v3fs|ein Abschnitt;رحل;nf;s|neu;جدد;af;a|;|der Rechtleitung;هدي;nf;p|und der Thora;;w.e;co
+# 15.1
+<T>|von Mūsā;;e;g|und des Dieners;عبد;w.n;co|rechtschaffen;صلح;ag;a|al-Chaḍir;;e;ap|<R>
+# 15.2
+reiste;سفر;v3ms|;s|;|dem Zusammenfluss;جمع;n;p|der beiden Meere;بحر;nd;g|auf der Suche, um zu suchen;طلب;vn;mr|nach dem Wissen;علم;l.n|und der Weisheit;حكم;w.nf;co
+# 15.3
+=12.3
+# 15.4
+begegnete;لقي;v3ms|;s|dem Chaḍir;;b.e|dem Diener;عبد;n;ap|;a|und bat;طلب;w.v3ms|;|er lernt;علم;i3ms;sj|von ihm;;p+3ms
+# 15.5
+besserte aus;صلح;v3ms|al-Chaḍir;;e;s|eine Mauer;جدر;n;o|für zwei Waisen;يتم;l.nd|und schützte;حمي;w.v3ms|das Schiff;سفن;nf;o|der Armen;سكن;np;g|;|verborgen;خفي;af;a
+# 15.6
+=12.6
+# 15.7
+verstand;فهم;v3ms|;s|;|dem Ende;نهي;nf;p|;|hinter;وري;adv;ix|dem Sichtbaren;ظهر;ag;g|Barmherzigkeit;رحم;nf;is|und Weisheit;حكم;w.nf;co|göttlich;أله;af;a
+# 15.8
+<U>|;x|;g|Besitzer von;ذو;n;g|Wissen;علم;n;g|einer, der (noch) mehr weiß;علم;a;m|und die Geduld;صبر;w.n;m|der Schlüssel;فتح;n;x|des Verstehens;فهم;vn;g
+# 16.1
+<T>|von Dāwūd;;e;g|;x|;m|<R>
+# 16.2
+trat vor;قدم;v3ms|der Jüngling;فتي;n;s|Dāwūd;;e;ap|;|und Glauben;أمن;w.vn;co|da siegte er;نصر;f.v3ms|über;;p|Dschālūt;;e;p|gewaltig;جبر;a;a
+# 16.3
+=12.3
+# 16.4
+gab ihm;أتي;v3ms+3ms|;s|die Herrschaft;ملك;n;o2|und die Weisheit;حكم;w.nf;co|und die Psalmen (Zabūr);زبر;w.n;co|und machte weich;لين;w.v3ms|;|das Eisen;حدد;n;o
+# 16.5
+waren, pflegten;كون;v3fs|die Berge;جبل;np;ks|und die Vögel;طير;w.np;co|sie lobpreisen;سبح;i3fs;kx|;o|;t|der Stimme;صوت;n;g|von Dāwūd;;e;g|wohlklingend, süß;عذب;a;a-2
+# 16.6
+=12.6
+# 16.7
+arbeitete;عمل;v3ms|Dāwūd;;e;s|mit seiner Hand;يدي;b.nf+3ms|und richtete;حكم;w.v3ms|;t|;g|nach dem Recht;حقق;b.n|und der Gerechtigkeit;عدل;w.n;co
+# 16.8
+<U>|der Mut;شجع;nf;m|;t|dem Glauben;أمن;vn;g|und das Richten;حكم;w.vn;co|mit Gerechtigkeit;عدل;b.n|er verwirklicht;حقق;i3fs;x|den Sieg;نصر;n;o
+# 17.1
+<T>|von Sulaimān;;e;g|;x|;m|und der Ameise;نمل;w.nf;co|und des Wiedehopfs;هدهد;w.n;co|<R>
+# 17.2
+;|;s|Sulaimān;;e;o|die Sprache;نطق;n;o2|der Vögel;طير;np;g|und machte dienstbar;سخر;w.v3ms|;|den Wind;روح;nf;o
+# 17.3
+=12.3
+# 17.4
+hörte;سمع;v3ms|Sulaimān;;e;s|eine Ameise;نمل;nf;o|sie warnte;حذر;i3fs;hc|ihr Volk;قوم;n+3fs;o|da lächelte er;بسم;f.v3ms|lachend;ضحك;ag;h|;|;o
+# 17.5
+;|der Wiedehopf;هدهد;n;s|mit einer Nachricht;خبر;b.n|sicher;يقن;a;a|über;;p|das Königreich;ملك;nf;p|von Saba;;e;g|und seine Königin;ملك;w.nf+3fs;co|weise;حكم;af;a
+# 17.6
+=12.6
+# 17.7
+sah;رأي;v3fs|die Königin;ملك;nf;s|die Weisheit;حكم;nf;o|und die Gerechtigkeit;عدل;w.n;co|da glaubte sie;أمن;f.v3fs|an den Herrn;ربب;b.n|der Welten;علم;np;g|;
+# 17.8
+<U>|der Führer;قود;ag;m|wahr;حقق;a;a|hat Erbarmen mit;رحم;i3ms;x|dem Kleinen;صغر;a;o|und dankt;شكر;w.i3ms;co|;o|;|jede;كلل;n;p|Gabe;نعم;nf;g
+# 18.1
+<T>|von Yūnus;;e;g|;x|;m|und des Wals;حوت;w.n;co|<R>
+# 18.2
+verließ;غدر;v3ms|Yūnus;;e;s|;o|erzürnt;غضب;ag;h|und bestieg;ركب;w.v3ms|ein Schiff;سفن;nf;o|;|dem Meer;بحر;n;p|weit;وسع;ag;a
+# 18.3
+=12.3
+# 18.4
+stürmte;هيج;v3ms|das Meer;بحر;n;s|da verschlang;لقم;f.v3ms|der Wal;حوت;n;s|Yūnus;;e;o|und nicht;;w.neg|er verletzte ihn;أذي;i3ms+3ms;jj|auf Befehl;أمر;b.n|;g
+# 18.5
+lobpries;سبح;v3ms|;s|;|den Finsternissen;ظلم;np;p|sagend, indem er sprach;قول;ag;h|kein;;neg|Gott, Gottheit;أله;n;nj|außer;;pa|Du;;pro;ex|gepriesen seist Du;سبح;n+2ms;mm|;|ich war;كون;v1s;ix|;|den Ungerechten;ظلم;agp;p
+# 18.6
+=12.6
+# 18.7
+erhörte;جوب;v3ms|;s|;|da setzte ihn ab;لقي;f.v3ms+3ms|;s|;|dem Ufer;شطأ;n;p|und glaubte;أمن;w.v3ms|sein Volk;قوم;n+3ms;s|;h
+# 18.8
+<U>|der Lobpreis;سبح;vn;m|und das Eingeständnis;عرف;w.vn;co|des Fehlers;خطأ;b.n|sie beide öffnen;فتح;i3md;x|die Tore;بوب;np;o|der Erleichterung;فرج;n;g
+# 19.1
+<T>|von Ilyās;;e;g|und von al-Yasaʿ;;w.e;co|auf beiden sei;;p+3md;x|;m|<R>
+# 19.2
+;|Ilyās;;e;s|;o|;|dem Verlassen;ترك;vn;p|der Götzenbilder;صنم;np;g|und der Anbetung;عبد;w.nf;co|des Besten;حسن;el;g|der Schöpfer;خلق;agp;g
+# 19.3
+=12.3
+# 19.4
+ertrug geduldig;صبر;v3ms|;s|;|der Kränkung;أذي;n;p|;|er gab auf;ترك;i3ms;jj|die Botschaft;رسل;nf;o|des Guten;خير;n;g|;co
+# 19.5
+trug;حمل;v3ms|al-Yasaʿ;;e;s|die Botschaft;رسل;nf;o|;|;p|und setzte fort;وصل;w.v3ms|die Verbreitung;نشر;vn;o|der Gerechtigkeit;عدل;n;g|;co
+# 19.6
+=12.6
+# 19.7
+lobte;ثني;v3ms|;s|auf beiden, für beide;;p+3md|;|dem Koran;قرأ;e;p|und machte beide;جعل;w.v3ms+3md|zu, aus der Zahl von;;p|den Besten;خير;np;p
+# 19.8
+<U>|das Bleiben;بقي;vn;m|;|der Wahrheit;حقق;n;p|auch wenn;;w.con|wenige sind;قلل;v3ms|die Helfer;نصر;agp;s|er bringt;جلب;i3ms;x|den Frieden;سلم;n;o|;g
+# 20.1
+<T>|von Zakariyyā;;e;g|und Yaḥyā;;w.e;co|;x|;m|<R>
+# 20.2
+;|Zakariyyā;;e;s|;o|mit einem Rufen;دعو;n;mm|leise, verborgen;خفي;a;a|;|der Gebetsnische;حرب;n;p|mit einem Herzen;قلب;b.n|gefüllt;ملأ;pt;a|mit der Hoffnung;أمل;b.n
+# 20.3
+=12.3
+# 20.4
+verkündeten ihm froh;بشر;v3fs+3ms|;s|einen Sohn;بني;b.n|sein Name ist;سمو;n+3ms;m|Yaḥyā;;e;x|er wird sein;كون;i3ms;r|ein Prophet;نبأ;n;kx|rechtschaffen;صلح;ag;a
+# 20.5
+gab;أتي;v3ms|;s|Yaḥyā;;e;o|die Weisheit;حكم;nf;o2|während er;;w.pro;m|ein Kind;صبو;n;x|klein;صغر;a;a|und Mitgefühl;حنن;w.n;co|und Barmherzigkeit;رحم;w.nf;co
+# 20.6
+=12.6
+# 20.7
+;|Yaḥyā;;e;ks|gütig;برر;ag;kx|zu seinen Eltern;ولد;b.nd+3ms|barmherzig;رحم;a;kx|zu den Menschen;نوس;b.np|;|er war;كون;i3ms;jj|ein Gewalttätiger;جبر;a;kx
+# 20.8
+<U>|das Bittgebet;دعو;n;m|aufrichtig;صدق;ag;a|;|es kennt;عرف;i3ms;x|das Unmögliche;حول;ag;o
+# 21.1
+<T>|von Maryam;;e;g|und ʿĪsā;;w.e;co|;x|;m|<R>
+# 21.2
+war;كون;v3fs|Maryam;;e;ks|eine Frau, eine Dame;سود;nf;kx|rein;طهر;agf;a|Gott dienend;عبد;agf;a|sie versorgte;رزق;i3ms+3fs;r|;s|;|Seiner Gnade;فضل;n+3ms;p
+# 21.3
+=12.3
+# 21.4
+wurde geboren;ولد;pv3ms|ʿĪsā;;e;ns|durch ein Wunder;عجز;b.agf|;t|einer Dattelpalme;نخل;nf;g|und floss;جري;w.v3ms|unter ihr;تحت;adv+3fs;t|ein Bach;جدول;n;s|;g|süß, klar;عذب;a;a
+# 21.5
+sprach;كلم;v3ms|;s|;|der Wiege;مهد;n;p|;|;g|;|;|ein Diener;عبد;n;ix|;g|und Er machte mich;جعل;w.v3ms+1s|gesegnet;برك;pt;o2
+# 21.6
+=12.6
+# 21.7
+heilte;شفي;v3ms|;s|die Kranken;مرض;np;o|;|;g|und lehrte;علم;w.v3ms|;o|die Liebe;حبب;nf;o2|und den Frieden;سلم;w.n;co
+# 21.8
+<U>|der Friede;سلم;n;m|und die Barmherzigkeit;رحم;w.nf;co|und das Gutestun;حسن;w.vn;co|gegenüber den Menschen;نوس;l.np|die Botschaft;رسل;nf;x|der Propheten;نبأ;np;g
+# 22.1
+<T>|der Gefährten;صحب;np;g|der Höhle;كهف;n;g|<R>
+# 22.2
+;|die Gefährten;صحب;np;ks|;g|Jugendliche;فتي;np;kx|mutig;شجع;ap;a|die glaubten;أمن;v3mp;r|an Gott;أله;b.e|den Einen;وحد;ag;a|;|einer Zeit;زمن;n;p|ungerecht;ظلم;ag;a
+# 22.3
+=12.3
+# 22.4
+sie suchten Zuflucht;لجأ;v3mp|;|einer Höhle;كهف;n;p|;|dem Berg;جبل;n;p|;t|ihrem Hund;كلب;n+3mp;g|treu;وفي;a;a|und sie baten;سأل;w.v3mp|;o|die Barmherzigkeit;رحم;nf;o2
+# 22.5
+sie schliefen;نوم;v3mp|;|dreihundert;ثلث;num;t|und neun;تسع;w.num;co|Jahre;سنو;np;g|während die Sonne;شمس;w.nf;m|sie neigt sich;ميل;i3fs;x|weg von;;p|ihrer Höhle;كهف;n+3mp;p|mit Sanftheit;لطف;b.n
+# 22.6
+=12.6
+# 22.7
+sie erwachten;يقظ;v3mp|da meinten sie;ظنن;f.v3mp|dass sie;;pa+3mp|sie hätten geschlafen;نوم;v3mp;ix|einen Tag;يوم;n;t|und erkannten;علم;w.v3ms|die Menschen;نوس;np;s|die Macht;قدر;nf;o|;g
+# 22.8
+<U>|die Jugend;شبب;n;m|gläubig;أمن;ag;a|aufrichtig;صدق;ag;a|er behütet sie;حفظ;i3ms+3ms;x|;s|;
+# 23.1
+<T>|von Dhū (l-Qarnain), Besitzer von;ذو;n;g|den zwei Hörnern;قرن;nd;g|und des Walls;سدد;w.n;co|gewaltig;عظم;a;a|<R>
+# 23.2
+;|Dhū (l-Qarnain), Besitzer von;ذو;n;ks|;g|ein König;ملك;n;kx|gerecht;عدل;ag;a|er reiste;سفر;v3ms;r|;|dem Ort des Untergangs;غرب;n;p|;g|und dem Ort ihres Aufgangs;طلع;w.n+3fs;co
+# 23.3
+=12.3
+# 23.4
+gelangte er;وصل;v3ms|;t|zwei Bergwällen;سدد;nd;g|da erbat;طلب;f.v3ms|;|ein Volk;قوم;n;s|schwach;ضعف;ap;a|den Schutz;حمي;nf;o|;|dem Verderben;فسد;n;p
+# 23.5
+baute;بني;v3ms|mit ihnen;مع;adv+3mp;t|einen Wall;سدد;n;o|stark;قوي;a;a|;|dem Eisen;حدد;n;p|und dem Kupfer;نحس;w.n;co|durch Zusammenarbeit;عون;b.vn|und Arbeit;عمل;w.n;co
+# 23.6
+=12.6
+# 23.7
+;|mit Demut;وضع;b.vn|dies;;dem;m|eine Barmherzigkeit;رحم;nf;x|;|meinem Herrn;ربب;n+1s;p|;|er verlangte;طلب;i3ms;jj|Lohn;أجر;n;o|;|;p
+# 23.8
+<U>|die Stärke;قوي;nf;m|wahr;حقق;af;a|sie wird eingesetzt;خدم;pi3fs;x|zum Schutz;حمي;l.nf|;g|und zur Zusammenarbeit;عون;w.vn;co
+# 24.1
+beginnen;بدأ;i3fs|die Ratschläge;وصي;np;s|von Luqmān;;e;g|der Weise;حكم;a;a|an seinen Sohn;بني;l.n+3ms|<R>
+# 24.2
+;|;s|Luqmān;;e;o|;o2|da lehrte er;علم;f.v3ms|;o|;|er dankt;شكر;i3ms;sj|;o|und seinen Eltern;ولد;w.nd+3ms;co
+# 24.3
+=12.3
+# 24.4
+legte ihm ans Herz;وصي;v3ms+3ms|das Gebet;صلو;b.nf|und das Gebieten;أمر;w.vn;co|des Guten, Anerkannten;عرف;b.pt|und die Geduld;صبر;w.n;co|;|den Schwierigkeiten;صعب;np;p
+# 24.5
+;|;|mein lieber Sohn;بني;n+1s;voc|;|geh umher;مشي;i2ms;jj|;|;p|übermütig;مرح;n;h|;|sei hochmütig;كبر;i2ms;jj|gegenüber;;p|jemandem;أحد;n;p
+# 24.6
+=12.6
+# 24.7
+sei maßvoll!;قصد;c2ms|;|deinem Gang;مشي;vn+2ms;p|und dämpfe!;غضض;w.c2ms|(etwas) von;;p|deiner Stimme;صوت;n+2ms;p|denn das Wort;كلم;f.nf;m|gut, gütig;طيب;af;a|es öffnet;فتح;i3fs;x|;o
+# 24.8
+<U>|der Anstand;أدب;n;m|;t|den Eltern;ولد;nd;g|und die Demut;وضع;w.vn;co|und das Senken;خفض;w.vn;co|der Stimme;صوت;n;g|der Schmuck;زين;nf;x|des Menschen;أنس;n;g
+# 25.1
+<T>|;g|des Elefanten;فيل;n;g|und des Schutzes;حمي;w.nf;co|;g|<R>
+# 25.2
+;|ein Heer;جيش;n;s|;a|mit ihm;مع;adv+3ms;x|ein Elefant;فيل;n;m|riesig;ضخم;a;a|es wollte;رود;i3ms;hc|das Zerstören;هدم;vn;o|;g|geehrt;شرف;ptf;a
+# 25.3
+=12.3
+# 25.4
+;|;s|von Mekka;;e;g|dem Haus gehört;بيت;l.n;x|ein Herr;ربب;n;m|der es beschützt;حمي;i3ms+3ms;r|und sie vertrauten;وكل;w.v3mp|;|;p
+# 25.5
+;|;s|Vögel;طير;np;o|in Schwärmen;أبل;np;a|die bewarfen;رمي;i3fs;r|die Angreifer;عدو;agp;o|mit Steinen;حجر;b.np|;|gebranntem Ton;سجل;n;p
+# 25.6
+=12.6
+# 25.7
+;|;s|die Kaaba;كعب;nf;o|unversehrt;سلم;agf;h|und wurde geboren;ولد;w.pv3ms|;|jenem;;dem;p|Jahr;عوم;n;ap|der Prophet;نبأ;n;ns|der Barmherzigkeit;رحم;nf;g|Gott segne ihn und schenke ihm Frieden;;pa
+# 25.8
+<U>|Gott;أله;e;m|er behütet;حفظ;i3ms;x|Sein Haus;بيت;n+3ms;o|heilig;حرم;a;a|und weist zurück;ردد;w.i3ms;co|die List;كيد;n;o|der Angreifer;عدو;agp;g
+# 26.1
+verpflichtete sich;عهد;v3ms|Dhū, Besitzer von;ذو;n;s|al-Kifl, dem Anteil;كفل;n;g|;|er richtet;حكم;i3ms;sj|;t|;g|mit der Gerechtigkeit;عدل;b.n|am Tag;نهر;b.n|und (dass) er dient;عبد;w.i3ms;sj|;o|in der Nacht;ليل;b.n
+# 26.2
+;|auch;أيض;n;mm|;|er zürnt;غضب;i3ms;sj|;|;p|und dass;;w.pa|er zuhört;سمع;i3ms;sj|allen;جمع;l.n|mit Geduld;صبر;b.n
+# 26.3
+kam zu ihm;جيأ;v3ms+3ms|ein Mann;رجل;n;s|der klopfte an;طرق;i3ms;r|seine Tür;بوب;n+3ms;o|zur Zeit;وقت;n;t|der Ruhe;روح;nf;g|um zu prüfen;خبر;l.i3ms;sj|seine Geduld;صبر;n+3ms;o|und seine Nachsicht;حلم;w.n+3ms;co
+# 26.4
+empfing ihn;قبل;v3ms+3ms|Dhū, Besitzer von;ذو;n;s|;g|mit einem Gesicht;وجه;b.n|freundlich;بشش;a;a|;|komm!, erscheine!;حضر;c2ms|morgen;غدو;n;t|damit ich dir Recht verschaffe;نصف;l.i1s+2ms;sj|;
+# 26.5
+wiederholte sich;كرر;v3ms|die Prüfung;خبر;vn;s|Male, mehrmals;مرر;np;t|zahlreich;عدد;af;a|doch nicht;;f.neg|er zürnte;غضب;i3ms;jj|;|er verschloss;غلق;i3ms;jj|;o|;|dem Gesicht;وجه;n;p|eines Bedürftigen;حوج;ag;g
+# 26.6
+erfüllte;وفي;v3ms|;s|;g|sein Versprechen;عهد;b.n+3ms|vollständig;كمل;ag;h|da war er;كون;f.v3ms|ein Vorbild;قدو;nf;kx|;|der Verlässlichkeit;أمن;nf;p|und der Aufrichtigkeit;خلص;w.vn;co
+# 26.7
+erwähnte ihn;ذكر;v3ms+3ms|der Koran;قرأ;e;s|;t|Ismāʿīl;;e;g|und Idrīs;;w.e;co|und lobte;ثني;w.v3ms|(lobte) sie;;p+3mp|für die Geduld;صبر;b.n|schön;جمل;a;a
+# 26.8
+ließ ihn eintreten;دخل;v3ms+3ms|;s|;|Seine Barmherzigkeit;رحم;nf+3ms;p|weit;وسع;agf;a|wahrlich, er;;pa+3ms|er gehört zu;;p;ix|den Rechtschaffenen;صلح;agp;p|die Besten;خير;np;a
+# 27.1
+;|;s|einem Mann;رجل;n;o|zwei Gärten;بستن;nd;o2|prächtig;عظم;ad;a|;|den Weintrauben;عنب;np;p|und den Palmen;نخل;w.np;co|und den Bächen;نهر;w.np;co|fließend;جري;agf;a
+# 27.2
+trugen;ثمر;v3ms|die beiden Gärten;بستن;nd;s|Früchte;فكه;nf;o|reichlich;وفر;af;a|doch, aber;;pa|ihr Besitzer (von beiden);صحب;ag+3md;is|er vergaß;نسي;v3ms;ix|;|;sj|dem Gebenden;عطو;ag;o
+# 27.3
+prahlte;فخر;v3ms|;t|seinem Gefährten;صحب;ag+3ms;g|arm;فقر;a;a|gläubig;أمن;ag;a|;|ich;;pro;m|mehr;كثر;el;x|als du;;p+2ms|an Besitz;مول;n;tm
+# 27.4
+riet ihm;نصح;v3ms+3ms|sein Gefährte;صحب;ag+3ms;s|;|warum nicht, hättest du doch;;pa|du sagtest;قول;v2ms|als, zur Zeit da;حين;n;t|du eintratest;دخل;v2ms|was;;rel;x|wollte;شيأ;v3ms|;s|;|Kraft;قوي;nf;nj|;|durch Gott;أله;b.e
+# 27.5
+warnte ihn;حذر;v3ms+3ms|;|der Hochmut;غرر;n;is|er nimmt weg;ذهب;i3ms;ix|;o|und dass;;w.pa|der Reichtum;غني;n;is|wahr;حقق;a;a|er liegt in;;p;ix|;p
+# 27.6
+kam;جيأ;v3fs|ein Sturm;عصف;agf;s|;t|da wurde;صبح;f.v3ms|der Garten;بستن;n;ks|verwüstet;خوي;ag;kx|;|seinen Rebgerüsten;عرش;np+3ms;p|;|einem Morgen;صبح;n;p|einzigen;وحد;ag;a
+# 27.7
+stand;وقف;v3ms|der Mann;رجل;n;s|er drehte;قلب;i3ms;hc|seine beiden Handflächen;كفف;nd+3ms;o|;h|;|o;;voc|wäre ich doch;;pa+1s|;|ich war hochmütig;كبر;i1s;jj|und hätte ich gedankt;شكر;w.v1s|meinem Herrn;ربب;n+1s;o
+# 27.8
+;|die Sura;سور;nf;s|;|die Demut;وضع;vn;is|und der Dank;شكر;w.n;co|sie beide;;pro|die Festung;حصن;n;ix|wahr;حقق;a;a|für jede;كلل;l.n|;g
+# 28.1
+;|einem Vater gehörte;أبو;l.n;kx|gütig;كرم;a;a|ein Garten;بستن;n;ks|schön;جمل;a;a|er teilte;قسم;i3ms;hc|seine Früchte;ثمر;np+3ms;o|jedes;كلل;n;t|Jahr;عوم;n;g|;t|den Bedürftigen;فقر;np;g|und den Armen;سكن;w.np;co
+# 28.2
+erbten;ورث;v3ms|die Söhne;بني;np;s|den Garten;بستن;n;o|nach ihm;بعد;adv+3ms;t|;|;|das Geben;عطو;n;is|es vermindert;نقص;i3ms;ix|das Vermögen;مول;n;o
+# 28.3
+sie vereinbarten;وفق;v3mp|heimlich;سرر;n;h|;|sie pflücken;قطف;i3mp;sj|die Früchte;ثمر;np;o|;t|dem Morgen;صبح;n;g|damit;;con|;|er sieht sie;رأي;i3ms+3mp;sj|ein Armer;سكن;n;s
+# 28.4
+sie gingen hinaus;خرج;v3mp|sie flüsterten miteinander;همس;i3mp;hc|;|der Dunkelheit;ظلم;n;p|;|sie sagten;قول;i3mp;jj|wenn;;con|er will;شيأ;v3ms|;s
+# 28.5
+als;عند;con|sie ankamen;وصل;v3mp|sie sahen;رأي;v3mp|;o|bereits, wahrlich;;pa|er war verdorrt;ذبل;v3ms;hc|und wurde;صبح;w.v3ms|wie die Nacht;ليل;k.n;kx|dunkel;ظلم;ag;a
+# 28.6
+sie sagten;قول;v3mp|wahrlich, bereits;;pa|wir haben verloren;ضيع;v1p|den Weg;طرق;n;o|;|sie erkannten;عرف;v3mp|;|ihr Garten;بستن;n+3mp;ix|beraubt;حرم;pt;a
+# 28.7
+;|der Mittlere, Besonnenste von ihnen;وسط;el+3mp;s|habe nicht …?;;q.neg|ich sagte;قول;i1s;jj|zu euch;;p+2mp|warum nicht;;pa|ihr lobpreist;سبح;i2mp|;o|und ihr gebt;عطو;w.i2mp;co|;o
+# 28.8
+da bereuten sie;توب;f.v3mp|mit Aufrichtigkeit;صدق;b.n|und sie beteten zu;دعو;w.v3mp|ihrem Herrn;ربب;n+3mp;o|;|Er ersetzt ihnen;بدل;i3ms+3mp;sj|Besseres;خير;el;o2|als er;;p+3ms|durch die Großzügigkeit;كرم;b.n|und das Geben;عطو;w.n;co
+# 29.1
+ging vorüber;مرر;v3ms|;s|rechtschaffen;صلح;ag;a|;|einer Ortschaft;قري;nf;p|leer;خلو;agf;a|;|waren eingestürzt;سقط;v3fs;r|ihre Mauern;جدر;np+3fs;s|und waren still geworden;هدأ;w.v3fs;co|ihre Wege;طرق;np+3fs;s
+# 29.2
+fragte sich;سأل;v3ms|mit Staunen;عجب;b.vn|;|er belebt;حيي;i3ms|;s|diese;;dem;o|Ortschaft;قري;nf;ap|;t|dieser;;dem;g|Stille;سكن;vn;ap|lang;طول;a;a
+# 29.3
+ließ ihn sterben;موت;v3ms+3ms|;s|hundert;مأي;num;t|Jahre;عوم;n;g|;|erweckte ihn;بعث;v3ms+3ms|unversehrt;سلم;ag;h|damit er sieht;رأي;l.i3ms;sj|;o|;g|mit seinen beiden Augen;عين;b.nd+3ms
+# 29.4
+fragte ihn;سأل;v3ms+3ms|;s|wie viel, wie lange;;int;t|du verweiltest;لبث;v2ms|;|ich verweilte;لبث;v1s|;t|oder;;con|einen Teil;بعض;n;co|;g
+# 29.5
+es wurde gesagt;قول;pv3ms|zu ihm;;p+3ms|nein, vielmehr;;con|;|;t|Jahre;عوم;n;g|so schau!;نظر;f.c2ms|;|deine Speise;طعم;n+2ms;p|und dein Trank;شرب;w.n+2ms;co|;|es veränderte sich;غير;i3ms;jj
+# 29.6
+er erblickte;شهد;v3ms|die Ortschaft;قري;nf;o|;|sie war zurückgekehrt;عود;v3fs;hc|lebendig;حيي;af;h|belebt;عمر;agf;h|;|und den Gärten;حدق;w.np;co|grün;خضر;af;a
+# 29.7
+;|sein Herz;قلب;n+3ms;s|mit Gewissheit;يقن;n;tm|und Ehrfurcht;خشع;w.vn;co|;t|diesem;;dem;g|Zeichen;أيي;nf;ap|deutlich;وضح;agf;a|groß;كبر;af;a
+# 29.8
+;|mit innerer Ruhe;طمن;b.vn|ich weiß;علم;i1s|;|;is|;|jeder;كلل;n;p|Sache;شيأ;n;g|mächtig;قدر;a;ix
+# 30.1
+;|dem Palast;قصر;n;g|;g|mächtig;قوي;a;a|es war;كون;v3ms|dort;;adv;kx|ein Mann;رجل;n;ks|gläubig;أمن;ag;a|der verbarg;كتم;i3ms;r|seinen Glauben;أمن;vn+3ms;o|;
+# 30.2
+;|wollten;رود;v3ms|die Tyrannen;طغي;agp;s|die Schädigung;أذي;n;o|von Mūsā;;e;g|stand auf, stellte sich hin;وقف;v3ms|;s|;a|er verteidigte;دفع;i3ms;hc|ihn, für ihn;;p+3ms|mit Beredsamkeit;بلغ;b.nf
+# 30.3
+;|;|tötet ihr …?;قتل;q.i2mp|einen Mann;رجل;n;o|weil;;pa|er sagt;قول;i3ms;sj|mein Herr ist;ربب;n+1s;m|Gott;أله;e;x|wobei bereits;;w.pa|er kam zu euch;جيأ;v3ms+2mp;hc|mit den klaren Beweisen;بين;b.np
+# 30.4
+übergab;فوض;v3ms|seine Sache;أمر;n+3ms;o|;|;p|da bewahrte ihn;وقي;f.v3ms+3ms|;s|vor dem Übel;شرر;n;o2|der List;مكر;n;g|;|;
+# 30.5
+und in;;w.p|dem Palast;قصر;n;p|selbst;نفس;n+3ms;em|war;كون;v3fs|die Herrin;سود;nf;ks|Āsiya;;e;ap|die Gattin;زوج;nf;ap|;g|Besitzerin von;ذو;nf;kx|einem Herzen;قلب;n;g|barmherzig;رحم;a;a|rein;نقي;a;a
+# 30.6
+liebte;حبب;v3fs|Āsiya;;e;s|;o|;ap|und glaubte;أمن;w.v3fs|an die Wahrheit;حقق;b.n|;|es verblendete sie;غرر;i3ms+3fs;jj|das Gold;ذهب;n;s|der Paläste;قصر;np;g
+# 30.7
+sie betete;دعو;v3fs|;|rein, klar;صفو;ag;a|mein Herr!;ربب;n;voc|baue!;بني;c2ms|für mich;;p+1s|bei Dir;عند;adv+2ms;t|ein Haus;بيت;n;o|;|;p|und rette mich;نجو;w.c2ms+1s|;|dem Unrecht;ظلم;n;p
+# 30.8
+prägte, stellte hin;ضرب;v3ms|;s|Āsiya;;e;o|als Gleichnis, als Vorbild;مثل;n;o2|für die Gläubigen;أمن;l.agp|;|dem Mut;شجع;nf;p|und der Freiheit;حرر;w.nf;co|innerlich;دخل;agf;a
