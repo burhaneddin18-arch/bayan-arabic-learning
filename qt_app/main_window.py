@@ -29,6 +29,7 @@ from app.settings_store import load_settings, save_settings
 from app.template_store import TemplateStore
 from app.updater import apply_zip_update, build_release_zip, get_version
 from qt_app.audio_engine import OfflineAudioEngine
+from qt_app.fonts import load_fonts
 from qt_app.i18n import tr
 from qt_app.recitation_studio import RecitationStudioDialog
 from qt_app.settings_dialog import SettingsDialog
@@ -42,13 +43,15 @@ from qt_app.views.pairs_view import PairsView
 from qt_app.views.quiz_view import QuizView
 from qt_app.views.quran_stories_view import QuranStoriesView
 from qt_app.views.studio_view import StudioView
+from qt_app.views.training_view import TrainingView
 
 
 class BayanMainWindow(QMainWindow):
-    """Primary desktop window hosting all 8 Arabic learning modules (Stufe 1, 2, B & C) + Top Menu Bar."""
+    """Primary desktop window hosting all 10 Arabic learning modules (Stufe 1, 2, B & C) + Top Menu Bar."""
 
     def __init__(self, initial_lang: str | None = None, enable_network: bool | None = None) -> None:
         super().__init__()
+        load_fonts()
         cfg = load_settings()
         self.theme_name: str = str(cfg.get("theme", "warm"))
         self.lang: str = initial_lang or str(cfg.get("lang", "de"))
@@ -98,14 +101,14 @@ class BayanMainWindow(QMainWindow):
         brand_row.addLayout(b_meta)
         top_lay.addLayout(brand_row)
 
-        # Pill Navigation (9 Modules: Stufe 1 + Stufe 2 + Stufe B + Stufe C + Koran-Geschichten)
+        # Pill Navigation (10 modules)
         nav_bar = QFrame()
         nav_bar.setObjectName("NavPillBar")
         nav_lay = QHBoxLayout(nav_bar)
         nav_lay.setContentsMargins(3, 3, 3, 3)
         nav_lay.setSpacing(2)
         self.nav_buttons: list[QPushButton] = []
-        for idx in range(9):
+        for idx in range(10):
             btn = QPushButton()
             btn.setProperty("class", "navTab")
             btn.clicked.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -164,7 +167,8 @@ class BayanMainWindow(QMainWindow):
         self.view_level2 = Level2View(self.store, self.audio)
         self.view_levelb = LevelBView(self.store, self.audio)
         self.view_levelc = LevelCView(self.store, self.audio)
-        self.view_quran = QuranStoriesView(self.store, self.audio)
+        self.view_training = TrainingView(self.store, self.audio)
+        self.view_quran = QuranStoriesView(self.store, self.audio, learned=self.view_training.learned, own=self.view_training.own)
 
         for v in (
             self.view_art,
@@ -176,6 +180,7 @@ class BayanMainWindow(QMainWindow):
             self.view_levelb,
             self.view_levelc,
             self.view_quran,
+            self.view_training,
         ):
             self.stack.addWidget(v)
         outer.addWidget(self.stack, 1)
@@ -207,7 +212,8 @@ class BayanMainWindow(QMainWindow):
         self.view_art.set_dark_mode(self.theme_name == "dark")
         self.view_levelb.set_dark_mode(self.theme_name == "dark")
         self.view_levelc.set_dark_mode(self.theme_name == "dark")
-        self.view_quran.set_dark_mode(self.theme_name == "dark")
+        self.view_quran.set_theme(self.theme_name)
+        self.view_training.set_theme(self.theme_name)
         self._on_network_toggled(self.network_enabled)
         self._update_progress_pill()
         self.switch_tab(0)
@@ -301,7 +307,8 @@ class BayanMainWindow(QMainWindow):
             "6 · Stufe 2 (100 Comics && Sprüche)",
             "7 · Stufe B (Grammatik && 30 Nasreddin-Anekdoten)",
             "8 · Stufe C (Sharḥ Ibn ʿAqīl · Lyrik-Karussell · 68 Kapitel)",
-            "9 · Koran-Geschichten (30 Vollversionen · Visual-Novel-Kino · Gelehrten-Analyse)",
+            "9 · Koran-Geschichten (Karussell · Vorlesen · Üben)",
+            "10 · Wörter-Training (Karten, Diktat, Schreiben, Sprechen, Wiederholen)",
         ]):
             act = QAction(label, self)
             act.triggered.connect(lambda _=False, i=idx: self.switch_tab(i))
@@ -394,7 +401,9 @@ class BayanMainWindow(QMainWindow):
         if hasattr(self, "view_levelc"):
             self.view_levelc.set_dark_mode(is_dark)
         if hasattr(self, "view_quran"):
-            self.view_quran.set_dark_mode(is_dark)
+            self.view_quran.set_theme(theme_name)
+        if hasattr(self, "view_training"):
+            self.view_training.set_theme(theme_name)
         if save:
             save_settings({"theme": theme_name})
         self.statusBar().showMessage(f"Design gewechselt: {theme_name.capitalize()}")
@@ -448,7 +457,7 @@ class BayanMainWindow(QMainWindow):
             "• <b>Stufe 2</b>: 100 animierte Comic-Dialoge, 100 berühmte Sprüche, Schreiben, Lückentext & 100-%-Check<br>"
             "• <b>Stufe B</b>: 6 langsame Grammatik-Lektionen, Mindmaps & 30 animierte Mullah-Nasreddin-Anekdoten (جُحَا)<br>"
             "• <b>Stufe C</b>: Komplettes Werk <i>Sharḥ Ibn ʿAqīl ʿalā Alfiyyat Ibn Mālik</i> (12 Teile · 68 Kapitel · 134 Verse · Themen-Lyrik-Karussell · Live-Editor · Mindmaps)<br>"
-            "• <b>Koran-Geschichten</b>: 30 vollständige koranische Geschichten (240 animierte Szenen im Visual-Novel-Kino) mit Audio-Highlighter, Auto-Film & Gelehrten-Wort-Hover (Ibn ʿAqīl · al-Chalīl · as-Suyūṭī · ar-Rāghib · Sībawaih · Ibn Hischām)<br>"
+            "• <b>Koran-Geschichten</b>: 30 nacherzählte Geschichten im Karussell, mit mitgeschriebenem Text, Worterklärungen und Übungen<br>"
             "• <b>Rezitations- & Auto-Tipp-Studio</b>: Menüfenster (<code>Ctrl+R</code>) mit langsamem Computer-Auto-Tippen & leuchtender Arabisch-Tastatur<br>"
             f"• <b>Menschenähnliche Neural-Stimme (100 % lokal)</b>: {d['bundled_count']} vorinstallierte MP3-Aussprachen ({d['bundled_mb']} MB)",
         )
@@ -477,7 +486,7 @@ class BayanMainWindow(QMainWindow):
         self.btn_network.setText(tr(self.lang, "netOn" if self.network_enabled else "netOff"))
         self._update_menu_labels()
 
-        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2", "navLevelB", "navLevelC", "navQuran"]
+        nav_keys = ["navArt", "navCarousel", "navPairs", "navQuiz", "navStudio", "navLevel2", "navLevelB", "navLevelC", "navQuran", "navTraining"]
         for btn, key in zip(self.nav_buttons, nav_keys):
             btn.setText(tr(self.lang, key))
 
@@ -491,6 +500,7 @@ class BayanMainWindow(QMainWindow):
             self.view_levelb,
             self.view_levelc,
             self.view_quran,
+            self.view_training,
         ):
             v.set_language(self.lang)
 
@@ -519,6 +529,11 @@ class BayanMainWindow(QMainWindow):
             if checked
             else "Offline-Modus aktiv — 100 % lokales Sprachpaket bereit"
         )
+
+    def resizeEvent(self, event) -> None:
+        # In narrow windows the navigation needs the room more than the progress numbers.
+        self.lbl_progress.setVisible(event.size().width() >= 1560)
+        super().resizeEvent(event)
 
     def _update_progress_pill(self) -> None:
         prog = self.store.get_progress()
@@ -559,6 +574,7 @@ class BayanMainWindow(QMainWindow):
         self.view_levelb.refresh()
         self.view_levelc.refresh()
         self.view_quran.refresh()
+        self.view_training.refresh()
         self._update_progress_pill()
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
@@ -594,7 +610,7 @@ class BayanMainWindow(QMainWindow):
                 self.view_quran.step_scene(1 if self.lang == "ar" else -1)
                 return
             if event.key() == Qt.Key.Key_Space:
-                self.view_quran.play_current_scene(auto_movie=False)
+                self.view_quran.space_key()
                 return
         super().keyPressEvent(event)
 

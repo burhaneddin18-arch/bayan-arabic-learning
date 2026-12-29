@@ -13,7 +13,7 @@ import random
 import re
 from typing import Any
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -39,6 +39,7 @@ from app.template_store import TemplateStore
 from qt_app.animation_widget import StoryAnimationWidget
 from qt_app.audio_engine import OfflineAudioEngine
 from qt_app.i18n import tr
+from qt_app.narration import SpeechPacer, WordMarker
 from qt_app.widgets import TraceCanvasWidget
 
 DIACRITIC_STRIP_RE = re.compile(r"[\u064B-\u065F\u0670\u0640\s.,!?؟،:؛\"'()]+")
@@ -86,9 +87,10 @@ class Level2View(QWidget):
         self._active_subtab: int = 0
 
         # Sequential playback timer
-        self._seq_timer = QTimer(self)
-        self._seq_timer.setInterval(3200)
+        self._seq_timer = SpeechPacer(self.audio, self)
         self._seq_timer.timeout.connect(self._play_next_in_queue)
+        self._marker = WordMarker(self.audio, self)
+        self._sentence_labels: list[QLabel] = []
         self._play_queue: list[tuple[str, int]] = []
         self._active_sentence_idx: int = -1
 
@@ -889,7 +891,6 @@ class Level2View(QWidget):
         self._stop_sequence()
         words = s.get("level1_words", []) + s.get("modern_words", [])
         self._play_queue = [(w["ar"], -1) for w in words]
-        self._seq_timer.setInterval(1900)
         self._play_next_in_queue()
         if self._play_queue:
             self._seq_timer.start()
@@ -900,6 +901,7 @@ class Level2View(QWidget):
         if not s:
             return
         self._clear_layout(self.sentences_container)
+        self._sentence_labels = []
         show_latin = self.chk_show_latin.isChecked()
         show_de = self.chk_show_de.isChecked()
 
@@ -946,6 +948,7 @@ class Level2View(QWidget):
             lbl_ar.setWordWrap(True)
             lbl_ar.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             txt_col.addWidget(lbl_ar)
+            self._sentence_labels.append(lbl_ar)
 
             if show_latin:
                 lbl_lat = QLabel(sent["latin"])
@@ -991,6 +994,7 @@ class Level2View(QWidget):
         self._rebuild_sentences_ui()
         self._activate_comic_turn_on_stage(idx)
         self.audio.play_arabic(text_ar)
+        self._marker.follow(self._sentence_labels[idx], text_ar)
 
     def _play_full_story(self) -> None:
         s = self._current_story
@@ -998,7 +1002,6 @@ class Level2View(QWidget):
             return
         self._stop_sequence()
         self._play_queue = [(sent["ar"], i) for i, sent in enumerate(s.get("sentences", []))]
-        self._seq_timer.setInterval(4400 if not self.audio.slow_mode else 5800)
         self._play_next_in_queue()
         if self._play_queue:
             self._seq_timer.start()
@@ -1013,6 +1016,7 @@ class Level2View(QWidget):
             self._rebuild_sentences_ui()
             self._activate_comic_turn_on_stage(sent_idx)
             self.audio.play_arabic(text_ar)
+            self._marker.follow(self._sentence_labels[sent_idx], text_ar)
         else:
             self._speak_and_pulse(text_ar)
         if not self._play_queue:
@@ -1020,6 +1024,7 @@ class Level2View(QWidget):
 
     def _stop_sequence(self) -> None:
         self._seq_timer.stop()
+        self._marker.stop()
         self._play_queue.clear()
         if self._active_sentence_idx != -1:
             self._active_sentence_idx = -1

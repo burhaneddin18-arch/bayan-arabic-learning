@@ -28,7 +28,7 @@ VERSION_FILE = ROOT / "VERSION"
 BACKUPS_DIR = ROOT / "backups"
 DIST_DIR = ROOT / "dist"
 
-MAX_ZIP_BYTES = 100 * 1024 * 1024  # 100 MB
+MAX_ZIP_BYTES = 500 * 1024 * 1024  # 500 MB
 
 # Paths allowed to be written by a ZIP update
 ALLOWED_TOP_LEVEL = {
@@ -53,10 +53,12 @@ PRESERVED_PATHS = {
     "app/data/progress.json",
     "app/data/settings.json",
     "app/data/levelc_custom_edits.json",
+    "app/data/learning.json",
 }
 PRESERVED_PREFIXES = (
     "app/data/custom_templates/",
     "app/data/tts_cache/",
+    "app/data/recordings/",
     "backups/",
     "dist/",
     ".venv/",
@@ -242,7 +244,7 @@ def apply_zip_update(
     old_version = get_version()
     raw_bytes = source.read_bytes() if isinstance(source, Path) else source
     if len(raw_bytes) > MAX_ZIP_BYTES:
-        raise ValueError("ZIP-Archiv überschreitet das Limit von 100 MB.")
+        raise ValueError("ZIP-Archiv überschreitet das Limit von 500 MB.")
 
     try:
         zf = zipfile.ZipFile(io.BytesIO(raw_bytes), "r")
@@ -359,7 +361,7 @@ def fetch_and_apply_zip_url(url: str) -> dict[str, Any]:
     with urllib.request.urlopen(req, timeout=30) as resp:
         data = resp.read(MAX_ZIP_BYTES + 1)
         if len(data) > MAX_ZIP_BYTES:
-            raise ValueError("Heruntergeladenes ZIP überschreitet 100 MB.")
+            raise ValueError("Heruntergeladenes ZIP überschreitet 500 MB.")
     return apply_zip_update(data)
 
 

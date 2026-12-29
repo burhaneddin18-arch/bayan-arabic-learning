@@ -44,6 +44,7 @@ class QuranVisualNovelCanvas(QWidget):
         self._scene_total: int = 8
         self._speaking: bool = False
         self._show_narrator: bool = True
+        self.show_veil: bool = True  # dark bar for text at the bottom
         self._phase: float = 0.0
         self._fade_in: float = 1.0  # 0.0 -> 1.0 smooth scene fade
 
@@ -120,7 +121,8 @@ class QuranVisualNovelCanvas(QWidget):
             self._draw_narrator_guide(p, w, h)
 
         # 5. Cinematic Velvet Bottom Dialogue Veil + Moon-Wreath Emblem + Golden Filigree
-        self._draw_cinema_dialogue_veil(p, w, h)
+        if self.show_veil:
+            self._draw_cinema_dialogue_veil(p, w, h)
 
         # 6. Smooth scene fade-in shimmer
         if self._fade_in < 0.99:
@@ -150,7 +152,7 @@ class QuranVisualNovelCanvas(QWidget):
             sky.setColorAt(0.0, QColor("#0B132B"))
             sky.setColorAt(0.55, QColor("#1C2541"))
             sky.setColorAt(1.0, QColor("#0E2A47"))
-        elif bd == "ark_storm":
+        elif bd in ("ark_storm", "storm"):
             sky.setColorAt(0.0, QColor("#0F172A"))
             sky.setColorAt(0.5, QColor("#1E293B"))
             sky.setColorAt(1.0, QColor("#0C4A6E"))
@@ -278,6 +280,23 @@ class QuranVisualNovelCanvas(QWidget):
             p.setBrush(QColor("#D97706"))
             p.drawRoundedRect(QRectF(kr.left() + kw * 0.62, kr.top() + 68, 28, 52), 3, 3)
 
+        elif bd == "storm":
+            # Dark clouds over bare land, bending in the wind
+            p.setPen(Qt.PenStyle.NoPen)
+            for k, (cx, cy, size) in enumerate(((0.2, 0.16, 0.30), (0.52, 0.11, 0.36), (0.84, 0.18, 0.30))):
+                drift = math.sin(self._phase * 0.35 + k) * w * 0.03
+                p.setBrush(QColor(15, 23, 42, 200))
+                for dx, dy, part in ((-0.5, 0.1, 0.7), (0.0, 0.0, 1.0), (0.5, 0.12, 0.75)):
+                    r = size * w * 0.42 * part
+                    p.drawEllipse(QPointF(cx * w + drift + dx * size * w * 0.6, cy * h + dy * h * 0.3), r, r * 0.5)
+            for y, color in ((0.70, "#334155"), (0.80, "#292524")):
+                land = QPainterPath()
+                land.moveTo(0, h)
+                land.lineTo(0, h * y)
+                land.cubicTo(w * 0.3, h * (y - 0.1), w * 0.6, h * (y + 0.08), w, h * (y - 0.03))
+                land.lineTo(w, h)
+                p.setBrush(QColor(color))
+                p.drawPath(land)
         elif bd == "ark_storm":
             # Rolling dark ocean + illuminated Ark gliding on waves
             water_y = h * 0.56

@@ -35,12 +35,14 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.arabic import phrase_latin
 from app.models import ProgressUpdateRequest
 from app.template_store import TemplateStore
 from qt_app.audio_engine import OfflineAudioEngine
 from qt_app.grammar_mindmap import GrammarMindmapWidget
 from qt_app.i18n import tr
 from qt_app.ibn_aqil_animation import IRAB_COLORS, IbnAqilAnimationWidget
+from qt_app.narration import SpeechPacer
 
 DIACRITIC_STRIP_RE = re.compile(r"[\u064B-\u065F\u0670\u0640\s.,!?؟،:؛\"'()«»—\-]+")
 
@@ -85,8 +87,7 @@ class LevelCView(QWidget):
         self._tw_target: str = ""
         self._tw_pos: int = 0
 
-        self._seq_timer = QTimer(self)
-        self._seq_timer.setInterval(5200)
+        self._seq_timer = SpeechPacer(self.audio, self)
         self._seq_timer.timeout.connect(self._play_next_verse)
         self._play_queue: list[tuple[str, str]] = []
 
@@ -1648,6 +1649,9 @@ class LevelCView(QWidget):
                 wa = QLabel(item["ar"])
                 wa.setFont(QFont("Amiri", 14, QFont.Weight.Bold))
                 wa.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                wl = QLabel(phrase_latin(item["ar"]))
+                wl.setProperty("class", "muted")
+                wl.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 wd = QLabel(item["de"])
                 wd.setProperty("class", "badgeTeal")
                 wd.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -1656,6 +1660,7 @@ class LevelCView(QWidget):
                 wn.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 wn.setWordWrap(True)
                 bl.addWidget(wa)
+                bl.addWidget(wl)
                 bl.addWidget(wd)
                 bl.addWidget(wn)
                 row.addWidget(box, 1)

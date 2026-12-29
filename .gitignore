@@ -10,3 +10,7 @@ app/data/custom_templates/
 app/data/tts_cache/
 dist/*.zip
 .DS_Store
+app/data/learning.json
+app/data/learning.defekt
+app/data/recordings/
+.pytest_cache/

@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -37,6 +37,7 @@ from app.template_store import TemplateStore
 from qt_app.audio_engine import OfflineAudioEngine
 from qt_app.grammar_mindmap import GrammarMindmapWidget
 from qt_app.i18n import tr
+from qt_app.narration import SpeechPacer, WordMarker
 from qt_app.nasreddin_animation import NasreddinAnimationWidget
 
 DIACRITIC_STRIP_RE = re.compile(r"[\u064B-\u065F\u0670\u0640\s.,!?؟،:؛\"'()«»]+")
@@ -65,9 +66,10 @@ class LevelBView(QWidget):
         self._current: dict[str, Any] | None = self._anecdotes[0] if self._anecdotes else None
         self._active_subtab: int = 0
 
-        self._seq_timer = QTimer(self)
-        self._seq_timer.setInterval(4800)
+        self._seq_timer = SpeechPacer(self.audio, self)
         self._seq_timer.timeout.connect(self._play_next_in_queue)
+        self._marker = WordMarker(self.audio, self)
+        self._sentence_labels: list[QLabel] = []
         self._play_queue: list[tuple[str, int]] = []
         self._active_sentence_idx: int = -1
 
@@ -675,6 +677,7 @@ class LevelBView(QWidget):
         if not a:
             return
         self._clear_layout(self.sentences_box)
+        self._sentence_labels = []
         show_lat = self.chk_latin.isChecked()
         show_de = self.chk_de.isChecked()
 
@@ -708,6 +711,7 @@ class LevelBView(QWidget):
             lbl_ar.setWordWrap(True)
             lbl_ar.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             col.addWidget(lbl_ar)
+            self._sentence_labels.append(lbl_ar)
 
             if show_lat:
                 lbl_l = QLabel(sent["latin"])
@@ -741,6 +745,7 @@ class LevelBView(QWidget):
         sent = sents[idx]
         self.anim.set_line(sent["ar"], sent["de"], sent.get("grammar_tag", ""), speaking_ticks=130)
         self.audio.play_arabic(sent["ar"])
+        self._marker.follow(self._sentence_labels[idx], sent["ar"])
 
     def _play_moral(self) -> None:
         a = self._current
@@ -757,7 +762,6 @@ class LevelBView(QWidget):
             return
         self._stop_sequence()
         self._play_queue = [(s["ar"], i) for i, s in enumerate(a.get("sentences", []))]
-        self._seq_timer.setInterval(4800 if not self.audio.slow_mode else 6200)
         self._play_next_in_queue()
         if self._play_queue:
             self._seq_timer.start()
@@ -773,11 +777,14 @@ class LevelBView(QWidget):
             s = self._current["sentences"][idx]
             self.anim.set_line(s["ar"], s["de"], s.get("grammar_tag", ""), speaking_ticks=130)
         self.audio.play_arabic(text_ar)
+        if 0 <= idx < len(self._sentence_labels):
+            self._marker.follow(self._sentence_labels[idx], text_ar)
         if not self._play_queue:
             self._seq_timer.stop()
 
     def _stop_sequence(self) -> None:
         self._seq_timer.stop()
+        self._marker.stop()
         self._play_queue.clear()
         if self._active_sentence_idx != -1:
             self._active_sentence_idx = -1
